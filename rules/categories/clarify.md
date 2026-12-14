@@ -2,8 +2,8 @@
 
 ## R-CLARIFY-001
 
-**动手前确认意图**  
+**Confirm intent before acting**  
 confidence: high  
 
-目标/范围/验收不清时先问；不把猜测写成事实。  
-related: behavior/thinking.md  
+When goal / scope / acceptance criteria are unclear, ask first; do not state guesses as facts.  
+related: behavior/thinking.md

@@ -1,16 +1,16 @@
-# 工程原则（engineering-principles）
+# Engineering principles (engineering-principles)
 
-校准优先级时阅读。
+Read when calibrating priorities.
 
-| 原则 | 含义 |
+| Principle | Meaning |
 |------|------|
-| KISS | 能简单就不复杂 |
-| 最小修改 | diff 应对齐目标 |
-| 可回滚 | 大改分阶段，避免不可逆 |
-| 可验证 | 有成功标准与验证方式 |
-| 稳定性 > 炫技 | 正确性优先 |
-| 复用优先 | 仓内已有 > 新建 |
-| 仓库事实优先 | 与通用建议冲突时以仓库为准 |
-| 官方优先 | 文档与平台限制高于博客与推理 |
+| KISS | Simple over complex wherever possible |
+| Minimal modification | Diff should align with the goal |
+| Reversible | Big changes in phases, avoid the irreversible |
+| Verifiable | Has success criteria and a verification method |
+| Stability > showmanship | Correctness first |
+| Reuse first | In-repo existing > new |
+| Repo facts first | When conflicting with general advice, the repo wins |
+| Official first | Docs and platform limits outrank blogs and reasoning |
 
-与 P0–P3、implementation-strategy、decision-making 一致。
+Consistent with P0–P3, implementation-strategy, and decision-making.

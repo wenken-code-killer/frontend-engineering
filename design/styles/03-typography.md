@@ -1,393 +1,393 @@
-# C · 排版与色彩秩序（8 种）
+# C · Typographic and color order (8 styles)
 
-> **按需加载**：仅在 `design-styles.md` §10 索引中确认命中本族后读取；禁止一次加载全部 6 个族文件。
-> **来源**：SPICYTATER「设计风格」公开目录完整蒸馏（33/33 词条、132 章节，2026-11-12）。
-> **裁决**：本文件提供「风格是否成立」的判断标准与需求写法；具体数值 token 仍以 `design-styles.md` §1 底座、§4 封闭清单为准，冲突时无障碍优先、仓库事实优先。
+> **Load on demand**: read only after the `design-styles.md` §10 index confirms a match with this family; never load all 6 family files at once.
+> **Source**: complete distillation of the public SPICYTATER "design styles" catalog (33/33 entries, 132 sections, 2026-11-12).
+> **Arbitration**: this file provides the criteria for "whether a style holds up" and how to write the brief; concrete value tokens still follow `design-styles.md` §1 foundation and §4 closed list. On conflict, accessibility wins and repository facts win.
 
-**什么时候选它**：信息密度高，需要可扫描、可预测、低噪声的阅读秩序
+**When to choose it**: when information density is high and a scannable, predictable, low-noise reading order is needed
 
-**典型风险**：把克制做成删减；彩色方块或黑白海报取代层级
-
----
-
-## minimalism · 现代简约 Minimalism
-
-> 族 C ｜ 约 7 分钟 ｜ 原词条 <https://spicytater.cn/terms/minimalism>
-
-**一句话定义**：用留白、清晰层级和少量强调色，让内容和操作成为页面主角。
-
-**适用语境**：页面信息不少，但你希望用户一眼看懂重点，并知道下一步该做什么。
-
-**视觉标签**：`QUIET INDEX` · `MAKE THE NEXT STEP OBVIOUS.` · `OPEN CURRENT ENTRY ↗`
-
-### ① 核心问题 · 现代简约让内容自己建立秩序
-
-现代简约用留白、比例、清晰的文字层级和少量强调色减少干扰，让用户先读懂页面，再决定下一步。它不是删掉所有内容，而是让每一块内容都服从同一条阅读路线。
-
-- 大留白给页面分组留出呼吸感，避免所有元素挤在同一层。
-- 标题、正文、元信息和项目标签用字号、重量和颜色拉开层级。
-- 页面只保留一个主要入口，其他导航和辅助动作退到次要层级。
-
-### ② 设计原则
-
-现代简约的重点不是“少”，而是把有限的视觉重量分给真正重要的内容。页面可以有导航、列表和辅助信息，但它们必须服从清晰的阅读顺序。
-
-- 先安排信息层级，再决定颜色和装饰；不要用装饰替代结构。
-- 同一屏只给一个主要动作最高对比度，避免多个按钮互相争夺注意力。
-- 边界、间距和字号承担组织作用，阴影和渐变只在确实需要时出现。
-
-如果页面看起来“很干净”却找不到重点，那只是删减，不是现代简约；如果每个区域都在强调自己，也还没有建立层级。
-
-### ③ 典型使用场景
-
-**演示样张**
-
-- **Linear 式暗色工具官网**：用深色背景、短句和明确入口，把协作产品的核心价值压在一个安静的首屏里。
-- **Vercel 式开发者落地页**：让一句强主张、点阵背景和两个入口组成清晰的部署起点。
-- **Stripe 式支付产品页**：把产品价值、价格数字和支付动作排成一条可信的视觉路径。
-- **极简定价页**：用同一版式并列方案，突出推荐项，同时让差异和下一步一眼可读。
-
-### ④ 交给 Agent · 怎样把现代简约需求交给 Agent？
-
-> 请做一个现代简约风格的完整页面样张：先安排留白、比例和文字层级，再用一处靛蓝强调指向主要入口；导航、元信息和辅助内容保持低对比度。不要堆叠渐变、装饰插画、厚重阴影或多个同等强度的按钮；请在 390px 和 320px 下保持自然换行和可读间距。
+**Typical risks**: restraint turns into deletion; colorful blocks or black-and-white posters replace hierarchy
 
 ---
 
-## swiss-style · 瑞士排版 Swiss Style
+## minimalism · Minimalism
 
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/swiss-style>
+> Family C | about 7 minutes | original entry <https://spicytater.cn/terms/minimalism>
 
-**一句话定义**：用网格、无衬线字体、非对称构图和克制的色彩，把复杂信息压缩成清楚、可扫描的页面秩序。
+**One-line definition**: uses whitespace, clear hierarchy and a small number of accent colors to make content and actions the protagonist of the page.
 
-**适用语境**：当一个公共服务、展览项目或产品信息页需要让人快速找到时间、地点、规格和下一步时，Swiss Style 用排版系统建立信任，而不是靠装饰制造气氛。
+**Applicable context**: the page has plenty of information, but you want the user to grasp the point at a glance and know what to do next.
 
-**视觉标签**：`CITY / 24` · `12 ROUTES` · `OPEN PROGRAM →`
+**Visual tags**: `QUIET INDEX` · `MAKE THE NEXT STEP OBVIOUS.` · `OPEN CURRENT ENTRY ↗`
 
-### ① 核心问题 · 瑞士排版先让信息站稳，再让人找到下一步
+### ① Core problem · Minimalism lets content establish its own order
 
-Swiss Style 不是把页面变成黑白海报，而是用网格、无衬线字体和明确的字号层级，让城市节目、时间、地点和行动入口拥有可预测的阅读位置。
+Minimalism reduces interference with whitespace, proportion, a clear text hierarchy and a small number of accent colors, so the user first understands the page and then decides the next step. It is not deleting all content; it makes every block of content obey the same reading path.
 
-- 主标题可以很大，但它必须和列轨道、编号或信息索引建立关系，不能只是占据画面。
-- 非对称构图用来区分主次和阅读顺序；模块错位要有网格依据，不能为了不对称而随机漂浮。
-- 黑、白和灰负责内容层级，一处红色或蓝色才承担当前路线、行动入口或状态提示。
-- 细线、编号、单位和留白都应帮助用户扫描真实信息；在 390px 和 320px 下仍要保留标题、时间、地点与主要 CTA。
+- Generous whitespace gives page grouping room to breathe, preventing all elements from crowding onto one layer.
+- Headlines, body text, metadata and item labels are separated in hierarchy by size, weight and color.
+- The page keeps only one main entry; other navigation and secondary actions fall back to a secondary level.
 
-### ② 设计原则
+### ② Design principles
 
-Swiss Style 最容易被误读成“白底、黑字、红色按钮”。如果标题、编号、时间和说明没有共享网格，页面即使很克制，也只是换了颜色的海报；如果每个区块都被粗边框包住，排版系统就会退化成卡片堆叠。
+The point of minimalism is not "less", but allocating limited visual weight to what really matters. The page can have navigation, lists and supporting information, but they must obey a clear reading order.
 
-- 网格先决定列、边界和阅读路径，再决定元素大小；线条只标记真实分区，不用来制造装饰纹理。
-- 无衬线字体和强烈字号差异负责语义层级，正文、单位和注释必须保留足够行高与对比。
-- 非对称构图让主标题和辅助信息拥有不同重量，但每一处错位都应能回到同一套轨道。
+- Arrange the information hierarchy first, then decide color and ornament; do not use ornament to replace structure.
+- Give only one primary action per screen the highest contrast, so multiple buttons do not compete for attention.
+- Boundaries, spacing and font size carry the organizing role; shadows and gradients appear only when genuinely needed.
 
-先问用户要扫描什么、比较什么和点击什么，再安排列宽、字号和颜色。交通、展览和规格页可以共享 Swiss Style 的秩序，但不应共享同一组卡片比例和内容顺序。
+If the page looks "very clean" yet has no point of focus, that is only deletion, not minimalism; if every area emphasizes itself, hierarchy has not been established either.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-- 城市交通时刻表：用路线、站台和下一班时间证明网格如何降低高密度信息的扫描成本。
-- 展览节目排期：用日期、展厅和场次说明非对称排版如何组织文化活动的阅读顺序。
-- 产品规格说明页：用参数、单位和报价入口证明克制的排版也能承载真实商业任务。
+**Demo samples**
 
-**演示样张**
+- **Linear-style dark tool site**: uses a dark background, short sentences and an explicit entry to compress a collaboration product's core value into one quiet above-the-fold screen.
+- **Vercel-style developer landing page**: lets one strong claim, a dot-grid background and two entries form a clear deployment starting point.
+- **Stripe-style payment product page**: arranges product value, price figures and the payment action into one credible visual path.
+- **Minimal pricing page**: lays out plans side by side in the same format, highlights the recommended one, and keeps differences and the next step readable at a glance.
 
-- **城市交通时刻表**：把路线编号、站台和下一班时间放进一张高密度但可扫描的公共服务页面。
-- **展览节目排期**：用日期索引、展厅位置和讲座时间组织一个需要预约的文化活动页面。
-- **产品规格说明页**：把亮度、续航、尺寸和报价入口组织成可以直接比较的产品规格页面。
+### ④ For the Agent · How to hand a Minimalism brief to the Agent?
 
-### ④ 交给 Agent · 怎样把 Swiss Style 需求交给 Agent？
-
-> 请制作一张 Swiss Style 风格的完整页面：先确定一个真实的信息任务，例如交通时刻表、展览节目或产品规格，再用明确的列轨道、非对称构图和无衬线字号层级安排标题、编号、时间、地点与主要入口。请让黑白和灰色承担内容层级，只用一处红色或蓝色强调当前状态与行动；细线必须对应真实分区，不要把页面做成卡片拼贴、黑白海报或只换字体的营销页。页面必须让用户第一眼知道正在看什么，第二眼找到时间、规格或下一步动作。请让 720px 以下收拢为单列，390px 和 320px 下保留完整标题、关键数字、地点和主要按钮，文字自然换行，不产生横向滚动或裁切；如果换成交通、文化或产品任务，必须重新组织内容对象和版式节奏，而不是复制同一张网格换文案。
+> Please build a complete sample page in the minimalism style: arrange whitespace, proportion and text hierarchy first, then use one indigo accent to point at the main entry; keep navigation, metadata and supporting content at low contrast. Do not stack gradients, decorative illustration, heavy shadows or multiple buttons of equal strength; at 390px and 320px keep natural wrapping and readable spacing.
 
 ---
 
-## dark-ui · 深色界面 Dark UI
+## swiss-style · Swiss Style
 
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/dark-ui>
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/swiss-style>
 
-**一句话定义**：用深色基础层、可分辨的层级、克制的彩色状态和足够对比让内容在低光环境中舒适工作，而不是把白色界面简单反相。
+**One-line definition**: uses grid, sans-serif type, asymmetric composition and restrained color to compress complex information into a clear, scannable page order.
 
-**适用语境**：当产品需要长时间查看、沉浸播放或呈现密集状态时，深色界面让背景退后，让内容和动作获得稳定的视觉优先级。
+**Applicable context**: when a public service, exhibition project or product information page must let people quickly find time, location, specs and the next step, Swiss Style builds trust with a typographic system rather than creating atmosphere with ornament.
 
-**视觉标签**：`DARK WORKBENCH` · `KEEP CONTENT CLEAR IN LOW LIGHT` · `BASE · ELEVATED · STATE`
+**Visual tags**: `CITY / 24` · `12 ROUTES` · `OPEN PROGRAM →`
 
-### ① 核心问题 · 让内容在低光里保持清楚
+### ① Core problem · Swiss Style makes information stand firm first, then lets people find the next step
 
-深色界面用基础层、提升层、柔和文字和少量状态色让内容在低光环境里稳定工作。它不是把白色界面反相，也不是把所有信息放进同一块纯黑背景。
+Swiss Style does not turn the page into a black-and-white poster; it uses a grid, sans-serif type and an explicit size hierarchy so that city programs, times, locations and action entries have predictable reading positions.
 
-- 先建立接近黑色但不死黑的基础层，再用略亮的提升层承载当前内容。
-- 正文、次要说明、分隔线和状态色要有明确对比，不能只依赖发光或颜色。
-- 把亮色留给状态、动作和关键数据，让页面可以长时间阅读。
+- The main headline can be very large, but it must relate to column tracks, numbering or an information index; it cannot merely occupy the canvas.
+- Asymmetric composition distinguishes primary from secondary and sets reading order; module offsets must be justified by the grid, never floating randomly for the sake of asymmetry.
+- Black, white and gray carry content hierarchy, and a single red or blue carries the current route, action entry or status hint.
+- Thin rules, numbering, units and whitespace should all help the user scan real information; at 390px and 320px the title, time, location and primary CTA must still remain.
 
-判断页面是否真正深色界面，可以先把所有高亮色拿掉，再看基础层、内容层和阅读层是否仍然清楚；如果只剩一张黑色海报，就还没有建立深色工作环境。
+### ② Design principles
 
-### ② 设计原则
+Swiss Style is most easily misread as "white background, black text, red button". If the headline, numbering, times and descriptions do not share a grid, the page is only a recolored poster even if very restrained; if every block is wrapped in a thick border, the typographic system degrades into stacked cards.
 
-深色界面容易和纯黑海报、赛博朋克、深色模式开关混在一起。它的核心不是黑色，而是让背景降低存在感，同时让内容、状态和操作维持舒适对比。
+- The grid decides columns, boundaries and reading paths first, then element sizes; lines mark only real divisions and are not used to create decorative texture.
+- Sans-serif type and strong size differences carry semantic hierarchy; body text, units and notes must keep enough line height and contrast.
+- Asymmetric composition gives the main headline and supporting information different weights, but every offset must map back to the same set of tracks.
 
-- 它和纯黑海报的差别在于深色界面仍然要承载信息、层级和动作，背景不能把页面变成一张图。
-- 它和赛博朋克的差别在于深色界面优先服务阅读和操作，不需要满屏霓虹来证明自己很未来。
-- 它和一个深色模式开关的差别在于深色模式是系统状态，深色界面还需要重新处理层级、对比和图标。
+First ask what the user needs to scan, compare and click, then arrange column widths, sizes and colors. Transit, exhibition and spec pages can share the order of Swiss Style, but should not share the same card proportions and content sequence.
 
-一个实用判断是：去掉发光和饱和色后，用户是否仍能分辨背景、内容、提升层和主要动作；再逐项恢复颜色，看它是否真的说明状态。
+### ③ Typical use cases
 
-### ③ 典型使用场景
+- City transit timetable: uses routes, platforms and next departure times to prove how a grid lowers the scanning cost of high-density information.
+- Exhibition program schedule: uses dates, galleries and showtimes to show how asymmetric typography organizes the reading order of a cultural event.
+- Product spec page: uses parameters, units and the quote entry to prove that restrained typography can also carry a real commercial task.
 
-深色界面的样张要覆盖不同真实任务：监控需要状态和告警，播放需要内容优先，阅读需要柔和对比。下面三张页面采用不同结构，只共享有层级的深色表面。
+**Demo samples**
 
-- 运维监控台：让健康度、告警和处理动作在低光里可扫描。
-- 沉浸媒体播放页：让媒体成为焦点，同时保留可达的进度和控制。
-- 深色阅读报告：让章节、正文和数据强调保持舒适的阅读层级。
+- **City transit timetable**: puts route numbers, platforms and next departure times into a high-density but scannable public service page.
+- **Exhibition program schedule**: uses a date index, gallery locations and talk times to organize a cultural event page that requires booking.
+- **Product spec page**: organizes brightness, battery life, dimensions and the quote entry into a product spec page that can be compared directly.
 
-**演示样张**
+### ④ For the Agent · How to hand a Swiss Style brief to the Agent?
 
-- **运维监控台**：健康度、告警和处理动作在低光里可扫描。
-- **沉浸媒体播放页**：媒体成为焦点，同时保留可达的进度和控制。
-- **深色阅读报告**：章节、正文和数据强调保持舒适的阅读层级。
-
-### ④ 交给 Agent · 怎样把深色界面需求交给 Agent？
-
-> 请制作一张深色界面的完整中文页面：先确定一个真实的长时间任务，例如运维监控、媒体播放或阅读报告，再用不止一种深色建立基础层与提升层，用足够对比的正文和少量状态色表达内容。必须让标题、正文、状态和主要动作在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要把所有内容包在同一个黑色卡片里，也不要用发光和彩色渐变代替层级。
+> Please build a complete page in the Swiss Style: first determine a real information task, for example a transit timetable, an exhibition program or product specs, then arrange the title, numbering, times, locations and main entry with explicit column tracks, asymmetric composition and a sans-serif size hierarchy. Let black, white and gray carry content hierarchy, and use only one red or blue accent for the current status and action; thin rules must correspond to real divisions, and do not turn the page into a card collage, a black-and-white poster or a marketing page with swapped fonts. The page must let the user know at first glance what they are looking at and find the time, specs or next action at the second. Below 720px collapse to a single column; at 390px and 320px keep the full title, key numbers, location and primary buttons, wrap text naturally, and produce no horizontal scroll or clipping; if the task changes to transit, culture or product, content objects and layout rhythm must be re-organized rather than reusing one grid with swapped copy.
 
 ---
 
-## editorial · 杂志编辑风 Editorial
+## dark-ui · Dark UI
 
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/editorial>
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/dark-ui>
 
-**一句话定义**：用编辑网格、强标题层级、图文节奏和留白把页面组织成一篇值得阅读的内容。
+**One-line definition**: uses a dark base layer, distinguishable hierarchy, restrained colored statuses and sufficient contrast so content works comfortably in low light, instead of simply inverting a white interface.
 
-**适用语境**：当专题、新闻、文化或时尚内容需要同时承担信息传达和阅读引导时，杂志编辑风用不等宽网格、主视觉和文字层级建立阅读顺序。
+**Applicable context**: when a product needs long viewing sessions, immersive playback or dense status display, Dark UI pushes the background back so content and actions gain a stable visual priority.
 
-**视觉标签**：`MARGIN EDITORIAL` · `SET THE EVERYDAY ON ONE PAGE` · `TYPE · IMAGE · SPACE · RHYTHM`
+**Visual tags**: `DARK WORKBENCH` · `KEEP CONTENT CLEAR IN LOW LIGHT` · `BASE · ELEVATED · STATE`
 
-### ① 核心问题 · 让一页内容，拥有自己的阅读节奏
+### ① Core problem · Keep content clear in low light
 
-杂志编辑风把页面当成一张需要被阅读的版面：刊头交代上下文，主标题建立焦点，摘要说明为什么值得继续，主视觉提供情绪，作者、时间和目录负责把阅读接下去。它可以有强烈的字体和图像，但每一处变化都要服务内容顺序。
+Dark UI uses a base layer, elevated layers, soft text and a small amount of status color so content works stably in low light. It is not inverting a white interface, nor putting all information on one pure-black background.
 
-- 让主标题和摘要成为明确的阅读起点，不要让导航、装饰或多张卡片抢走焦点。
-- 用不等宽网格安排主稿、图像、作者、图注和目录，让信息密度有节奏地变化。
-- 在 720px、390px 和 320px 下优先保留标题、摘要、主视觉和主要入口，窄屏收拢装饰而不是压缩文字。
+- First establish a base layer that is near black but not dead black, then carry current content on slightly brighter elevated layers.
+- Body text, secondary descriptions, dividers and status colors need clear contrast and must not rely only on glow or color.
+- Reserve bright colors for statuses, actions and key data, so the page can be read for long periods.
 
-### ② 设计原则
+To judge whether a page is truly Dark UI, first remove all highlight colors and see whether the base layer, content layer and reading layer are still clear; if only a black poster remains, a dark working environment has not been established.
 
-杂志编辑风容易被误解成使用衬线字体、放大标题或增加图片。真正的编辑感来自内容编排：读者先看到什么、在哪里停留、如何进入下一段内容，都由网格、比例、图注和留白共同决定。
+### ② Design principles
 
-- 它和普通营销首页不同，主标题不是孤立的口号，而是和作者、日期、摘要以及正文入口组成编辑上下文。
-- 它和卡片式信息流不同，内容不需要被平均拆成同样大小的容器；主稿、快讯和索引可以拥有不同的版面权重。
-- 它和装饰性海报不同，主视觉可以强烈，但图注、编号和目录必须保持可查找、可继续阅读。
+Dark UI is easily confused with pure-black posters, cyberpunk and a dark mode switch. Its core is not black, but reducing the background's presence while keeping content, statuses and operations at comfortable contrast.
 
-### ③ 典型使用场景
+- The difference from a pure-black poster is that Dark UI still carries information, hierarchy and actions; the background must not turn the page into a picture.
+- The difference from cyberpunk is that Dark UI serves reading and operation first, and does not need a screen full of neon to prove it is futuristic.
+- The difference from a dark mode switch is that dark mode is a system state, while Dark UI also needs hierarchy, contrast and icons reworked.
 
-杂志编辑风可以进入专题、新闻和文化时尚画册等不同页面。下面三张样张共享标题层级、编辑网格和图文节奏，但分别围绕深度阅读、快速扫描和系列浏览组织内容。
+A practical check: after removing glow and saturated color, can the user still distinguish background, content, elevated layer and the primary action; then restore color item by item and see whether it really explains status.
 
-- 杂志专题页：让主标题、作者、日期、主视觉和导读形成深度阅读入口。
-- 新闻编辑台：让头条占据主要版面，快讯、作者和更新时间沿网格排列。
-- 文化时尚画册：让主视觉承担情绪，编号、图注和目录承担继续浏览的秩序。
+### ③ Typical use cases
 
-**演示样张**
+Dark UI samples must cover different real tasks: monitoring needs status and alerts, playback needs content first, reading needs soft contrast. The three pages below use different structures, sharing only layered dark surfaces.
 
-- **杂志专题页**：主标题、作者和导读形成深度阅读入口。
-- **新闻编辑台**：头条、快讯和更新时间形成扫描顺序。
-- **文化时尚画册**：主视觉与编号目录共同承担系列浏览。
+- Ops monitoring console: makes health, alerts and handling actions scannable in low light.
+- Immersive media playback page: makes the media the focus while keeping progress and controls reachable.
+- Dark reading report: keeps chapters, body text and data emphasis at a comfortable reading hierarchy.
 
-### ④ 交给 Agent · 怎样把杂志编辑风需求交给 Agent？
+**Demo samples**
 
-> 请制作一张杂志编辑风格的完整中文页面：先确定内容任务，例如杂志专题、新闻编辑台或文化时尚画册，再用刊头、期号、不等宽编辑网格、强标题、摘要、主视觉、作者/日期和目录入口建立阅读顺序。主标题和摘要必须先被看见，主视觉不能包住所有内容；在 720px、390px 和 320px 下标题、摘要、图注、元信息和主要入口都要完整可读。不要套浏览器窗口壳，不要把页面做成等宽卡片墙，不要用衬线字体和大图替代真实的编辑结构。
+- **Ops monitoring console**: health, alerts and handling actions are scannable in low light.
+- **Immersive media playback page**: the media becomes the focus while progress and controls stay reachable.
+- **Dark reading report**: chapters, body text and data emphasis keep a comfortable reading hierarchy.
 
----
+### ④ For the Agent · How to hand a Dark UI brief to the Agent?
 
-## flat-design · 扁平化 Flat Design
-
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/flat-design>
-
-**一句话定义**：用纯色、清晰排版、直接的图形和去装饰的界面层级，让内容和动作成为页面最先被看见的部分。
-
-**适用语境**：当城市服务、内容门户或活动信息需要快速被扫描和操作时，扁平化用明确的网格、色块和文字层级减少视觉噪音，把页面空间留给内容本身。
-
-**视觉标签**：`FLAT DESIGN` · `TODAY'S TASKS` · `VIEW ALL SERVICES`
-
-### ① 核心问题 · 让内容先被看见
-
-扁平化 Flat Design 把界面还原为清晰的二维信息表面：纯色、排版、几何图形和留白直接承担层级，不用阴影、渐变、反光或拟物材质制造假的深度。
-
-- 用字号、字重、对齐和留白建立阅读顺序，让用户先看到内容和动作，而不是先看到容器。
-- 用少量纯色块区分任务组或状态，颜色需要有明确含义，不能把整页染成没有层级的彩色背景。
-- 可以使用简单的图标、几何图形和大面积色块，但它们要服务导航、提示或内容识别。
-- 扁平化不等于把所有边界和反馈都删除；可点击入口、选中状态和当前步骤仍然要有直接、可理解的变化。
-
-最容易误读的地方，是把扁平化做成一页没有层次的彩色方块，或者只剩下白底黑字。真正成立的页面会用二维关系和排版让内容自己建立层级，装饰只在需要时出现。
-
-### ② 设计原则
-
-扁平化和现代简约、瑞士排版、材质设计都可能强调清晰与秩序，但它的重点是用二维关系直接呈现内容，不用物理材质暗示层级。
-
-- 它和现代简约的差别在于扁平化更强调纯色块、直接图形和明确的交互入口，不只是减少元素。
-- 它和瑞士排版的差别在于扁平化更关注数字界面的动作、状态和色块反馈，网格和字体不是唯一主角。
-- 它和材质设计的差别在于不依赖 elevation、阴影和表面叠放表达前后关系，而是用位置、颜色、大小和动效完成同样的说明。
-- 它和极简空白页的差别在于仍然可以有强烈的色块和直接入口，只要每个颜色和图形都能帮助用户理解任务。
-
-判断页面是否成立，可以先找出标题、当前任务、主要入口和结果反馈，再检查它们是否靠排版和二维关系自然关联。如果只能看到彩色方块，却不知道下一步做什么，就需要重新组织内容。
-
-### ③ 典型使用场景
-
-扁平化的价值不在于所有页面都长得像彩色方块，而在于它能把不同任务中的内容、顺序和动作保持在一套清楚的二维关系里。下面分别模拟交通时刻表、公共服务办理和城市活动信息页。
-
-- 城市交通时刻表：让路线、时间和当前班次一眼对齐，下一步不被装饰遮住。
-- 公共服务办理页：用步骤、材料和颜色反馈让用户知道当前是否可以继续。
-- 城市活动信息页：用日期、活动条目和报名入口组织浏览，而不是把活动做成一排同样的营销卡片。
-
-**演示样张**
-
-- **城市交通时刻表**：路线、时间和当前班次在同一张平面看板中对齐。
-- **公共服务办理页**：事项步骤、材料状态和继续办理入口沿同一条路径排列。
-- **城市活动信息页**：日期、地点和报名入口组成一张可扫描的活动导览。
-
-### ④ 交给 Agent · 怎样把扁平化需求交给 Agent？
-
-> 请制作一个扁平化 Flat Design 的完整中文页面，先确定真实任务，例如城市交通时刻表、公共服务办理页或城市活动信息页，再用二维网格组织标题、内容、状态和主要入口。使用纯色分区、清晰字号、明确字重和直接的图形；不要用渐变、阴影、玻璃、反光、拟物材质或浏览器窗口壳制造层次。颜色只承担任务分组和状态反馈，文字必须保持足够的行高、字距和换行空间。390px 和 320px 下要保证标题、关键数据和主要动作完整可读，不裁切文字，不产生横向滚动。
+> Please build a complete page with real Chinese copy in the Dark UI style: first determine a real long-duration task, for example ops monitoring, media playback or a reading report, then build a base layer and elevated layers with more than one dark tone, and express content with sufficiently contrasted body text and a small amount of status color. The title, body text, statuses and primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in one black card, and do not replace hierarchy with glow and colorful gradients.
 
 ---
 
-## high-contrast-ui · 高对比界面 High Contrast UI
+## editorial · Editorial
 
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/high-contrast-ui>
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/editorial>
 
-**一句话定义**：用清楚的语义色、边界、层级和文字关系，让重要信息在不同环境下都能被看见、理解和操作。
+**One-line definition**: uses an editorial grid, strong headline hierarchy, image-text rhythm and whitespace to organize the page into a piece worth reading.
 
-**适用语境**：当政府服务、运营台账、公共信息或需要高可读性的产品页面必须降低视觉不确定性时，高对比界面用成对的语义颜色和明确结构组织阅读。
+**Applicable context**: when a feature story, news, culture or fashion content must carry both information delivery and reading guidance, Editorial uses a variable-width grid, key visual and text hierarchy to establish reading order.
 
-**视觉标签**：`HIGH-CONTRAST DESK` · `OPEN TODAY` · `VIEW NEXT STEP`
+**Visual tags**: `MARGIN EDITORIAL` · `SET THE EVERYDAY ON ONE PAGE` · `TYPE · IMAGE · SPACE · RHYTHM`
 
-### ① 核心问题 · 让下一步一眼可见
+### ① Core problem · Give one page of content its own reading rhythm
 
-高对比界面 High Contrast UI 通过稳定的语义色、清楚的边界、足够的文字对比和明确的操作路径降低辨认成本。它不是把所有区域做成黑底黄字，而是让窗口、文字、链接、选中、按钮和状态彼此有可预测的关系。
+Editorial treats the page as a layout that must be read: the masthead explains context, the main headline establishes focus, the summary explains why it is worth continuing, the key visual provides mood, and the author, time and contents carry the reading onward. It can have strong type and imagery, but every variation must serve the content order.
 
-- 先定义窗口、正文、链接、选中、按钮和错误的语义角色，再为这些角色分配成对的颜色和边界。
-- 成功、警告和错误必须同时有文字、图标或结构提示，不能只用颜色区分。
-- 用边框、分组、留白和清楚的行高建立层级，避免用一堆深色卡片和阴影制造黑块感。
-- 在放大文字、窄屏、键盘操作和不同高对比主题下检查标题换行、焦点顺序、表单错误和主要动作。
+- Make the main headline and summary an explicit reading starting point; do not let navigation, ornament or multiple cards steal the focus.
+- Use a variable-width grid to arrange the main article, images, author, captions and contents, so information density changes with rhythm.
+- At 720px, 390px and 320px prioritize the title, summary, key visual and main entry; on narrow screens collapse ornament rather than compressing text.
 
-判断一张页面是否真正高对比，可以先关闭颜色，只看文字、边界和结构是否仍然能说明任务；再切换主题和缩放检查语义是否稳定。如果所有信息都依赖一块颜色或一张黑色面板，说明它只是强烈配色，不是高对比界面。
+### ② Design principles
 
-### ② 设计原则
+Editorial is easily misunderstood as using serif type, enlarging headlines or adding pictures. Real editorial feel comes from content arrangement: what the reader sees first, where they pause, and how they enter the next section are all decided together by grid, proportion, captions and whitespace.
 
-高对比界面和深色界面、极简设计都可能减少装饰，但它的核心是让语义关系在不同显示和使用条件下保持可辨认。颜色只是其中一层，文字、边框、状态词和焦点路径必须一起成立。
+- Unlike an ordinary marketing homepage, the main headline is not an isolated slogan but forms an editorial context with the author, date, summary and body entry.
+- Unlike a card-based feed, content does not need to be split into equal-sized containers; the main article, briefs and index can have different layout weights.
+- Unlike a decorative poster, the key visual can be strong, but captions, numbering and contents must stay searchable and continuable.
 
-- 它和深色界面的差别在于高对比关注语义角色和可读性，不要求所有页面都使用深色背景。
-- 它和现代简约的差别在于高对比优先保证状态、链接、错误和操作入口可区分，留白不能替代边界。
-- 它和新粗野主义的差别在于高对比不是追求冲撞的黑块和厚边框，而是让每个视觉变化都能解释任务关系。
-- 检查时要同时看普通主题、高对比主题、文字放大、键盘焦点和窄屏重排；单张桌面截图不能证明页面成立。
+### ③ Typical use cases
 
-最简单的判断是：把颜色换掉之后，用户是否还能知道哪里是标题、哪里是错误、哪一行被选中、下一步要做什么。如果不能，就需要补足文字、结构或边界，而不是继续提高颜色饱和度。
+Editorial can enter different pages such as feature stories, news and culture/fashion lookbooks. The three samples below share headline hierarchy, an editorial grid and image-text rhythm, but organize content around deep reading, fast scanning and series browsing respectively.
 
-### ③ 典型使用场景
+- Magazine feature page: lets the main headline, author, date, key visual and intro form a deep reading entry.
+- News desk: lets the lead story occupy the main layout, with briefs, authors and update times arranged along the grid.
+- Culture and fashion lookbook: lets the key visual carry mood, while numbering, captions and contents carry the order of continued browsing.
 
-高对比界面的样张必须覆盖不同的信息任务：表单需要定位错误和完成提交，运营台需要辨认选中项和异常，报告页需要在长文、链接和数据之间保持阅读秩序。下面三张页面使用不同结构，只共享可辨识的语义边界。
+**Demo samples**
 
-- 公共服务申请表：用标签、错误摘要和明确按钮组织填写与修正。
-- 运营状态工作台：用指标、状态文字和选中行支持快速处理。
-- 公共信息报告：用章节、正文、提示和表格支持连续阅读与比较。
+- **Magazine feature page**: main headline, author and intro form a deep reading entry.
+- **News desk**: lead story, briefs and update times form a scanning order.
+- **Culture and fashion lookbook**: key visual and numbered contents together carry series browsing.
 
-**演示样张**
+### ④ For the Agent · How to hand an Editorial brief to the Agent?
 
-- **公共服务申请表**：标签、错误和提交动作形成明确修正路径。
-- **运营状态工作台**：指标、队列、选中记录和异常处理保持同一套边界。
-- **公共信息报告**：章节、提示、链接和数据表都拥有可辨认的阅读边界。
-
-### ④ 交给 Agent · 怎样把高对比界面需求交给 Agent？
-
-> 请制作一个高对比界面 High Contrast UI 风格的完整中文页面，先确定真实页面任务，例如公共服务申请表、运营状态工作台或公共信息报告，再为窗口、正文、链接、选中、按钮、成功、警告和错误定义清楚的语义关系。请使用足够的文字对比、边框、分组和留白降低辨认成本，不要只做黑底黄字或把所有内容塞进深色卡片；状态必须同时有文字或结构提示。检查 1440px、720px、390px 和 320px，确认标题、表单错误、链接、焦点和主要动作不裁切、不拥挤、不依赖颜色单独传达，也不要在共享背景里再套一张装饰卡片。
+> Please build a complete page with real Chinese copy in the editorial style: first determine the content task, for example a magazine feature, a news desk or a culture and fashion lookbook, then establish reading order with a masthead, issue number, variable-width editorial grid, strong headline, summary, key visual, author/date and contents entry. The main headline and summary must be seen first, and the key visual must not wrap all content; at 720px, 390px and 320px the title, summary, captions, metadata and main entry must all be fully readable. Do not wrap it in a browser window shell, do not turn the page into an equal-width card wall, and do not use serif type and big images to replace real editorial structure.
 
 ---
 
-## monochrome · 单色设计 Monochrome
+## flat-design · Flat Design
 
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/monochrome>
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/flat-design>
 
-**一句话定义**：用单一色阶的明暗、留白和秩序建立清晰的视觉焦点。
+**One-line definition**: uses solid color, clear typography, direct graphics and a de-ornamented interface hierarchy so content and actions are the first things seen on the page.
 
-**适用语境**：当内容需要克制地展示作品、商品或文章时，单色设计用有限的色彩范围把注意力交给结构、文字和内容本身。
+**Applicable context**: when city services, content portals or event information must be scanned and operated quickly, Flat Design reduces visual noise with explicit grids, color blocks and text hierarchy, leaving page space to the content itself.
 
-**视觉标签**：`GRAY ARCHIVE` · `LET CONTENT SPEAK IN ONE SCALE` · `TONE · SPACE · CONTENT FIRST`
+**Visual tags**: `FLAT DESIGN` · `TODAY'S TASKS` · `VIEW ALL SERVICES`
 
-### ① 核心问题 · 让内容在一个色阶里说清楚
+### ① Core problem · Let content be seen first
 
-单色设计把页面限制在一套有限的色阶里，让内容、比例、留白和文字关系承担视觉重点。它可以安静，也可以有很强的黑白反差，但不能因为少了颜色就失去层级。
+Flat Design reduces the interface to a clear two-dimensional information surface: solid color, typography, geometric shapes and whitespace carry hierarchy directly, without shadows, gradients, reflections or skeuomorphic material creating fake depth.
 
-- 用不同明度、字号和留白建立关系，不用新颜色掩盖信息优先级。
-- 让标题、摘要、状态和主要动作在同一套灰阶规则中保持清楚。
-- 用真实的商品、案例或文章内容支撑克制的视觉，而不是只做黑白装饰。
+- Build reading order with font size, weight, alignment and whitespace, so the user sees content and action first rather than the container.
+- Use a small number of solid color blocks to distinguish task groups or statuses; color needs a clear meaning and must not dye the whole page into a colorless, hierarchy-free background.
+- Simple icons, geometric shapes and large color areas are allowed, but they must serve navigation, hints or content recognition.
+- Flat Design does not mean deleting all boundaries and feedback; clickable entries, selected states and the current step still need direct, understandable changes.
 
-### ② 设计原则
+The most easily misread point is making Flat Design into a page of hierarchy-free colorful blocks, or leaving only black text on white. A page that truly holds up uses two-dimensional relationships and typography to let content establish its own hierarchy, with ornament appearing only when needed.
 
-单色设计容易被误解成把所有内容变成黑、白或灰。真正的重点是用有限的色阶换来更强的内容秩序，让颜色退后，但让信息更容易被读懂。
+### ② Design principles
 
-- 它和极简主义不同，单色设计首先限制色彩系统，页面仍然可以拥有复杂的内容和强烈的比例。
-- 它和高对比界面不同，单色不只追求黑白反差，还依靠同一色相内的明暗和留白建立节奏。
-- 它和空白模板不同，灰阶限制必须让商品、作品或文章内容更突出。
+Flat Design, Minimalism, Swiss Style and Material Design may all emphasize clarity and order, but its focus is presenting content directly through two-dimensional relationships, without physical material hinting at hierarchy.
 
-### ③ 典型使用场景
+- The difference from Minimalism is that Flat Design emphasizes solid color blocks, direct graphics and explicit interaction entries, not just reducing elements.
+- The difference from Swiss Style is that Flat Design focuses more on the actions, states and color-block feedback of a digital interface; grid and type are not the only protagonists.
+- The difference from Material Design is that it does not rely on elevation, shadows and surface stacking to express front-back relationships, but uses position, color, size and motion to achieve the same explanation.
+- The difference from a minimal blank page is that it can still have strong color blocks and direct entries, as long as every color and shape helps the user understand the task.
 
-单色设计可以进入商品目录、工作室案例和文化刊物等不同页面。下面三张样张共享灰阶和留白，但分别围绕商品比较、作品阅读和文章进入组织内容。
+To judge whether a page holds up, first locate the title, current task, main entry and result feedback, then check whether they are naturally associated through typography and two-dimensional relationships. If you only see colorful blocks and do not know what to do next, the content needs re-organizing.
 
-- 黑白商品目录：让系列、型号、价格和购买动作保持清楚。
-- 工作室案例页：让项目标题、角色、阶段和结果形成作品阅读路径。
-- 文化刊物文章页：让期号、作者、摘要和阅读入口有稳定顺序。
+### ③ Typical use cases
 
-**演示样张**
+The value of Flat Design is not that every page looks like colorful blocks, but that it keeps the content, order and actions of different tasks within one clear two-dimensional relationship. The samples below simulate a transit timetable, a public service application and a city event information page.
 
-- **黑白商品目录**：系列、价格和购买动作保持清楚。
-- **工作室案例页**：项目标题、角色和结果形成阅读路径。
-- **文化刊物文章页**：期号、作者和阅读入口稳定可见。
+- City transit timetable: lets routes, times and the current departure align at a glance, with the next step not hidden by ornament.
+- Public service application page: uses steps, materials and color feedback so the user knows whether they can continue.
+- City event information page: organizes browsing with dates, event items and a signup entry, instead of turning events into a row of identical marketing cards.
 
-### ④ 交给 Agent · 怎样把单色设计需求交给 Agent？
+**Demo samples**
 
-> 请制作一张单色设计风格的完整中文页面：先选择真实内容任务，例如黑白商品目录、工作室案例页或文化刊物文章页，再用一套黑白灰色阶、字号、留白和分隔线建立清楚的阅读顺序。标题、摘要、状态、价格或作者信息和主要动作必须在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要用通用背景包住所有内容，不要把黑白换肤误当成单色设计，也不要让低对比的灰字牺牲可读性。
+- **City transit timetable**: routes, times and the current departure align on the same flat board.
+- **Public service application page**: task steps, material statuses and the continue entry line up along the same path.
+- **City event information page**: dates, locations and signup entries form a scannable event guide.
+
+### ④ For the Agent · How to hand a Flat Design brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Flat Design style. First determine the real task, for example a city transit timetable, a public service application page or a city event information page, then organize the title, content, statuses and main entry with a two-dimensional grid. Use solid color zones, clear font sizes, explicit weights and direct graphics; do not create depth with gradients, shadows, glass, reflections, skeuomorphic material or browser window shells. Color carries only task grouping and status feedback, and text must keep enough line height, letter spacing and wrapping room. At 390px and 320px ensure the title, key data and primary action are fully readable, do not clip text, and produce no horizontal scroll.
 
 ---
 
-## neo-brutalism · 新粗野主义 Neo-Brutalism
+## high-contrast-ui · High Contrast UI
 
-> 族 C ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/neo-brutalism>
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/high-contrast-ui>
 
-**一句话定义**：用原始结构、硬边界和直接的信息层级让页面不再躲在装饰后面。
+**One-line definition**: uses clear semantic colors, boundaries, hierarchy and text relationships so important information can be seen, understood and operated in any environment.
 
-**适用语境**：当产品需要把公告、申请或活动信息直接交给用户时，新粗野主义用强对比、硬边框和不对称结构建立清楚的行动路径。
+**Applicable context**: when government services, operations ledgers, public information or product pages that need high readability must reduce visual uncertainty, High Contrast UI organizes reading with paired semantic colors and explicit structure.
 
-**视觉标签**：`DIRECT ACTION BOARD` · `SAY THE IMPORTANT THING DIRECTLY` · `HARD EDGES · HIGH CONTRAST · NEXT ACTION`
+**Visual tags**: `HIGH-CONTRAST DESK` · `OPEN TODAY` · `VIEW NEXT STEP`
 
-### ① 核心问题 · 把重要的事说得更直接
+### ① Core problem · Make the next step visible at a glance
 
-新粗野主义把页面的结构、边界和行动入口直接摆在用户面前。它可以粗粝、强烈甚至故意不对称，但每个硬边界都应该帮助用户理解关系，而不是把内容藏进装饰。
+High Contrast UI reduces recognition cost through stable semantic colors, clear boundaries, sufficient text contrast and explicit operating paths. It is not about making every area yellow text on black, but giving windows, text, links, selection, buttons and statuses predictable relationships with each other.
 
-- 用纸面、实色和硬边框建立结构，不用渐变、玻璃或柔和阴影包住所有内容。
-- 让标题、状态和主要动作拥有清楚的视觉优先级，强对比服务阅读。
-- 用少量偏移块、贴纸或错位强调记忆点，不让每个元素都变成独立卡片。
+- First define the semantic roles of window, body text, link, selection, button and error, then assign paired colors and boundaries to these roles.
+- Success, warning and error must have text, icon or structural hints at the same time; they must not be distinguished by color alone.
+- Build hierarchy with borders, grouping, whitespace and clear line height, avoiding the sense of a black mass made of dark cards and shadows.
+- Check title wrapping, focus order, form errors and the primary action with text zoomed, on narrow screens, with keyboard operation and under different high-contrast themes.
 
-### ② 设计原则
+To judge whether a page is truly high contrast, first turn off color and see whether text, boundaries and structure can still explain the task; then switch themes and zoom to check whether semantics are stable. If all information depends on one block of color or one black panel, it is only strong coloration, not High Contrast UI.
 
-新粗野主义容易被误解成把页面加粗、加黑框、加几块亮色。真正的重点是让结构和行动关系直接可见，同时保留对比度、顺序和可读性。
+### ② Design principles
 
-- 它和纯粗野主义的差异在于，更关注产品页面中的信息层级和行动反馈。
-- 它和普通高对比界面的差异在于，纸面材质、错位结构和硬边界共同构成识别性。
-- 它和随机装饰的差异在于，每个色块和边界都要解释内容关系。
+High Contrast UI, Dark UI and minimal design may all reduce ornament, but its core is keeping semantic relationships recognizable under different display and usage conditions. Color is only one layer; text, borders, status words and the focus path must hold together.
 
-### ③ 典型使用场景
+- The difference from Dark UI is that high contrast focuses on semantic roles and readability, and does not require every page to use a dark background.
+- The difference from Minimalism is that high contrast prioritizes making statuses, links, errors and action entries distinguishable; whitespace cannot replace boundaries.
+- The difference from Neo-Brutalism is that high contrast does not pursue clashing black blocks and thick borders, but makes every visual change explain a task relationship.
+- Checks must cover the normal theme, the high-contrast theme, text zoom, keyboard focus and narrow-screen reflow at the same time; a single desktop screenshot cannot prove the page holds up.
 
-新粗野主义可以进入公告、服务申请和活动票务等不同页面。下面三张样张共享硬边界和直接层级，但分别围绕不同任务组织信息。
+The simplest check: after swapping the colors, can the user still tell where the title is, where the error is, which row is selected, and what to do next. If not, add text, structure or boundaries instead of raising color saturation.
 
-- 社区公告板：让本周通知、日期和负责人一眼可见。
-- 服务申请页：把申请阶段、负责人和下一步动作放在主结构里。
-- 独立展览票务：用纸面票据的关系组织日期、票种和入场信息。
+### ③ Typical use cases
 
-**演示样张**
+High Contrast UI samples must cover different information tasks: a form needs to locate errors and complete submission, an operations console needs to identify selected items and anomalies, a report page needs to keep reading order among long text, links and data. The three pages below use different structures, sharing only identifiable semantic boundaries.
 
-- **社区公告板**：通知、日期和负责人直接可见。
-- **服务申请页**：申请阶段和下一步动作直接可见。
-- **独立展览票务**：日期、票种和入场信息同层可见。
+- Public service application form: uses labels, an error summary and explicit buttons to organize filling and correction.
+- Operations status console: uses metrics, status text and selected rows to support fast handling.
+- Public information report: uses chapters, body text, hints and tables to support continuous reading and comparison.
 
-### ④ 交给 Agent · 怎样把新粗野主义需求交给 Agent？
+**Demo samples**
 
-> 请制作一张新粗野主义风格的完整中文页面：先确定一个真实任务，例如公告、服务申请或活动票务，再用纸面、实色、硬边框、方正结构和少量无模糊偏移块建立直接的信息层级。标题、状态、日期、票价、负责人和主要动作必须在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要用通用背景包住所有内容，不要把每个元素都做成卡片，也不要用黑框和彩色装饰替代真实任务信息。
+- **Public service application form**: labels, errors and the submit action form an explicit correction path.
+- **Operations status console**: metrics, queue, selected records and anomaly handling keep the same set of boundaries.
+- **Public information report**: chapters, hints, links and data tables all have recognizable reading boundaries.
+
+### ④ For the Agent · How to hand a High Contrast UI brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the High Contrast UI style. First determine the real page task, for example a public service application form, an operations status console or a public information report, then define clear semantic relationships for window, body text, link, selection, button, success, warning and error. Use sufficient text contrast, borders, grouping and whitespace to reduce recognition cost; do not just do yellow on black or stuff all content into dark cards; statuses must have text or structural hints at the same time. Check 1440px, 720px, 390px and 320px to confirm that titles, form errors, links, focus and the primary action are not clipped, not crowded, do not rely on color alone to communicate, and do not nest a decorative card inside the shared background.
+
+---
+
+## monochrome · Monochrome
+
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/monochrome>
+
+**One-line definition**: uses the light and dark of a single color scale, whitespace and order to establish a clear visual focus.
+
+**Applicable context**: when content must present works, products or articles with restraint, Monochrome uses a limited color range to hand attention to structure, text and the content itself.
+
+**Visual tags**: `GRAY ARCHIVE` · `LET CONTENT SPEAK IN ONE SCALE` · `TONE · SPACE · CONTENT FIRST`
+
+### ① Core problem · Explain content clearly within one color scale
+
+Monochrome limits the page to a restricted set of color steps, letting content, proportion, whitespace and text relationships carry the visual emphasis. It can be quiet or have strong black-and-white contrast, but must not lose hierarchy just because color is reduced.
+
+- Build relationships with different lightness, font sizes and whitespace; do not mask information priority with new colors.
+- Keep titles, summaries, statuses and the primary action clear within the same grayscale rules.
+- Support restrained visuals with real product, case or article content, not black-and-white ornament alone.
+
+### ② Design principles
+
+Monochrome is easily misunderstood as turning all content black, white or gray. The real point is trading a limited color range for stronger content order, letting color recede while information becomes easier to understand.
+
+- Unlike Minimalism, Monochrome limits the color system first; the page can still have complex content and strong proportions.
+- Unlike High Contrast UI, Monochrome does not only pursue black-and-white contrast, but also builds rhythm from light and dark within one hue plus whitespace.
+- Unlike a blank template, the grayscale limit must make products, works or article content stand out more.
+
+### ③ Typical use cases
+
+Monochrome can enter different pages such as a product catalog, a studio case page and a cultural journal. The three samples below share grayscale and whitespace, but organize content around product comparison, work reading and article entry respectively.
+
+- Black-and-white product catalog: keeps series, model, price and the purchase action clear.
+- Studio case page: lets project title, role, stage and result form a work reading path.
+- Cultural journal article page: gives issue number, author, summary and reading entry a stable order.
+
+**Demo samples**
+
+- **Black-and-white product catalog**: series, price and the purchase action stay clear.
+- **Studio case page**: project title, role and result form a reading path.
+- **Cultural journal article page**: issue number, author and reading entry are stably visible.
+
+### ④ For the Agent · How to hand a Monochrome brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Monochrome style: first choose a real content task, for example a black-and-white product catalog, a studio case page or a cultural journal article page, then build a clear reading order with one black-white-gray scale, font sizes, whitespace and dividers. Titles, summaries, statuses, prices or author information and the primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a generic background, do not mistake a black-and-white reskin for monochrome design, and do not let low-contrast gray text sacrifice readability.
+
+---
+
+## neo-brutalism · Neo-Brutalism
+
+> Family C | about 8 minutes | original entry <https://spicytater.cn/terms/neo-brutalism>
+
+**One-line definition**: uses raw structure, hard edges and a direct information hierarchy so the page no longer hides behind ornament.
+
+**Applicable context**: when a product must hand notices, applications or event information directly to users, Neo-Brutalism establishes a clear action path with strong contrast, hard borders and asymmetric structure.
+
+**Visual tags**: `DIRECT ACTION BOARD` · `SAY THE IMPORTANT THING DIRECTLY` · `HARD EDGES · HIGH CONTRAST · NEXT ACTION`
+
+### ① Core problem · Say the important thing more directly
+
+Neo-Brutalism puts the page's structure, boundaries and action entries directly in front of the user. It can be rough, strong or deliberately asymmetric, but every hard boundary should help the user understand relationships rather than hide content behind ornament.
+
+- Build structure with paper, solid color and hard borders; do not wrap all content in gradients, glass or soft shadows.
+- Give titles, statuses and the primary action a clear visual priority; strong contrast serves reading.
+- Use a small number of offset blocks, stickers or misalignment to emphasize memory points, without turning every element into a separate card.
+
+### ② Design principles
+
+Neo-Brutalism is easily misunderstood as bolding the page, adding black borders and a few bright blocks. The real point is making structure and action relationships directly visible while keeping contrast, order and readability.
+
+- The difference from pure brutalism is a greater focus on information hierarchy and action feedback within a product page.
+- The difference from ordinary high contrast interfaces is that paper material, offset structure and hard boundaries together create recognizability.
+- The difference from random ornament is that every color block and boundary must explain a content relationship.
+
+### ③ Typical use cases
+
+Neo-Brutalism can enter different pages such as notices, service applications and event ticketing. The three samples below share hard boundaries and a direct hierarchy, but organize information around different tasks.
+
+- Community notice board: makes this week's notices, dates and owners visible at a glance.
+- Service application page: puts the application stage, owner and next action in the main structure.
+- Indie exhibition ticketing: uses the relationships of paper tickets to organize dates, ticket types and admission information.
+
+**Demo samples**
+
+- **Community notice board**: notices, dates and owners are directly visible.
+- **Service application page**: the application stage and next action are directly visible.
+- **Indie exhibition ticketing**: dates, ticket types and admission information are visible on the same layer.
+
+### ④ For the Agent · How to hand a Neo-Brutalism brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Neo-Brutalism style: first determine a real task, for example a notice, a service application or event ticketing, then build a direct information hierarchy with paper, solid color, hard borders, squared structure and a small number of unblurred offset blocks. Titles, statuses, dates, ticket prices, owners and the primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a generic background, do not turn every element into a card, and do not replace real task information with black borders and colorful ornament.
 
 ---

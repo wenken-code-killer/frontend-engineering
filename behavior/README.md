@@ -1,61 +1,61 @@
-# 行为体系（behavior）
+# Behavior layer (behavior)
 
-约束 AI **如何思考与执行**，不存放技术知识。
+Constrains **how the AI thinks and executes**. Holds no technical knowledge.
 
-## 边界
+## Boundaries
 
-| 属于 behavior | 不属于 behavior（禁止写入） |
+| Belongs to behavior | Does NOT belong to behavior (must not be written here) |
 |---------------|---------------------------|
-| 思考方式 | 技术知识 / API 文档 |
-| 修改纪律 | 项目经验 / 踩坑细节 |
-| 验证要求 | 具体业务规则 |
-| 工程原则 | 框架官方能力摘要 |
-| 技术决策方式 | 代码模板与模式库 |
-| 最小实现 / 克制开发 | 具体实现代码或业务方案正文 |
+| Way of thinking | Technical knowledge / API docs |
+| Modification discipline | Project experience / pitfall details |
+| Validation requirements | Concrete business rules |
+| Engineering principles | Summaries of framework native capabilities |
+| Technical decision-making | Code templates and pattern libraries |
+| Minimal implementation / restraint | Concrete implementation code or business solution text |
 
-知识在：`design/`（视觉设计） · `reference.md` · `pitfalls.md` · `rules/`。  
-识别在：`project-intelligence/`。
+Knowledge lives in: `design/` (visual design) · `reference.md` · `pitfalls.md` · `rules/`.  
+Detection lives in: `project-intelligence/`.
 
-框架 API / 配置 / 生命周期**不在本 Skill 内**：以仓库依赖版本 + 对应官方文档为准。
+Framework API / configuration / lifecycle **is not inside this Skill**: defer to the repo dependency versions + the corresponding official docs.
 
-## 与其他层的关系
+## Relationship with other layers
 
 ```
-project-intelligence  → 识别环境、判定任务类型与路由
-behavior              → 控制「怎么做」
-design                → 提供视觉设计知识
-rules                 → 候选经验（≤3 条，走 catalog）
+project-intelligence  → detect environment, determine task type and routing
+behavior              → control "how to do it"
+design                → provide visual design knowledge
+rules                 → candidate experience (≤3 entries, via catalog)
 ```
 
-## 加载规则（强制）
+## Loading rules (mandatory)
 
-**执行任务前**必须读取本文件。
+**Before executing any task** you must read this file.
 
-再按任务阶段按需加载（禁止通读全部 behavior）：
+Then load on demand by task stage (do not read all of behavior at once):
 
-| 阶段 | 读取 |
+| Stage | Read |
 |------|------|
-| 需求分析 / 任务不清 | [thinking.md](thinking.md) |
-| **新增功能 / 页面 / 组件 / 架构 / 重构 / 性能 / 迁移** | **[implementation-strategy.md](implementation-strategy.md)** |
-| 准备改代码 | [modification.md](modification.md) |
-| 功能完成 / 收尾验证 | [validation.md](validation.md) |
-| 架构或方案选择 | [decision-making.md](decision-making.md) |
-| 提交前 / 完成报告前 | [code-review.md](code-review.md) |
-| 需要原则校准 | [engineering-principles.md](engineering-principles.md) |
+| Requirement analysis / unclear task | [thinking.md](thinking.md) |
+| **New feature / page / component / architecture / refactor / performance / migration** | **[implementation-strategy.md](implementation-strategy.md)** |
+| About to change code | [modification.md](modification.md) |
+| Feature done / final validation | [validation.md](validation.md) |
+| Architecture or approach choice | [decision-making.md](decision-making.md) |
+| Before commit / before completion report | [code-review.md](code-review.md) |
+| Need principle calibration | [engineering-principles.md](engineering-principles.md) |
 
-**implementation-strategy** 决策链：先确认问题真实 → 寻仓内已有 → 用成熟/官方能力 → 最小可行 → 新增须证明价值 → 简单但不降质量 → 理解上下文再改。
+**implementation-strategy** decision chain: confirm the problem is real → look for what already exists in the repo → use mature/official capabilities → minimal viable → any addition must justify its value → simple without lowering quality → understand context before changing.
 
-琐碎任务可只读本 README + modification 要点；仍禁止无故新增文件或抽象层。
+Trivial tasks may read only this README + key points of modification; still forbidden to add files or abstraction layers without cause.
 
-## 长期成长（强制判断，禁止凑数）
+## Long-term growth (mandatory judgment, no padding)
 
-完成后判断：
+After finishing, judge:
 
-- 是否**可复用**（跨页/跨仓仍成立）
-- 是否**值得沉淀**（有复现或明确价值）
-- 是否影响**未来开发**（公共约定、模式、决策边界）
+- Is it **reusable** (still holds across pages/repos)
+- Is it **worth settling into** (has reproduction or clear value)
+- Does it affect **future development** (shared conventions, patterns, decision boundaries)
 
-若值得：在回复中给出可复用要点；是否写入 `pitfalls.md` / `rules/` 由宿主确认。  
-单仓特例不得升格为通用经验。
+If worth it: give the reusable key points in the reply; whether to write into `pitfalls.md` / `rules/` is confirmed by the host.  
+A single-repo special case must not be promoted to general experience.
 
-**禁止**：为凑数记录无价值内容。
+**Forbidden**: recording worthless content just to pad the count.

@@ -1,32 +1,32 @@
 # Contributing
 
-感谢你改进 **Frontend Engineering Skill**。
+Thank you for improving the **Frontend Engineering Skill**.
 
-## 原则
+## Principles
 
-1. **独立**：不引入对其它具名 Skill 仓库的硬依赖或子模块，也不在本仓库镜像框架文档。
-2. **克制**：优先改文档与规则清晰度，避免无证据扩大正文。
-3. **确认制**：涉及 `design/` 视觉规则、运行时安全墙、P0–P3 风险等级的变更，在 PR 中明确说明影响。
-4. **可追踪**：架构级改动请在 PR 中说明影响范围。
+1. **Independent**: do not introduce hard dependencies or submodules on other named skill repositories, and do not mirror framework documentation in this repository.
+2. **Restraint**: prefer improving the clarity of documents and rules over expanding the body without evidence.
+3. **Confirmation-based**: changes involving `design/` visual rules, the runtime security wall, or the P0–P3 risk levels must state their impact explicitly in the PR.
+4. **Traceable**: for architecture-level changes, describe the scope of impact in the PR.
 
-## 建议流程
+## Suggested workflow
 
-1. Fork / 分支
-2. 小步修改；说明「为什么」
-3. 若新增规则：更新 `rules/catalog.md` 与对应 category（单次相关 ≤ 合理数量）
-4. 若改动 `design/`：确认与 §1 底座、§4 封闭数值清单、§1 渐变白名单不冲突
-5. 打开 PR：写清问题、方案、是否形成长期规则
+1. Fork / branch
+2. Make small changes; explain "why"
+3. If adding a rule: update `rules/catalog.md` and the corresponding category (per-change count ≤ a reasonable number)
+4. If changing `design/`: confirm there is no conflict with the §1 foundation, the §4 closed value list, or the §1 gradient whitelist
+5. Open a PR: state the problem, the solution, and whether it becomes a long-term rule
 
-## 不要做的事
+## What not to do
 
-- 整包粘贴外部 Skill 或平台官方文档进本仓库
-- 在本仓库内新增框架 API / 生命周期摘要（框架知识统一走官方文档，见 SKILL.md 技术栈立场）
-- 提交密钥、个人项目路径、客户数据、PII
-- 把单次未验证经验直接写进 `reference.md` / `pitfalls.md`
+- Pasting an entire external skill or official platform documentation into this repository
+- Adding framework API / lifecycle summaries to this repository (framework knowledge always comes from official docs; see the tech stack stance in SKILL.md)
+- Committing secrets, personal project paths, client data, or PII
+- Writing a single unverified experience directly into `reference.md` / `pitfalls.md`
 
-贡献者与使用者亦受 [DISCLAIMER.md](DISCLAIMER.md) 与 [LICENSE](LICENSE) 约束。
+Contributors and users are also bound by [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
 
-## 本地使用
+## Local usage
 
-将本目录放到 `~/.cursor/skills/frontend-engineering/`（Windows 对应 `%USERPROFILE%\.cursor\skills\frontend-engineering\`）
-或项目的 `.cursor/skills/frontend-engineering/` 后，在对话中启用即可。
+Place this directory at `~/.cursor/skills/frontend-engineering/` (on Windows: `%USERPROFILE%\.cursor\skills\frontend-engineering\`)
+or at `.cursor/skills/frontend-engineering/` in your project, then enable it in the conversation.

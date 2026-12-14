@@ -1,37 +1,37 @@
-# Pitfalls（高频踩坑）
+# Pitfalls (high-frequency pitfalls)
 
-仅收录**多项目或反复验证**的坑；单次现象不作为通用结论。
+Only pitfalls seen across **multiple projects or verified repeatedly** are recorded; a one-off symptom is not a general conclusion.
 
-## 种子条目
+## Seed entries
 
-### PIT-LOAD-001 无关知识污染
+### PIT-LOAD-001 Irrelevant knowledge pollution
 
-在错误栈上下文套用另一框架经验，导致 API/目录臆造。  
-**防法**：强制 project-intelligence → task-routing；框架细节只认仓库依赖版本 + 官方文档。
+Applying another framework's experience in the wrong stack context, which leads to fabricated APIs / directories.  
+**Prevention**: enforce project-intelligence → task-routing; framework details rely only on repository dependency versions + official docs.
 
-### PIT-FACT-001 凭记忆写框架 API
+### PIT-FACT-001 Writing framework APIs from memory
 
-未查当前依赖版本与官方文档，直接按印象写配置项 / 生命周期 / 目录约定。  
-**防法**：SKILL.md §技术栈立场；R-KNOW-001。
+Without checking the current dependency version and official docs, writing config options / lifecycle / directory conventions from impression.  
+**Prevention**: SKILL.md §Tech Stack Stance; R-KNOW-001.
 
-### PIT-SCOPE-001 顺便重构
+### PIT-SCOPE-001 Opportunistic refactoring
 
-修复中扩大 diff，引入无关回归。  
-**防法**：modification 纪律 + R-ENG-001。
+Expanding the diff during a fix and introducing unrelated regressions.  
+**Prevention**: modification discipline + R-ENG-001.
 
-### PIT-PERF-001 无证据优化
+### PIT-PERF-001 Unmeasured optimization
 
-改一堆 memo/虚拟列表却无前后对比。  
-**防法**：R-PERF-001。
+Changing a pile of memo/virtual lists with no before-and-after comparison.  
+**Prevention**: R-PERF-001.
 
-### PIT-SKILL-001 基础 Skill 镜像专业内容
+### PIT-SKILL-001 Base skill mirroring specialized content
 
-把某平台 lifecycle 等细则复制进 frontend-engineering，与专业 Skill 双份维护。  
-**防法**：R-SKILL-BOUND-001 / R-SKILL-OWN-001；走 Skill 路由或官方文档。
+Copying details such as a platform's lifecycle into frontend-engineering and maintaining them twice alongside a specialized skill.  
+**Prevention**: R-SKILL-BOUND-001 / R-SKILL-OWN-001; use skill routing or official docs.
 
-### PIT-SKILL-002 Skill 调用环
+### PIT-SKILL-002 Skill call loop
 
-基础与专业 Skill 互相「交回」执行权，上下文抖动。  
-**防法**：R-SKILL-LOOP-001；并行职责划分而非互相调用。
+The base skill and a specialized skill keep "handing execution back" to each other, causing context churn.  
+**Prevention**: R-SKILL-LOOP-001; split responsibilities in parallel instead of calling each other.
 
 

@@ -1,19 +1,19 @@
-# 完成前自检（code-review）
+# Pre-completion self-check (code-review)
 
-提交前 / 完成报告前使用。与 [review.md](../review.md) 一起看。
+Use before commit / before the completion report. Read together with [review.md](../review.md).
 
-## 检查清单
+## Checklist
 
-- [ ] 改动映射回任务目标，无范围漂移  
-- [ ] 风格跟随仓库  
-- [ ] 无编造 API / 字段 / 目录  
-- [ ] 错误与边界状态已处理（或用户明确只要快乐路径）  
-- [ ] 订阅 / timer / listener 有清理  
-- [ ] 无明显安全问题（密钥、注入、危险 HTML）  
-- [ ] 验证结论诚实（未验不写「已验证」）  
-- [ ] 是否值得沉淀已判断（禁止凑数）  
+- [ ] Changes map back to the task goal, no scope drift  
+- [ ] Style follows the repo  
+- [ ] No fabricated API / fields / directories  
+- [ ] Error and edge states handled (or the user explicitly wants only the happy path)  
+- [ ] Subscriptions / timers / listeners are cleaned up  
+- [ ] No obvious security issues (secrets, injection, dangerous HTML)  
+- [ ] Validation conclusion is honest (do not write "verified" when unverified)  
+- [ ] Whether it is worth settling into has been judged (no padding)  
 
-## 禁止
+## Forbidden
 
-- 把 review 写成空话套话。
-- 把未确认内容直接写入 official / pitfalls。
+- Writing review as empty boilerplate.
+- Writing unconfirmed content directly into official / pitfalls.

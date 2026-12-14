@@ -1,43 +1,43 @@
-# 技术栈检测（technology-detector）
+# Technology stack detection (technology-detector)
 
-基于仓库文件与依赖**举证**，禁止凭空断言。
+Based on repo files and dependencies, **provide evidence**; never assert without basis.
 
-## 语言
+## Language
 
-| 信号 | 结论 |
+| Signal | Conclusion |
 |------|------|
-| `tsconfig.json` + `.ts/.tsx` 为主 | TypeScript |
-| 仅 `.js/.jsx/.vue` 且无 TS 配置 | JavaScript |
-| 混用 | 写明主路径与例外目录 |
+| `tsconfig.json` + mostly `.ts/.tsx` | TypeScript |
+| Only `.js/.jsx/.vue` and no TS config | JavaScript |
+| Mixed | State the main path and the exception directories |
 
-## 框架 / 元框架（依赖 + 配置双重确认）
+## Framework / meta-framework (confirmed by both dependencies + config)
 
-| 信号 | 结论 |
+| Signal | Conclusion |
 |------|------|
-| `vue` ^2 + Options 为主 | Vue2 |
+| `vue` ^2 + mostly Options API | Vue2 |
 | `vue` ^3 / `<script setup>` | Vue3 |
-| `nuxt` | Nuxt（注明 2/3） |
+| `nuxt` | Nuxt (note 2/3) |
 | `react` + `next` | React + Next.js |
-| `react` 无 next | React（CRA/Vite/RSBuild 等另注） |
+| `react` without next | React (note CRA/Vite/RSBuild etc. separately) |
 | `@angular/core` | Angular |
-| `pages.json` + `manifest.json` + `@dcloudio/uni-app` 或 uni 目录 | uni-app |
-| `electron` / `electron-builder` | Electron（可叠 Vue/React） |
+| `pages.json` + `manifest.json` + `@dcloudio/uni-app` or a uni directory | uni-app |
+| `electron` / `electron-builder` | Electron (may layer Vue/React) |
 
-## 构建工具
+## Build tool
 
-| 信号 | 结论 |
+| Signal | Conclusion |
 |------|------|
 | `vite.config.*` | Vite |
 | `webpack.config.*` / `react-scripts` | Webpack / CRA |
-| `next.config.*` | Next 内置（Webpack/Turbopack） |
-| `rsbuild` / `rspack` | Rspack 系 |
-| HBuilderX uni 且无 vite | 注明 HBuilderX / 传统 uni 构建 |
+| `next.config.*` | Next built-in (Webpack/Turbopack) |
+| `rsbuild` / `rspack` | Rspack family |
+| HBuilderX uni with no vite | Note HBuilderX / legacy uni build |
 
-## UI / 状态（抽样，不穷尽）
+## UI / state (sampled, not exhaustive)
 
-查 `package.json` dependencies：Pinia / Vuex / Redux / Zustand / MobX / Jotai；Ant Design / Element / Naive / MUI / Antd-mobile 等。  
-**未出现则写「未检测到」，禁止假设已安装。**
+Check `package.json` dependencies: Pinia / Vuex / Redux / Zustand / MobX / Jotai; Ant Design / Element / Naive / MUI / Antd-mobile etc.  
+**If absent, write "not detected"; forbidden to assume it is installed.**
 
-## 输出
+## Output
 
-并入【项目识别】卡片的「语言 / 框架 / 构建」字段；置信度低时标注「待核实」。
+Merge into the "language / framework / build" fields of the [Project detection] card; mark "to be verified" when confidence is low.

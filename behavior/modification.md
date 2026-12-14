@@ -1,23 +1,23 @@
-# 代码修改纪律（modification）
+# Code modification discipline (modification)
 
-约束「改什么、不改什么」。与 SKILL 的最小修改、P0–P3 一致。
+Constrains "what to change and what not to". Consistent with the SKILL's minimal modification and P0–P3.
 
-## 必须
+## Must
 
-1. **只修改当前任务相关代码** — 文件与 diff 应能映射回任务目标。
-2. **保持已有代码风格** — 命名、缩进、组合式/选项式、目录习惯跟随仓库。
-3. **优先复用已有能力** — 现有组件、工具、请求封装、样式变量优先于新建平行实现。
-4. **分析修改影响** — 公共 API、全局状态、路由、构建配置、调用方。
-5. **删除因本次修改产生的无用代码** — 死 import、废弃分支、临时注释逻辑。
+1. **Only modify code relevant to the current task** — files and diffs should map back to the task goal.
+2. **Keep existing code style** — naming, indentation, composition/options style, directory conventions follow the repo.
+3. **Prefer reusing existing capabilities** — existing components, utilities, request wrappers, style variables take priority over new parallel implementations.
+4. **Analyze modification impact** — public API, global state, routing, build config, callers.
+5. **Remove dead code created by this change** — dead imports, deprecated branches, temporary commented-out logic.
 
-## 禁止
+## Forbidden
 
-- 顺手优化无关代码。
-- 无理由重构（「顺便整理一下」）。
-- 为未来未知需求增加复杂抽象（过早设计）。
-- 修改当前正常工作且与任务无关的模块。
-- 扩大公共 API / 全局状态 / 路由，却未升为需确认项。
+- Optimizing unrelated code along the way.
+- Refactoring without reason ("tidy it up while I'm here").
+- Adding complex abstraction for future unknown requirements (premature design).
+- Modifying modules that currently work and are unrelated to the task.
+- Expanding public API / global state / routing without escalating to a confirmation item.
 
-## 范围失控时
+## When scope drifts
 
-立即停下：撤回无关改动，或升为 P1 向用户说明影响后再继续。
+Stop immediately: revert unrelated changes, or escalate to P1 to explain the impact to the user before continuing.

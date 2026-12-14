@@ -1,50 +1,50 @@
-# 项目识别（project-detector）
+# Project detection (project-detector)
 
-进入仓库后的**第一步**。目标：用最少读取建立可行动识别，再交给 technology / architecture / task-routing。
+The **first step** after entering a repo. Goal: establish an actionable detection with minimal reading, then hand off to technology / architecture / task-routing.
 
-**禁止**：未识别就按「常见商城 / 某母项目」臆造目录、组件名、接口。  
-**禁止**：为识别通读 design 族文件或 rules categories。
+**Forbidden**: fabricating directories, component names, or APIs based on "a common mall / some parent project" without detection.  
+**Forbidden**: reading through design family files or rules categories just to detect.
 
-## 何时做
+## When to do it
 
-| 时机 | 深度 |
+| Timing | Depth |
 |------|------|
-| 本会话第一次改该仓 | **标准识别** |
-| 已识别，只改局部 | 复用结论；补读相关文件 |
-| 一行文案 / 单样式 | **最小识别**（确认栈与路径即可） |
-| 空仓从零 | 建项问卷：端、栈、包管理器、TS 与否 |
+| First change to this repo in this session | **Standard detection** |
+| Already detected, only changing a local part | Reuse conclusions; read the relevant files additionally |
+| One line of copy / a single style | **Minimal detection** (just confirm stack and paths) |
+| Empty repo from scratch | Setup questionnaire: client, stack, package manager, TS or not |
 
-## 标准识别顺序（可并行工具）
+## Standard detection order (tools may run in parallel)
 
-1. 根配置：`package.json` / `pnpm-workspace` / `lerna`、锁文件、`tsconfig`、`jsconfig`  
-2. 框架入口：`vite.config.*`、`next.config.*`、`nuxt.config.*`、`angular.json`、`vue.config.js`、`pages.json`+`manifest.json`（uni-app）  
-3. 目录指纹：`src/`、`app/`、`pages/`、`packages/`、`apps/`  
-4. 继续：[technology-detector.md](technology-detector.md) → [architecture-detector.md](architecture-detector.md) → [task-routing.md](task-routing.md)
+1. Root config: `package.json` / `pnpm-workspace` / `lerna`, lock file, `tsconfig`, `jsconfig`  
+2. Framework entry: `vite.config.*`, `next.config.*`, `nuxt.config.*`, `angular.json`, `vue.config.js`, `pages.json`+`manifest.json` (uni-app)  
+3. Directory fingerprint: `src/`, `app/`, `pages/`, `packages/`, `apps/`  
+4. Continue: [technology-detector.md](technology-detector.md) → [architecture-detector.md](architecture-detector.md) → [task-routing.md](task-routing.md)
 
-## 输出卡片（写入对话即可）
+## Output card (writing into the conversation is enough)
 
 ```
-【项目识别】
-语言：
-框架 / 元框架：
-构建工具：
-项目类型：（商城 / 管理后台 / 企业系统 / 内容平台 / 工具 / 移动端 / Web …）
-工程状态：（新项目 / 维护 / 重构 / 性能优化 / Bug 修复）
-目录形态：
-状态管理 / UI 库：（以仓库事实为准，未知则写「未确认」）
-规模印象：（小 / 中 / 大；基于 pages·packages·依赖面，非精确度量）
-本次模式：A–G
-拟读文件：（由 task-routing 列出）
+[Project detection]
+Language:
+Framework / meta-framework:
+Build tool:
+Project type: (mall / admin dashboard / enterprise system / content platform / tool / mobile / Web …)
+Engineering state: (new project / maintenance / refactor / performance optimization / bug fix)
+Directory shape:
+State management / UI library: (based on repo facts; write "unconfirmed" if unknown)
+Scale impression: (small / medium / large; based on pages·packages·dependency surface, not an exact measure)
+Current mode: A–G
+Files to read: (listed by task-routing)
 ```
 
-## 工程状态推断（低置信度，须标注）
+## Engineering state inference (low confidence, must be marked)
 
-| 信号 | 可能状态 |
+| Signal | Possible state |
 |------|----------|
-| 空仓 / 仅脚手架 | 新项目 |
-| 大量业务页 + 稳定依赖 | 维护 / 二次开发 |
-| 用户明确重构/迁移 | 重构 / 技术迁移 |
-| 用户明确性能/卡顿 | 性能优化 |
-| 报错 / 错误行为 | Bug 修复 |
+| Empty repo / scaffold only | New project |
+| Many business pages + stable dependencies | Maintenance / secondary development |
+| User explicitly refactoring/migrating | Refactor / technology migration |
+| User explicitly mentions performance/lag | Performance optimization |
+| Error / buggy behavior | Bug fix |
 
-不确定时写「未确认」，用任务意图补全，不硬猜。
+When unsure, write "unconfirmed", fill in from task intent, do not guess hard.

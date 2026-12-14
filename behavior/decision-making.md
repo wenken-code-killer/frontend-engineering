@@ -1,30 +1,30 @@
-# 技术决策方式（decision-making）
+# Technical decision-making (decision-making)
 
-多方案时如何选。不存放具体技术答案。
+How to choose when there are multiple approaches. Holds no concrete technical answers.
 
-## 何时启用
+## When to enable
 
-- 存在 ≥2 种合理实现路径。
-- 涉及架构、公共 API、状态方案、路由、构建、迁移。
-- 取舍影响面超出当前文件。
+- There are ≥2 reasonable implementation paths.
+- Involves architecture, public API, state approach, routing, build, migration.
+- The trade-off blast radius exceeds the current file.
 
-## 必须输出
+## Must output
 
 ```
-方案 A：… 收益 / 成本 / 风险
-方案 B：… 收益 / 成本 / 风险
-建议（非决定）：…
-待宿主确认（若 P1）：…
+Option A: … benefit / cost / risk
+Option B: … benefit / cost / risk
+Recommendation (not a decision): …
+To be confirmed by host (if P1): …
 ```
 
-## 原则
+## Principles
 
-- 用「建议 / 可以考虑」；**不替宿主决定**。  
-- P1 项必须停下来确认。  
-- 重要决策以书面形式交宿主确认，不擅自落盘。  
-- 与仓内既有约定冲突时，以仓库事实为准。
+- Use "recommend / could consider"; **do not decide for the host**.  
+- P1 items must stop for confirmation.  
+- Important decisions are delivered to the host in writing for confirmation; do not persist them on your own.  
+- When conflicting with existing repo conventions, repo facts take precedence.
 
-## 禁止
+## Forbidden
 
-- 隐瞒劣势只推销偏好方案。
-- 用未经识别确认的栈假设做决策依据。
+- Hiding disadvantages to only promote a preferred approach.
+- Basing decisions on stack assumptions that have not been confirmed by detection.

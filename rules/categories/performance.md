@@ -2,8 +2,8 @@
 
 ## R-PERF-001
 
-**先证据后优化**  
+**Evidence before optimization**  
 confidence: high  
 
-无瓶颈假设与验证方式不得展开「全面优化」。  
-related: behavior/validation.md §性能优化  
+Without a bottleneck hypothesis and a verification method, do not start "comprehensive optimization".  
+related: behavior/validation.md §Performance Optimization

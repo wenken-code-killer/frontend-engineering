@@ -1,358 +1,358 @@
-# B · 艺术运动与时代记忆（7 种）
+# B · Art movements and era memory (7 styles)
 
-> **按需加载**：仅在 `design-styles.md` §10 索引中确认命中本族后读取；禁止一次加载全部 6 个族文件。
-> **来源**：SPICYTATER「设计风格」公开目录完整蒸馏（33/33 词条、132 章节，2026-11-12）。
-> **裁决**：本文件提供「风格是否成立」的判断标准与需求写法；具体数值 token 仍以 `design-styles.md` §1 底座、§4 封闭清单为准，冲突时无障碍优先、仓库事实优先。
+> **Load on demand**: read only after the `design-styles.md` §10 index confirms a match with this family; never load all 6 family files at once.
+> **Source**: complete distillation of the public SPICYTATER "design styles" catalog (33/33 entries, 132 sections, 2026-11-12).
+> **Arbitration**: this file provides the criteria for "whether a style holds up" and how to write the brief; concrete value tokens still follow `design-styles.md` §1 foundation and §4 closed list. On conflict, accessibility wins and repository facts win.
 
-**什么时候选它**：品牌需要强烈时代识别、文化气质或世界观
+**When to choose it**: when the brand needs strong era recognition, cultural character or a world view
 
-**典型风险**：变成复古滤镜 / 随机装饰墙；几何与图案不解释信息
-
----
-
-## art-deco · 装饰艺术 Art Deco
-
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/art-deco>
-
-**一句话定义**：用对称几何、阶梯线条、金属质感和高对比色，把空间、奢华与秩序组织成可辨认的视觉仪式。
-
-**适用语境**：当一个页面需要显得隆重、精致而且有时代感时，Art Deco 用清晰的几何秩序承载内容，而不是用装饰遮住内容。
-
-**视觉标签**：`ART DECO` · `MIDNIGHT BLUE / BRASS` · `ENTER THE THEATER →`
-
-### ① 核心问题 · Art Deco 把页面做成一场有秩序的入场仪式
-
-装饰艺术 Art Deco 不是把界面变成金色复古海报，而是用对称轴线、阶梯轮廓、扇形放射和克制的金属高光组织阅读顺序。它通常让深色舞台承托奶油色文字，把标题、时间和主要入口放在一条可辨认的中轴上；装饰越有存在感，信息关系就越要清楚。
-
-- 先用对称、轴线和重复比例建立庄重秩序，再用阶梯或扇形几何给页面一个明确的时代识别。
-- 深蓝、黑漆、象牙白、祖母绿或酒红可以形成舞台感，黄铜和金色只在标题、边界和主要入口处做高光。
-- 标题、日期、价格或场次必须保持真实的阅读优先级，装饰线不能穿过文字，也不能让入口变成难以识别的图案。
-- 不同页面可以有不同的比例和色调：电影页强调中央标题，珠宝页强调材质留白，酒店页强调建筑感与预订动作。
-
-### ② 设计原则
-
-Art Deco 最容易被做成表面风格：黑底、金字、几条对角线，再加一个复古字体。这样得到的只是复古滤镜，并没有建立页面的秩序。真正的装饰艺术会让几何比例、材质对比和信息层级互相解释：用户知道哪里是舞台、哪里是内容、哪里是入口。
-
-- 如果每个标题、边框和按钮都使用金色，页面会失去高光，金属色也无法帮助用户找到重点。
-- 如果几何图形不能说明中心轴、内容分组或方向，它们只是背景噪声，不是 Art Deco 的结构。
-- 如果复古字体压缩中文、日期或按钮文字，时代感就变成可读性问题；标题字号、最大字宽和行高必须一起调。
-
-先确定页面的仪式中心，再分配装饰、材质和高光；让用户能在第一眼认出场景，第二眼找到实际动作。
-
-### ③ 典型使用场景
-
-- 电影宫殿首映页：用中央片名和场次表制造入场仪式，票务入口仍然清楚。
-- 珠宝私享系列页：用奶油色留白、祖母绿和细金线突出作品材质，把预约作为唯一主要动作。
-- 大饭店套房预订页：用建筑式标题区表达场所感，用独立预订面板承载日期、房型和入住动作。
-
-**演示样张**
-
-- **电影宫殿首映页**：中央片名、开场时间和场次表组成清楚的入场轴线。
-- **珠宝私享系列页**：作品、材质和预约动作被放进一张留白更多的私享目录。
-- **大饭店套房预订页**：建筑式标题负责认出场所，独立面板负责日期、房型和预订。
-
-### ④ 交给 Agent · 怎样把 Art Deco 需求交给 Agent？
-
-> 请制作一张装饰艺术 Art Deco 风格的完整页面：先确定一个真实的高仪式感语境，例如电影首映、珠宝私享或历史酒店，再用对称轴线、阶梯或扇形几何组织标题、内容和主要入口。请使用深色舞台配合象牙白文字，并用黄铜、祖母绿或酒红做克制的结构高光；不要只堆金色、复古字体和装饰线。页面必须让用户第一眼认出场景，第二眼找到日期、价格、场次或预订动作。请让 720px 以下收拢为单列，390px 和 320px 下保留完整标题、关键详情和主要按钮，缩小装饰边界但不裁切文字、不产生横向滚动。
+**Typical risks**: turns into a retro filter / random ornament wall; geometry and pattern do not explain information
 
 ---
 
-## bauhaus · 包豪斯 Bauhaus
+## art-deco · Art Deco
 
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/bauhaus>
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/art-deco>
 
-**一句话定义**：用基础几何、有限色彩、清楚网格和功能优先的结构让形式直接服务内容。
+**One-line definition**: uses symmetrical geometry, stepped lines, metallic texture and high-contrast color to organize space, luxury and order into a recognizable visual ritual.
 
-**适用语境**：当页面需要把展览、产品、建筑或工坊信息整理成清楚的视觉系统时，包豪斯用几何形体、强对比和可复用的结构建立秩序。
+**Applicable context**: when a page must feel ceremonial, refined and of its era, Art Deco carries content with a clear geometric order instead of covering content with ornament.
 
-**视觉标签**：`FORM / FUNCTION` · `LET STRUCTURE SPEAK` · `GEOMETRY · COLOR · CRAFT`
+**Visual tags**: `ART DECO` · `MIDNIGHT BLUE / BRASS` · `ENTER THE THEATER →`
 
-### ① 核心问题 · 让形式说明功能
+### ① Core problem · Art Deco turns the page into an orderly entrance ritual
 
-包豪斯把页面当成一套可以被理解、制作和继续使用的视觉系统：几何形体建立骨架，黑白底保持清楚，红黄蓝负责强调，标题、编号、材料和动作说明对象与功能。它可以醒目，但每一个形体都要有位置和用途。
+Art Deco is not about turning the interface into a golden retro poster; it uses symmetrical axes, stepped outlines, fan-shaped rays and restrained metallic highlights to organize reading order. It typically places cream text on a dark stage, putting the title, time and main entry on one recognizable central axis; the more presence the ornament has, the clearer the information relationships must be.
 
-- 先用网格和基础形体建立关系，再决定颜色和装饰，不让几何图形抢走功能信息。
-- 用编号、尺寸、材料、路线和状态让页面具备可查找、可继续操作的结构。
-- 在 720px、390px 和 320px 下优先保留标题、几何主体、功能说明和主要入口，窄屏收拢装饰而不是压缩文字。
+- First build ceremonial order with symmetry, axes and repeated proportions, then give the page a clear era identity with stepped or fan geometry.
+- Deep blue, black lacquer, ivory, emerald or wine red can create a stage feel; brass and gold highlight only the title, boundaries and main entry.
+- Titles, dates, prices or showtimes must keep a real reading priority; ornament lines must not cut through text, nor turn the entry into a hard-to-recognize pattern.
+- Different pages can have different proportions and tones: a cinema page emphasizes a central title, a jewelry page emphasizes material and whitespace, a hotel page emphasizes architectural feel and the booking action.
 
-### ② 设计原则
+### ② Design principles
 
-包豪斯容易被误解成红黄蓝几何装饰，或只是一套粗体无衬线字体。真正的重点是把形式、材料和功能放进一套清楚的系统：用户能看懂对象是什么、为什么这样排列，以及下一步要做什么。
+Art Deco is most easily reduced to a surface style: black background, gold type, a few diagonals, plus a retro font. That yields only a retro filter without establishing page order. Real Art Deco lets geometric proportion, material contrast and information hierarchy explain each other: the user knows where the stage is, where the content is, and where the entry is.
 
-- 它和装饰性几何海报不同，圆、方、三角和色块必须承担对象、方向或层级功能。
-- 它和普通卡片网格不同，网格服务于尺寸、路线、编号和功能关系，不是把所有内容平均切块。
-- 它和极简黑白页面不同，少量高纯度颜色可以承担识别与行动，但不能替代文字说明。
+- If every title, border and button uses gold, the page loses its highlights and the metallic color can no longer help the user find what matters.
+- If geometric shapes cannot explain a central axis, content grouping or direction, they are background noise, not Art Deco structure.
+- If retro fonts compress headings, dates or button labels, era identity becomes a readability problem; heading size, maximum line width and line height must be tuned together.
 
-### ③ 典型使用场景
+First determine the page's ceremonial center, then distribute ornament, material and highlights; let the user recognize the scenario at first glance and find the actual action at the second.
 
-包豪斯可以进入校园导览、产品设计档案和展览活动页等不同内容任务。下面三张样张共享几何语法、编号和强对比，但分别围绕找路、理解产品和参加活动组织页面。
+### ③ Typical use cases
 
-- 校园导览图：让颜色、分区和路线承担方向功能。
-- 产品设计档案：让对象、尺寸、材料和用途沿统一网格排列。
-- 展览海报与活动页：让几何主视觉服务日期、地点和参加入口。
+- Movie palace premiere page: uses a central film title and showtime table to create an entrance ritual, while the ticketing entry stays clear.
+- Jewelry private collection page: uses cream whitespace, emerald and fine gold lines to highlight the material of the pieces, with booking as the only primary action.
+- Grand hotel suite booking page: uses an architectural title area to express the sense of place, and an independent booking panel to carry dates, room types and the check-in action.
 
-**演示样张**
+**Demo samples**
 
-- **校园导览图**：颜色、分区和路线共同回答下一站在哪里。
-- **产品设计档案**：对象、材料、尺寸和用途被整理成可复用的目录页。
-- **展览海报与活动页**：几何主视觉和日期、地点、参加入口同时清楚。
+- **Movie palace premiere page**: central film title, opening time and showtime table form a clear entrance axis.
+- **Jewelry private collection page**: pieces, materials and the booking action sit in a private catalog with more whitespace.
+- **Grand hotel suite booking page**: the architectural title identifies the place, the independent panel handles dates, room types and booking.
 
-### ④ 交给 Agent · 怎样把包豪斯需求交给 Agent？
+### ④ For the Agent · How to hand an Art Deco brief to the Agent?
 
-> 请制作一张包豪斯风格的完整中文页面：先确定内容任务，例如校园导览图、产品设计档案或展览海报与活动页，再用基础几何、黑白底、少量红黄蓝、清楚网格、编号、材料/尺寸说明和主要动作建立功能秩序。几何形体必须说明对象、方向或层级，不要把红黄蓝当作通用背景；不要套浏览器窗口壳，不要把内容做成等宽卡片墙。请在 720px、390px 和 320px 下检查标题、编号、说明、日期和主要入口完整可读。
-
----
-
-## futurism · 未来主义 Futurism
-
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/futurism>
-
-**一句话定义**：用深色空间、实时信号、轨道线和高亮色把复杂系统变成一条可读的未来路径，而不是堆叠科幻装饰。
-
-**适用语境**：当产品需要呈现任务状态、实时数据或未知环境的探索路径时，未来主义用清晰的系统关系表达下一步。
-
-**视觉标签**：`ORBIT / MISSION NET` · `LET THE NEXT STEP ARRIVE FIRST` · `LOW ORBIT MISSION · TRACK 04`
-
-### ① 核心问题 · 让下一步先于现在抵达
-
-未来主义 Futurism 把任务、轨道、实时信号和未知空间组织成可读的系统表面，让人先看见正在发生什么，再进入下一步。它不是黑底霓虹的装饰集合，而是对复杂状态的主动编排。
-
-- 用深色空间、细网格和坐标关系建立未来环境，但不要让网格覆盖文字或焦点。
-- 用青色、洋红和荧光绿表达不同信号，颜色必须和标签、数值或状态文字一起出现。
-- 用短暂的信号进入、轨道移动或状态确认制造时间感，减少长句滚动和无意义的闪烁。
-
-判断页面是否真正未来主义，可以先拿掉网格与高亮色，再看任务、数据和下一步是否仍然成立；如果只剩一张炫目的黑色海报，就还没有把未来感和真实系统联系起来。
-
-### ② 设计原则
-
-未来主义容易和深色界面、赛博朋克、科技感营销页混在一起。它的核心不是黑底、发光或代码字体，而是把尚未稳定的系统状态、空间关系和下一步动作提前组织出来。
-
-- 它和深色界面的差别在于未来主义需要空间、信号和时间关系，深色只是环境，不是全部内容。
-- 它和赛博朋克的差别在于未来主义更强调任务、数据和可操作路径，不依赖噪声、故障和霓虹装饰制造气氛。
-- 它和科技感营销页的差别在于未来主义要呈现系统正在运行，不能只用抽象渐变和一句未来口号。
-
-一个实用判断是：去掉网格、发光和装饰线后，用户是否仍能知道任务是什么、状态如何、下一步在哪里；再逐项恢复视觉信号，看它是否真的增加了空间或时间信息。
-
-### ③ 典型使用场景
-
-未来主义的样张要覆盖不同真实系统：任务控制需要实时遥测，轨道追踪需要空间路径，地球观测需要图层与时间比较。下面三张页面采用不同内容结构，只共享信号、坐标和未来空间的视觉语言。
-
-- 轨道任务控制：让任务目标、遥测模块和下一次校正形成控制路径。
-- 月球轨道追踪：让轨道图、距离和时间窗口共同解释空间变化。
-- 地球观测站：让图层、时间序列和观测结论形成探索路径。
-
-**演示样张**
-
-- **轨道任务控制**：任务目标、遥测模块和下一次校正形成控制路径。
-- **月球轨道追踪**：轨道图、距离和时间窗口共同解释正在发生的空间变化。
-- **地球观测站**：图层、时间序列和观测结论形成从探索到判断的路径。
-
-### ④ 交给 Agent · 怎样把未来主义需求交给 Agent？
-
-> 请制作一张未来主义风格的完整中文页面：先确定一个真实的任务或观测系统，再用深色单层表面、细网格、坐标线和少量青色或洋红信号表达空间与状态。必须让标题、数据、进度和下一步动作在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要用统一背景包住所有内容，也不要把页面做成只有霓虹渐变的海报。
+> Please build a complete page in the Art Deco style: first determine a real high-ceremony context, for example a film premiere, a private jewelry viewing or a historic hotel, then organize the title, content and main entry with symmetrical axes and stepped or fan geometry. Use a dark stage with ivory text, and use brass, emerald or wine red for restrained structural highlights; do not just pile up gold, retro fonts and ornament lines. The page must let the user recognize the scenario at first glance and find the date, price, showtime or booking action at the second. Below 720px collapse to a single column; at 390px and 320px keep the full title, key details and primary buttons, shrink ornament boundaries but do not clip text or produce horizontal scroll.
 
 ---
 
-## maximalism · 极繁主义 Maximalism
+## bauhaus · Bauhaus
 
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/maximalism>
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/bauhaus>
 
-**一句话定义**：用高密度色彩、图案、材质、字体和图像建立有规则的丰富感，让页面先形成强烈记忆点，再把信息与行动组织清楚。
+**One-line definition**: uses basic geometry, limited color, a clear grid and function-first structure so form directly serves content.
 
-**适用语境**：当文化活动、艺术品牌、时装商品或餐饮空间需要表达鲜明个性，并且愿意让视觉内容成为品牌体验的一部分时，极繁主义用经过编排的丰盛感取代冷静的留白。
+**Applicable context**: when a page must organize exhibition, product, architecture or workshop information into a clear visual system, Bauhaus uses geometric forms, strong contrast and reusable structure to establish order.
 
-**视觉标签**：`MAXIMALISM` · `NIGHT SHIFT / CITY FESTIVAL` · `VIEW FULL SCHEDULE`
+**Visual tags**: `FORM / FUNCTION` · `LET STRUCTURE SPEAK` · `GEOMETRY · COLOR · CRAFT`
 
-### ① 核心问题 · 让丰富感有自己的秩序
+### ① Core problem · Let form explain function
 
-极繁主义 Maximalism 不是把页面尽可能塞满，而是让色彩、图案、材质、图像和文字共同组成一个有记忆点的视觉世界。它可以很大胆、很冲突、很密集，但主标题、当前内容和主要入口仍需要被读者迅速找到。
+Bauhaus treats the page as a visual system that can be understood, built and reused: geometric forms establish the skeleton, a black-and-white base keeps clarity, red yellow and blue carry emphasis, and titles, numbering, materials and actions explain the object and its function. It can be striking, but every form needs a position and a purpose.
 
-- 先选定两到三种主色作为锚点，再用高饱和对比色制造节奏；颜色多不等于层级多。
-- 让大图案承担背景气氛，小图案承担纹理和重复，文字与内容对象则占据更稳定的阅读层。
-- 可以混用不同字体、比例和边界，但需要用重复的字号、位置或形状把冲突编排成节奏。
-- 保留少量中性或安静区域承载时间、价格、菜单和行动；留白不是风格失败，而是让丰富内容被读懂的换气口。
+- First establish relationships with the grid and basic forms, then decide color and ornament, so geometric shapes do not steal functional information.
+- Use numbering, dimensions, materials, routes and statuses to give the page a structure that can be searched and continued.
+- At 720px, 390px and 320px prioritize the title, geometric subject, functional description and main entry; on narrow screens collapse ornament rather than compressing text.
 
-最容易误读的地方是把极繁主义做成随机装饰墙。真正的极繁页面会让每一层都为品牌记忆、内容对象或下一步动作服务；如果删掉装饰后信息关系完全无法成立，说明页面依赖噪声而不是设计。
+### ② Design principles
 
-### ② 设计原则
+Bauhaus is easily misunderstood as red-yellow-blue geometric ornament, or just a bold sans-serif typeface. The real point is putting form, material and function into one clear system: the user can understand what the object is, why it is arranged this way, and what to do next.
 
-极繁主义和趣味插画、孟菲斯、复古网页风格都可能使用强烈颜色与装饰，但它们的重点不同。极繁主义关注的是多种视觉材料如何被编排成一个丰富系统，而不是某一种插画语言、几何形状或年代滤镜。
+- Unlike a decorative geometric poster, circles, squares, triangles and color blocks must carry object, direction or hierarchy functions.
+- Unlike an ordinary card grid, the grid serves dimensions, routes, numbering and functional relationships, not slicing all content into equal blocks.
+- Unlike a minimalist black-and-white page, a small amount of high-purity color can carry recognition and action, but cannot replace text descriptions.
 
-- 它和混乱的差别在于有意的层级：用户仍能分辨品牌世界、当前内容、辅助信息和主要动作。
-- 它和孟菲斯的差别在于不固定依赖几何贴纸与八十年代图形；极繁主义可以使用摄影、纹理、字体、插画和空间叠层。
-- 它和复古网页的差别在于不把闪烁、像素或旧式控件当成必要条件；怀旧只是可选的内容语气。
-- 它和单纯的大图品牌页的差别在于页面内部仍有丰富的内容关系，而不是只有一张满版图像和一句口号。
+### ③ Typical use cases
 
-判断一张页面是否成立，可以先问三个问题：第一眼记住的是什么，第二眼要读什么，第三步要做什么。如果答案都被同一层装饰抢走，就需要减少材料或重新建立比例，而不是继续添加元素。
+Bauhaus can enter different content tasks such as a campus guide, a product design archive and an exhibition event page. The three samples below share geometric grammar, numbering and strong contrast, but organize the page around wayfinding, understanding a product and attending an event respectively.
 
-### ③ 典型使用场景
+- Campus guide map: lets color, zones and routes carry a wayfinding function.
+- Product design archive: lets objects, dimensions, materials and uses line up along a unified grid.
+- Exhibition poster and event page: lets the geometric key visual serve date, location and the attend entry.
 
-极繁主义真正有价值的地方，是它能随页面任务改变内容对象和版式节奏，而不是把同一张彩色海报复制三次。下面的样张分别模拟文化活动、艺术商品和主题餐饮页面。
+**Demo samples**
 
-- 夜间文化节首页：用层叠海报建立活动记忆，再把当前节目、日期和购票入口固定在可读锚点上。
-- 艺术时装集合页：让图像和图案成为商品世界的一部分，同时保留单品信息、系列故事和进入详情的路径。
-- 主题餐馆菜单页：用插画、纹理和强色表达空间个性，再用菜单分组、价格和预约动作控制信息密度。
+- **Campus guide map**: color, zones and routes together answer where the next stop is.
+- **Product design archive**: objects, materials, dimensions and uses are organized into a reusable catalog page.
+- **Exhibition poster and event page**: geometric key visual, date, location and attend entry are clear at the same time.
 
-**演示样张**
+### ④ For the Agent · How to hand a Bauhaus brief to the Agent?
 
-- **夜间文化节首页**：层叠海报建立活动记忆，节目和购票入口保持清楚。
-- **艺术时装集合页**：饱和图像与重复图案构成品牌世界，单品信息仍可扫描。
-- **主题餐馆菜单页**：插画和纹理填充空间，但分类、价格和预约动作保持对齐。
-
-### ④ 交给 Agent · 怎样把极繁主义需求交给 Agent？
-
-> 请制作一个极繁主义风格的完整页面，先选择真实语境，例如夜间文化节首页、艺术时装集合页或主题餐馆菜单页，再围绕一个明确的主标题、内容对象和主要入口组织丰富视觉。请使用两到三种主色作为锚点，叠加不同尺度的图案、纹理、图像和字体，但用重复的比例、位置或形状建立节奏；保留一块相对安静的区域承载时间、价格、菜单或下一步动作。不要把随机贴纸、无意义动画、满版渐变或复古滤镜当成极繁主义本身。页面在 720px、390px 和 320px 下要收拢次要装饰，保留完整标题、当前内容、关键数据和主要按钮，不裁切文字，不产生横向滚动。
+> Please build a complete page with real Chinese copy in the Bauhaus style: first determine the content task, for example a campus guide map, a product design archive or an exhibition poster and event page, then establish functional order with basic geometry, a black-and-white base, a small amount of red yellow and blue, a clear grid, numbering, material/dimension descriptions and a primary action. Geometric forms must explain object, direction or hierarchy; do not use red yellow and blue as a generic background; do not wrap it in a browser window shell, and do not turn content into an equal-width card wall. At 720px, 390px and 320px check that titles, numbering, descriptions, dates and main entry points are fully readable.
 
 ---
 
-## memphis · 孟菲斯 Memphis
+## futurism · Futurism
 
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/memphis>
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/futurism>
 
-**一句话定义**：用大胆色块、几何形状、装饰图案和有意不规整的组合，让页面从功能容器变成有故事的视觉对象。
+**One-line definition**: uses dark space, live signals, orbital lines and highlight colors to turn a complex system into a readable future path, instead of stacking sci-fi ornament.
 
-**适用语境**：当活动、文化、生活方式或创意作品需要摆脱沉闷的统一感时，孟菲斯用强烈的形状和颜色制造记忆点，同时保留内容与动作的秩序。
+**Applicable context**: when a product must present task status, live data or the exploration path of an unknown environment, futurism expresses the next step through clear system relationships.
 
-**视觉标签**：`MEMPHIS CITY CULTURE` · `LET THE PAGE TELL A STRANGE STORY` · `SHAPE · COLOR · CONTENT`
+**Visual tags**: `ORBIT / MISSION NET` · `LET THE NEXT STEP ARRIVE FIRST` · `LOW ORBIT MISSION · TRACK 04`
 
-### ① 核心问题 · 让页面讲一个不规矩的故事
+### ① Core problem · Let the next step arrive before the present
 
-孟菲斯用大胆的颜色、几何形状、装饰图案和有意不规整的组合，让页面拥有自己的性格。它不是把内容涂成粉黄蓝，而是让形状、材料感和文字一起讲清楚一个真实主题。
+Futurism organizes tasks, orbits, live signals and unknown space into a readable system surface, so people first see what is happening and then enter the next step. It is not a collection of neon-on-black ornament, but an active choreography of complex states.
 
-- 先确定活动、作品或参与任务，再决定哪些形状和色块能够放大它的情绪。
-- 让装饰对象有位置、有关系、有节奏，不要把所有内容塞进一块通用彩色背景。
-- 把时间、数值、状态和主要动作留在清楚的阅读层，颜色负责强调，不负责替代文字。
+- Build the future environment with dark space, a fine grid and coordinate relationships, but do not let the grid cover text or focus.
+- Use cyan, magenta and fluorescent green to express different signals; color must appear together with labels, values or status text.
+- Use brief signal entry, orbital movement or status confirmation to create a sense of time; reduce long scrolling sentences and meaningless flicker.
 
-判断页面是否真正像孟菲斯，可以先拿掉图案，再看形状关系、内容层级和故事主题是否仍然成立；如果只剩一张艳丽海报，就还没有把装饰变成页面语言。
+To judge whether a page is truly futurist, first remove the grid and highlight colors and see whether the task, data and next step still hold; if only a dazzling black poster remains, the future feel has not yet been connected to a real system.
 
-### ② 设计原则
+### ② Design principles
 
-孟菲斯容易被误解成一组鲜艳颜色和随机几何图形。它真正反对的是没有性格的统一审美，所以装饰必须和内容主题、对象关系以及动作节奏共同工作。
+Futurism is easily confused with Dark UI, cyberpunk and tech-flavored marketing pages. Its core is not a black background, glow or code font, but organizing not-yet-stable system states, spatial relationships and the next action ahead of time.
 
-- 它和普通彩色海报的差别在于页面仍然承载真实信息、状态和动作，而不是只留下情绪图形。
-- 它和随机图案背景的差别在于形状有构图关系，色块有主次，装饰不会包住所有内容。
-- 它和复古滤镜的差别在于孟菲斯重新组织页面对象、材料和文字，而不是给现成页面加一层怀旧噪点。
+- The difference from Dark UI is that futurism needs space, signal and time relationships; dark is only the environment, not all the content.
+- The difference from cyberpunk is that futurism emphasizes tasks, data and operable paths, and does not rely on noise, glitch and neon ornament to create atmosphere.
+- The difference from a tech-flavored marketing page is that futurism must show a system running, not just abstract gradients and one future slogan.
 
-一个实用判断是：去掉最抢眼的颜色和图案后，用户是否仍能看懂主题、信息和下一步；再逐项恢复装饰，看它是否增加了故事和识别，而不是增加了噪声。
+A practical check: after removing the grid, glow and ornament lines, can the user still tell what the task is, what the status is, and where the next step is; then restore visual signals item by item and see whether they really add spatial or temporal information.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-孟菲斯的样张要覆盖不同真实任务：城市文化节需要节目和预约，器物展厅需要作品和材料，创作工作坊需要场次和名额。下面三张页面采用不同结构，只共享大胆形状、强烈色块和清楚内容。
+Futurism samples must cover different real systems: mission control needs live telemetry, orbital tracking needs spatial paths, Earth observation needs layer and time comparison. The three pages below use different content structures, sharing only the visual language of signal, coordinates and future space.
 
-- 城市文化节活动页：让主题、日程和预约入口形成有节奏的浏览。
-- 器物展厅目录：让家具、材料和系列信息拥有可识别的语气。
-- 创作工作坊报名页：让图形、课程节点和剩余名额共同推动参与。
+- Orbital mission control: lets mission goals, telemetry modules and the next correction form a control path.
+- Lunar orbital tracking: lets the orbit diagram, distance and time window together explain spatial change.
+- Earth observation station: lets layers, time series and observation conclusions form an exploration path.
 
-**演示样张**
+**Demo samples**
 
-- **城市文化节活动页**：主题、日程和预约入口形成有节奏的浏览。
-- **器物展厅目录**：家具、材料和系列信息拥有可识别的语气。
-- **创作工作坊报名页**：图形、课程节点和剩余名额共同推动参与。
+- **Orbital mission control**: mission goals, telemetry modules and the next correction form a control path.
+- **Lunar orbital tracking**: the orbit diagram, distance and time window together explain the spatial change in progress.
+- **Earth observation station**: layers, time series and observation conclusions form a path from exploration to judgment.
 
-### ④ 交给 Agent · 怎样把孟菲斯需求交给 Agent？
+### ④ For the Agent · How to hand a Futurism brief to the Agent?
 
-> 请制作一张孟菲斯风格的完整中文页面：先确定一个真实任务，例如城市文化活动、器物目录或创作工作坊，再用几何形状、强烈色块、装饰图案和有意不规整的节奏建立页面性格。必须让标题、时间、数值、状态和主要动作在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要用统一彩色背景包住所有内容，也不要让装饰图形取代真实信息。
-
----
-
-## pixel-art · 像素风 Pixel Art
-
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/pixel-art>
-
-**一句话定义**：用有限色板、清晰像素、块状边界和逐帧状态把页面做成可读的低分辨率世界，而不是给普通界面加马赛克滤镜。
-
-**适用语境**：当产品需要表达复古游戏、像素创作或独立作品的世界观时，像素风让每个格点、状态和动作都参与叙事。
-
-**视觉标签**：`PIXEL QUEST DESK` · `TURN EVERY TILE INTO AN ACTION` · `QUEST · STATE · NEXT`
-
-### ① 核心问题 · 把每个格点变成动作
-
-像素风用有限色板、低分辨率网格、硬边界和逐帧状态把页面做成可读的像素世界。它不是给普通界面加马赛克滤镜，而是让对象、状态和动作都遵守同一套格点规则。
-
-- 先确定像素密度、色板和边界，再决定地图、角色、图标和文字如何落位。
-- 用状态条、帧序列和短标签表达动作，不靠大段文字解释每一帧发生了什么。
-- 像素对象可以有复古感，但标题、数值、状态和主要动作仍然要独立可读。
-
-判断页面是否真正像素风，可以先拿掉纹理和发光，再看低分辨率对象、色板关系和任务状态是否仍然成立；如果只剩方格背景，就还没有建立像素世界。
-
-### ② 设计原则
-
-像素风容易和复古滤镜、8-bit 音乐、游戏化界面混在一起。它的核心不是怀旧颜色或方形圆角，而是所有视觉对象都在同一个低分辨率规则里工作。
-
-- 它和复古滤镜的差别在于像素风直接建立网格、色板和硬边界，而不是在高清页面上叠一层噪点。
-- 它和游戏化界面的差别在于像素风决定了对象如何绘制，游戏化只是在普通界面上加入积分或任务。
-- 它和马赛克的差别在于像素对象保留清楚的形状、层级和状态，不能用随机方块遮住信息。
-
-一个实用判断是：去掉滤镜、阴影和发光后，用户是否仍能看出网格规则、对象关系和当前动作；再逐项恢复色板，看它是否真的增加了状态或叙事。
-
-### ③ 典型使用场景
-
-像素风的样张要覆盖不同真实页面任务：复古任务页需要地图和状态，素材编辑器需要画布和帧，作品商店需要缩略图和详情。下面三张页面采用不同结构，只共享低分辨率、有限色板和硬边界。
-
-- 复古游戏任务页：让地图坐标、角色状态和下一项任务共同构成行动路径。
-- 像素素材编辑器：让像素画布、图层和动画帧支持继续创作。
-- 独立游戏作品商店：让作品缩略图、类型标签和开始体验入口形成街机式浏览。
-
-**演示样张**
-
-- **复古游戏任务页**：地图坐标、角色状态和下一项任务共同构成行动路径。
-- **像素素材编辑器**：像素画布、图层和动画帧支持继续创作。
-- **独立游戏作品商店**：作品缩略图、类型标签和开始体验入口形成街机式浏览。
-
-### ④ 交给 Agent · 怎样把像素风需求交给 Agent？
-
-> 请制作一张像素风格的完整中文页面：先确定一个真实的任务，例如复古游戏任务、像素素材编辑或独立作品浏览，再建立低分辨率网格、有限色板、硬边界和明确状态。必须让标题、数值、状态和主要动作在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要用随机方格包住所有内容，也不要把普通高清页面简单加上马赛克滤镜。
+> Please build a complete page with real Chinese copy in the futurism style: first determine a real task or observation system, then express space and status with a dark single-layer surface, a fine grid, coordinate lines and a small amount of cyan or magenta signal. The title, data, progress and next action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a uniform background, and do not turn the page into a poster with only neon gradients.
 
 ---
 
-## wabi-sabi · 日式侘寂 Wabi-sabi
+## maximalism · Maximalism
 
-> 族 B ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/wabi-sabi>
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/maximalism>
 
-**一句话定义**：用自然材质、克制色彩、留白和不完美的痕迹表达安静而真实的页面气质，而不是把空白误当成内容。
+**One-line definition**: uses high-density color, pattern, material, type and imagery to build a rule-governed richness, so the page forms a strong memory point first and then organizes information and action clearly.
 
-**适用语境**：当一个产品希望让人慢下来、看见材质和时间留下的痕迹时，日式侘寂用木、纸、石、陶和柔和光线组织真实内容。
+**Applicable context**: when cultural events, art brands, fashion products or dining spaces need to express a distinct personality and are willing to make visual content part of the brand experience, maximalism replaces calm whitespace with choreographed abundance.
 
-**视觉标签**：`SHIZAN HOUSE` · `LEAVE ROOM FOR THE EVERYDAY` · `ONE ROOM · ONE OBJECT · ONE LIGHT`
+**Visual tags**: `MAXIMALISM` · `NIGHT SHIFT / CITY FESTIVAL` · `VIEW FULL SCHEDULE`
 
-### ① 核心问题 · 给日常留一点空
+### ① Core problem · Give abundance an order of its own
 
-日式侘寂 Wabi-sabi 把自然材质、柔和光线、克制色彩和时间留下的痕迹带进界面，让页面像一间被认真使用过的安静房间。它仍然要说明内容、建立层级、表达状态，并把人带到合适的下一步。
+Maximalism is not about filling the page as much as possible; it lets color, pattern, material, imagery and type together form a memorable visual world. It can be bold, clashing and dense, but the main headline, current content and main entry must still be found quickly by the reader.
 
-- 用木、纸、石、陶和低饱和土色建立环境，但不要让纹理覆盖文字或焦点。
-- 留白用来调整阅读节奏，不是删掉必要信息后的空洞；标题、状态、价格和入口仍然要完整。
-- 少量不对称、手工边缘和旧化痕迹可以表达时间，但不能让重复内容失去对齐和可扫描性。
-- 在亮度、对比度、键盘焦点和窄屏下检查主要动作，不能只依赖颜色或纹理表达状态。
+- First pick two or three dominant colors as anchors, then use highly saturated contrast colors to create rhythm; more colors does not mean more hierarchy.
+- Let large patterns carry background atmosphere, small patterns carry texture and repetition, while text and content objects occupy a more stable reading layer.
+- You can mix different typefaces, proportions and boundaries, but must choreograph the clash into rhythm using repeated sizes, positions or shapes.
+- Keep a small neutral or quiet area to carry time, price, menu and action; whitespace is not a style failure but a breathing space that makes rich content readable.
 
-判断页面是否真正侘寂，可以先拿掉纹理与旧化效果，再看空间、内容和行动是否仍然成立；如果只剩一张米色背景，就还没有把材质和任务联系起来。
+The most easily misread point is making maximalism into a random ornament wall. A real maximalist page makes every layer serve brand memory, content objects or the next action; if the information relationships collapse entirely once ornament is removed, the page depends on noise rather than design.
 
-### ② 设计原则
+### ② Design principles
 
-日式侘寂容易和现代简约、自然设计、复古旧化混在一起。它的核心不是把页面做成米色或留出大空白，而是承认材质、时间和使用痕迹，让这些内容关系参与页面节奏。
+Maximalism, Playful Illustration, Memphis and retro web styles may all use strong color and ornament, but their focus differs. Maximalism is about how multiple visual materials are choreographed into a rich system, not about one illustration language, geometric shape or era filter.
 
-- 它和现代简约的差别在于侘寂保留材质纹理、手工偏差和时间痕迹，不追求所有边缘都无菌般完美。
-- 它和有机设计的差别在于侘寂更强调克制、空寂和不完美的时间感，而不是只使用自然形状和绿色。
-- 它和复古旧化的差别在于侘寂不靠泛黄滤镜制造年代感，材质和痕迹必须服务真实的空间、器物或阅读任务。
-- 留白和低对比不能牺牲可读性，标题、状态、价格、日期和键盘焦点仍要独立成立。
+- The difference from chaos is intentional hierarchy: the user can still distinguish the brand world, current content, supporting information and the primary action.
+- The difference from Memphis is that it does not depend on geometric stickers and 1980s graphics; maximalism can use photography, texture, type, illustration and spatial layering.
+- The difference from a retro web page is that flicker, pixels or legacy controls are not prerequisites; nostalgia is only an optional content tone.
+- The difference from a plain big-image brand page is that the page still has rich internal content relationships, not just one full-bleed image and a slogan.
 
-一个实用判断是：去掉纹理、偏移和装饰后，用户是否仍能理解页面任务与下一步；再逐项恢复材质，看它是否真的增加了感受或信息，而不是只增加噪声。
+To judge whether a page holds up, ask three questions first: what is remembered at first glance, what must be read at the second, and what must be done at the third. If all three answers are stolen by the same layer of ornament, reduce materials or rebuild proportions instead of adding more elements.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-日式侘寂的样张要覆盖不同真实页面任务：空间预约需要时间和位置，器物工作室需要说明手工材料，慢阅读需要安静的章节节奏。下面三张页面采用不同内容对象，只共享自然材质、克制色彩和真实痕迹。
+Where maximalism is truly valuable is that it can change content objects and layout rhythm with the page task, instead of copying the same colorful poster three times. The samples below simulate a cultural event, art merchandise and a themed dining page.
 
-- 茶室与空间预约：让光线、材质和可预约时段共同构成进入空间的决定。
-- 手作器物工作室：让泥土、烧制和不完全规则的细节成为产品内容，而不是装饰。
-- 慢阅读编辑页：让章节、季节和相关内容保持安静而可继续阅读。
+- Night culture festival homepage: uses layered posters to build event memory, then pins the current program, date and ticket entry to readable anchors.
+- Art fashion collection page: lets imagery and pattern become part of the product world while keeping item information, collection story and the path into details.
+- Themed restaurant menu page: uses illustration, texture and strong color to express spatial personality, then controls information density with menu grouping, prices and the booking action.
 
-**演示样张**
+**Demo samples**
 
-- **茶室与空间预约**：光线、材质和可预约时段共同构成进入空间的决定。
-- **手作器物工作室**：材质、手工痕迹和购买动作形成慢而清楚的浏览路径。
-- **慢阅读编辑页**：标题、章节和相关内容保持安静，但阅读入口完整。
+- **Night culture festival homepage**: layered posters build event memory, while program and ticket entry stay clear.
+- **Art fashion collection page**: saturated imagery and repeating pattern form the brand world, and item information remains scannable.
+- **Themed restaurant menu page**: illustration and texture fill the space, but categories, prices and the booking action stay aligned.
 
-### ④ 交给 Agent · 怎样把日式侘寂需求交给 Agent？
+### ④ For the Agent · How to hand a Maximalism brief to the Agent?
 
-> 请制作一个日式侘寂 Wabi-sabi 风格的完整中文页面，先确定真实页面任务，例如茶室与空间预约、手作器物工作室或慢阅读编辑页，再用木、纸、石、陶、柔和光线、低饱和色和少量不完全规则的边缘建立时间感。请保留真实标题、正文、日期、状态、材质说明和主要入口，不要只套米色背景、泛黄滤镜或一张空白海报，不要把页面外面套浏览器壳或第二层装饰卡片。检查 1440px、720px、390px 和 320px，确认中文标题、材质线索、主要动作和状态不裁切、不拥挤、不产生横向滚动。
+> Please build a complete page in the maximalism style. First choose a real context, for example a night culture festival homepage, an art fashion collection page or a themed restaurant menu page, then organize rich visuals around one clear main headline, content object and main entry. Use two or three dominant colors as anchors, layer patterns, textures, imagery and type at different scales, but build rhythm with repeated proportions, positions or shapes; keep a relatively quiet area to carry time, price, menu or the next action. Do not treat random stickers, meaningless animation, full-bleed gradients or retro filters as maximalism itself. At 720px, 390px and 320px collapse secondary ornament, keep the full title, current content, key data and primary buttons, do not clip text, and produce no horizontal scroll.
+
+---
+
+## memphis · Memphis
+
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/memphis>
+
+**One-line definition**: uses bold color blocks, geometric shapes, decorative patterns and intentionally irregular combinations to turn the page from a functional container into a visual object with a story.
+
+**Applicable context**: when an event, culture, lifestyle or creative work needs to escape a dull uniformity, Memphis creates a memory point with strong shapes and colors while keeping the order of content and action.
+
+**Visual tags**: `MEMPHIS CITY CULTURE` · `LET THE PAGE TELL A STRANGE STORY` · `SHAPE · COLOR · CONTENT`
+
+### ① Core problem · Let the page tell an unruly story
+
+Memphis gives the page a personality of its own through bold colors, geometric shapes, decorative patterns and intentionally irregular combinations. It is not about painting content pink, yellow and blue, but letting shape, material feel and text together explain a real theme clearly.
+
+- First determine the event, work or participation task, then decide which shapes and color blocks can amplify its mood.
+- Give ornamental objects position, relationships and rhythm; do not stuff all content into one generic colorful background.
+- Keep time, values, statuses and the primary action on a clear reading layer; color carries emphasis, not a replacement for text.
+
+To judge whether a page really looks like Memphis, first remove the patterns and see whether the shape relationships, content hierarchy and story theme still hold; if only a garish poster remains, the ornament has not yet become page language.
+
+### ② Design principles
+
+Memphis is easily misunderstood as a set of bright colors and random geometric shapes. What it really opposes is uniformity without personality, so ornament must work together with content theme, object relationships and action rhythm.
+
+- The difference from an ordinary colorful poster is that the page still carries real information, statuses and actions, instead of leaving only mood graphics.
+- The difference from a random pattern background is that shapes have compositional relationships, color blocks have primary and secondary roles, and ornament does not wrap all content.
+- The difference from a retro filter is that Memphis re-organizes page objects, materials and text, instead of adding a layer of nostalgic noise to an existing page.
+
+A practical check: after removing the most eye-catching colors and patterns, can the user still understand the theme, information and next step; then restore ornament item by item and see whether it adds story and recognition rather than noise.
+
+### ③ Typical use cases
+
+Memphis samples must cover different real tasks: a city culture festival needs program and booking, an object gallery needs works and materials, a creative workshop needs sessions and available seats. The three pages below use different structures, sharing only bold shapes, strong color blocks and clear content.
+
+- City culture festival page: lets theme, schedule and booking entry form a rhythmic browse.
+- Object gallery catalog: gives furniture, materials and collection information a recognizable tone.
+- Creative workshop signup page: lets graphics, course milestones and remaining seats together drive participation.
+
+**Demo samples**
+
+- **City culture festival page**: theme, schedule and booking entry form a rhythmic browse.
+- **Object gallery catalog**: furniture, materials and collection information have a recognizable tone.
+- **Creative workshop signup page**: graphics, course milestones and remaining seats together drive participation.
+
+### ④ For the Agent · How to hand a Memphis brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Memphis style: first determine a real task, for example a city culture event, an object catalog or a creative workshop, then build page personality with geometric shapes, strong color blocks, decorative patterns and an intentionally irregular rhythm. The title, time, values, statuses and primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a uniform colorful background, and do not let decorative graphics replace real information.
+
+---
+
+## pixel-art · Pixel Art
+
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/pixel-art>
+
+**One-line definition**: uses a limited palette, crisp pixels, blocky boundaries and frame-by-frame states to make the page a readable low-resolution world, instead of adding a mosaic filter to an ordinary interface.
+
+**Applicable context**: when a product must express the world view of a retro game, pixel creation or indie work, pixel art makes every grid point, status and action part of the narrative.
+
+**Visual tags**: `PIXEL QUEST DESK` · `TURN EVERY TILE INTO AN ACTION` · `QUEST · STATE · NEXT`
+
+### ① Core problem · Turn every grid point into an action
+
+Pixel art uses a limited palette, a low-resolution grid, hard edges and frame-by-frame states to make the page a readable pixel world. It is not a mosaic filter added to an ordinary interface; it makes objects, statuses and actions all obey the same grid rule.
+
+- First determine pixel density, palette and boundaries, then decide how maps, characters, icons and text are placed.
+- Use status bars, frame sequences and short labels to express actions; do not rely on long paragraphs to explain what happens in each frame.
+- Pixel objects can feel retro, but titles, values, statuses and the primary action must still be independently readable.
+
+To judge whether a page is truly pixel art, first remove textures and glow and see whether the low-resolution objects, palette relationships and task states still hold; if only a checkered background remains, a pixel world has not been established.
+
+### ② Design principles
+
+Pixel art is easily confused with retro filters, 8-bit music and gamified interfaces. Its core is not nostalgic color or square radii, but that all visual objects work within the same low-resolution rule.
+
+- The difference from a retro filter is that pixel art directly builds a grid, palette and hard boundaries, instead of overlaying noise on a high-definition page.
+- The difference from a gamified interface is that pixel art determines how objects are drawn, while gamification merely adds points or quests to an ordinary interface.
+- The difference from a mosaic is that pixel objects keep clear shapes, hierarchy and states; random squares must not cover information.
+
+A practical check: after removing filters, shadows and glow, can the user still see the grid rule, object relationships and current action; then restore the palette item by item and see whether it really adds status or narrative.
+
+### ③ Typical use cases
+
+Pixel art samples must cover different real page tasks: a retro quest page needs a map and status, a sprite editor needs a canvas and frames, a work store needs thumbnails and details. The three pages below use different structures, sharing only low resolution, a limited palette and hard boundaries.
+
+- Retro game quest page: lets map coordinates, character status and the next task together form an action path.
+- Pixel sprite editor: lets the pixel canvas, layers and animation frames support continued creation.
+- Indie game store: lets work thumbnails, genre tags and the play entry form an arcade-style browse.
+
+**Demo samples**
+
+- **Retro game quest page**: map coordinates, character status and the next task together form an action path.
+- **Pixel sprite editor**: pixel canvas, layers and animation frames support continued creation.
+- **Indie game store**: work thumbnails, genre tags and the play entry form an arcade-style browse.
+
+### ④ For the Agent · How to hand a Pixel Art brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the pixel art style: first determine a real task, for example a retro game quest, pixel sprite editing or browsing indie works, then establish a low-resolution grid, a limited palette, hard boundaries and explicit states. The title, values, statuses and primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in random checkered blocks, and do not simply add a mosaic filter to an ordinary high-definition page.
+
+---
+
+## wabi-sabi · Wabi-sabi
+
+> Family B | about 8 minutes | original entry <https://spicytater.cn/terms/wabi-sabi>
+
+**One-line definition**: uses natural materials, restrained color, whitespace and traces of imperfection to express a quiet, authentic page character, instead of mistaking blank space for content.
+
+**Applicable context**: when a product wants people to slow down and see the traces left by material and time, Wabi-sabi organizes real content with wood, paper, stone, ceramic and soft light.
+
+**Visual tags**: `SHIZAN HOUSE` · `LEAVE ROOM FOR THE EVERYDAY` · `ONE ROOM · ONE OBJECT · ONE LIGHT`
+
+### ① Core problem · Leave a little space for the everyday
+
+Wabi-sabi brings natural materials, soft light, restrained color and traces left by time into the interface, so the page feels like a quiet room that has been used with care. It still has to explain content, establish hierarchy, express status and lead people to the right next step.
+
+- Build the environment with wood, paper, stone, ceramic and low-saturation earth tones, but do not let texture cover text or focus.
+- Whitespace adjusts reading rhythm, not the emptiness left after deleting necessary information; titles, statuses, prices and entries must still be complete.
+- A small amount of asymmetry, handmade edges and aged traces can express time, but repeated content must not lose alignment and scannability.
+- Check the primary action under brightness, contrast, keyboard focus and narrow screens; status must not depend on color or texture alone.
+
+To judge whether a page is truly wabi-sabi, first remove texture and aging effects and see whether space, content and action still hold; if only a beige background remains, material and task have not yet been connected.
+
+### ② Design principles
+
+Wabi-sabi is easily confused with Minimalism, organic design and retro aging. Its core is not making the page beige or leaving large blank areas, but acknowledging material, time and traces of use, and letting these content relationships participate in the page rhythm.
+
+- The difference from Minimalism is that wabi-sabi keeps material texture, handmade deviation and time traces, and does not pursue sterile perfection on every edge.
+- The difference from Organic Design is that wabi-sabi emphasizes restraint, emptiness and an imperfect sense of time, rather than merely using natural shapes and green.
+- The difference from retro aging is that wabi-sabi does not create a sense of age with a yellowing filter; material and traces must serve a real spatial, object or reading task.
+- Whitespace and low contrast must not sacrifice readability; titles, statuses, prices, dates and keyboard focus must still stand on their own.
+
+A practical check: after removing texture, offsets and ornament, can the user still understand the page task and the next step; then restore material item by item and see whether it really adds feeling or information rather than noise.
+
+### ③ Typical use cases
+
+Wabi-sabi samples must cover different real page tasks: a space booking needs time and location, an object studio needs to explain handmade materials, slow reading needs a quiet chapter rhythm. The three pages below use different content objects, sharing only natural materials, restrained color and authentic traces.
+
+- Tea room and space booking: lets light, material and available slots together form the decision to enter the space.
+- Handmade object studio: lets clay, firing and imperfectly regular details become product content rather than ornament.
+- Slow reading editorial page: keeps chapters, seasons and related content quiet and continuable.
+
+**Demo samples**
+
+- **Tea room and space booking**: light, material and available slots together form the decision to enter the space.
+- **Handmade object studio**: material, handmade traces and the purchase action form a slow but clear browse path.
+- **Slow reading editorial page**: title, chapters and related content stay quiet, but the reading entries are complete.
+
+### ④ For the Agent · How to hand a Wabi-sabi brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Wabi-sabi style. First determine the real page task, for example a tea room and space booking, a handmade object studio or a slow reading editorial page, then create a sense of time with wood, paper, stone, ceramic, soft light, low-saturation color and a small number of imperfectly regular edges. Keep real titles, body text, dates, statuses, material descriptions and main entry points; do not just apply a beige background, a yellowing filter or a blank poster, and do not wrap the page in a browser shell or a second decorative card layer. Check 1440px, 720px, 390px and 320px to confirm that headings, material cues, main actions and statuses are not clipped, not crowded, and produce no horizontal scroll.
 
 ---

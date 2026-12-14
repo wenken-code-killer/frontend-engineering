@@ -1,70 +1,70 @@
-# 最小实现与克制开发（implementation-strategy）
+# Minimal implementation and restraint (implementation-strategy)
 
-定义实现决策流程。只约束**如何决策**，不存放 API / 业务规则。
+Defines the implementation decision flow. Only constrains **how to decide**; holds no API / business rules.
 
-适用：新增功能、页面/组件、架构调整、重构、性能优化、技术迁移。  
-琐碎改动可跳过完整步骤，仍禁止无故新增文件/抽象。
+Applies to: new features, pages/components, architecture changes, refactoring, performance optimization, technology migration.  
+Trivial changes may skip the full steps; still forbidden to add files/abstractions without cause.
 
-## 总原则
-
-```
-先判断是否需要
-→ 再判断是否已有
-→ 再判断是否可复用（仓内 / 官方 / 成熟库）
-→ 最后才决定是否编写新代码
-```
-
-## 第一步：确认问题是否真实存在
-
-- 当前需求解决什么问题。
-- 成功标准是什么。
-- 是否可用配置、组合、小改满足。
-
-禁止：为假设需求提前开发；为未来可能需求加代码。  
-未确认 → 停止编码，先澄清（[thinking.md](thinking.md)）。
-
-## 第二步：优先寻找已有能力
-
-检查：组件、工具、业务逻辑、请求封装、状态与样式约定、已有依赖、框架/平台已有能力。
-
-禁止：已有能力可解决时重复实现。
-
-## 第三步：优先使用成熟能力
-
-优先：目标框架官方能力、Web 标准、仓内已接入且成熟的依赖。
-
-**只有无法满足时才自定义。**  
-不得以「更高级 / 更通用」为唯一理由压过官方或仓内已有方案。
-
-## 第四步：选择最小可行方案
+## General principle
 
 ```
-简单可靠方案 > 成熟方案 > 复杂扩展方案
+First judge whether it is needed
+→ then judge whether it already exists
+→ then judge whether it can be reused (in-repo / official / mature library)
+→ only then decide whether to write new code
 ```
 
-禁止：为未知需求设计复杂架构；无使用场景的抽象层；无法证明价值的配置。
+## Step 1: Confirm the problem actually exists
 
-## 第五步：新增代码必须证明价值
+- What problem does the current requirement solve.
+- What the success criteria are.
+- Whether it can be satisfied by configuration, composition, or a small change.
 
-任何新增（文件、组件、工具、服务层、抽象）须说明：
+Forbidden: developing ahead for assumed requirements; adding code for possible future requirements.  
+Not confirmed → stop coding, clarify first ([thinking.md](thinking.md)).
 
-1. 为什么需要新增。  
-2. 为什么已有方案不能满足。  
-3. 不新增的代价。  
-4. 新增后的维护成本是否可接受。
+## Step 2: Prefer existing capabilities
 
-说不清 → 不新增。
+Check: components, utilities, business logic, request wrappers, state and style conventions, existing dependencies, framework/platform native capabilities.
 
-## 第六步：简单但不降质量
+Forbidden: re-implementing when an existing capability already solves it.
 
-简洁 ≠ 简陋。仍须：错误处理、边界状态、可维护命名、与仓内风格一致。
+## Step 3: Prefer mature capabilities
 
-## 第七步：理解上下文再改
+Prefer: target framework native capabilities, Web standards, mature dependencies already integrated in the repo.
 
-改前读邻近实现与调用方；遵循画像与识别结果；不把 A 栈习惯硬套 B 栈仓库。
+**Customize only when nothing can satisfy it.**  
+Do not override official or in-repo solutions with "more advanced / more generic" as the sole reason.
 
-## 与其他文件
+## Step 4: Choose the minimal viable approach
 
-- 多方案取舍 → [decision-making.md](decision-making.md)  
-- 改什么不改什么 → [modification.md](modification.md)  
-- 原则 → [engineering-principles.md](engineering-principles.md)  
+```
+Simple reliable approach > mature approach > complex extended approach
+```
+
+Forbidden: designing complex architecture for unknown requirements; abstraction layers with no use case; configuration whose value cannot be justified.
+
+## Step 5: New code must justify its value
+
+Any addition (file, component, utility, service layer, abstraction) must explain:
+
+1. Why it needs to be added.  
+2. Why existing approaches cannot satisfy it.  
+3. The cost of not adding it.  
+4. Whether the maintenance cost after adding is acceptable.
+
+If you cannot explain it clearly → do not add.
+
+## Step 6: Simple but not lower quality
+
+Concise ≠ crude. Still required: error handling, edge states, maintainable naming, consistency with repo style.
+
+## Step 7: Understand context before changing
+
+Read nearby implementations and callers before changing; follow the profile and detection results; do not force A-stack habits onto a B-stack repo.
+
+## With other files
+
+- Multi-option trade-offs → [decision-making.md](decision-making.md)  
+- What to change and what not to → [modification.md](modification.md)  
+- Principles → [engineering-principles.md](engineering-principles.md)  

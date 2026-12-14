@@ -1,41 +1,41 @@
-# 架构形态检测（architecture-detector）
+# Architecture shape detection (architecture-detector)
 
-识别**结构与交付形态**，指导加载 architecture / engineering 知识，不代替业务理解。
+Detect the **structure and delivery shape**, guiding the loading of architecture / engineering knowledge; it does not replace business understanding.
 
-## 项目类型线索（启发式，须标注置信度）
+## Project type clues (heuristic, must mark confidence)
 
-| 线索 | 可能类型 |
+| Clue | Possible type |
 |------|----------|
-| 商品 / 购物车 / 订单 / SKU | 商城 |
-| 大量 CRUD 表格、权限路由、layout+menu | 管理后台 |
-| 工作流、多租户、复杂表单 | 企业系统 |
-| 文章 / CMS / 媒体流 | 内容平台 |
-| 单一强工具流、少营销页 | 工具应用 |
-| `pages.json` 小程序 / React Native / Capacitor | 移动端 |
-| 标准 SPA/SSR Web | Web 应用 |
+| Product / cart / order / SKU | Mall |
+| Lots of CRUD tables, permission routes, layout+menu | Admin dashboard |
+| Workflows, multi-tenant, complex forms | Enterprise system |
+| Articles / CMS / media stream | Content platform |
+| Single strong tool flow, few marketing pages | Tool application |
+| `pages.json` mini program / React Native / Capacitor | Mobile |
+| Standard SPA/SSR Web | Web application |
 
-多线索并存时列「主类型 + 次类型」，勿只留一个武断标签。
+When multiple clues coexist, list "primary type + secondary type"; do not leave only one arbitrary label.
 
-## 架构指纹
+## Architecture fingerprint
 
-记录实际存在的：
+Record what actually exists:
 
 ```
 apps/ + packages/     → monorepo
-src/pages 或 app/router → SPA
-app/（Next App Router）或 pages/（Pages Router）
-subpackages / 微前端 (qiankun/wujie/Module Federation)
-BFF / 仅前端调 REST/GraphQL
+src/pages or app/router → SPA
+app/ (Next App Router) or pages/ (Pages Router)
+subpackages / micro-frontend (qiankun/wujie/Module Federation)
+BFF / frontend-only calling REST/GraphQL
 ```
 
-## 规模印象（粗粒度）
+## Scale impression (coarse-grained)
 
-| 印象 | 参考（非精确） |
+| Impression | Reference (not exact) |
 |------|----------------|
-| 小 | 页面少、单包、依赖面窄 |
-| 中 | 多业务域、有分包或多目录模块 |
-| 大 | monorepo、多应用、重共享包 |
+| Small | Few pages, single package, narrow dependency surface |
+| Medium | Multiple business domains, has sub-packages or multi-directory modules |
+| Large | Monorepo, multiple apps, heavy shared packages |
 
-## 输出
+## Output
 
-写入【项目识别】：项目类型、目录形态、规模印象、特殊架构（SSR/SSG/微前端/小程序分包等）。
+Write into [Project detection]: project type, directory shape, scale impression, special architecture (SSR/SSG/micro-frontend/mini program sub-packages, etc.).

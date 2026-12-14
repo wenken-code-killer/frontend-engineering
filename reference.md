@@ -1,16 +1,16 @@
-# Reference（跨项目工程要点）
+# Reference (cross-project engineering essentials)
 
-稳定、多项目验证后的短文索引。细节仍以仓库事实与官方文档为准。
+An index of short articles that are stable and verified across multiple projects. Details still follow repository facts and official docs.
 
-## 已收录方向
+## Covered topics
 
-- 最小改动交付 → `behavior/implementation-strategy.md` · `rules/categories/engineering.md#r-eng-001`
-- 性能先测量 → `behavior/validation.md` §性能优化 · `rules/categories/performance.md#r-perf-001`
-- 前端安全基线 → `SKILL.md` §硬约束 6 · `rules/categories/security.md#r-sec-001`
-- 任务识别与路由 → `project-intelligence/task-routing.md`
-- 33 种设计风格选型与判断标准 → `design/design-styles.md` §10 + 命中的 `design/styles/` 族文件
-- 运行时安全墙 → `SKILL.md` §运行时安全墙 · `rules/categories/security.md#r-sec-002`
-- Skill 边界与路由 → `SKILL.md` §核心运行模式 · §技术栈立场
+- Minimal-diff delivery → `behavior/implementation-strategy.md` · `rules/categories/engineering.md#r-eng-001`
+- Measure before optimizing → `behavior/validation.md` §Performance Optimization · `rules/categories/performance.md#r-perf-001`
+- Frontend security baseline → `SKILL.md` §Hard Constraints 6 · `rules/categories/security.md#r-sec-001`
+- Task detection and routing → `project-intelligence/task-routing.md`
+- Selecting among 33 design styles and their judgment criteria → `design/design-styles.md` §10 + the matching family file in `design/styles/`
+- Runtime security wall → `SKILL.md` §Runtime Security Wall · `rules/categories/security.md#r-sec-002`
+- Skill boundaries and routing → `SKILL.md` §Core Operating Model · §Tech Stack Stance
 
-新增条目须经验证与确认，禁止把单次推理直接写入本节。  
-禁止为扩大基础 Skill 而复制外部专业 Skill 内容。
+New entries must be verified and confirmed; never write a single act of reasoning directly into this section.  
+Never copy content from external specialized skills in order to grow the base skill.

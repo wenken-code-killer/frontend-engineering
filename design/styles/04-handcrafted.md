@@ -1,163 +1,163 @@
-# D · 手作与叙事表现（3 种）
+# D · Handcraft and narrative expression (3 styles)
 
-> **按需加载**：仅在 `design-styles.md` §10 索引中确认命中本族后读取；禁止一次加载全部 6 个族文件。
-> **来源**：SPICYTATER「设计风格」公开目录完整蒸馏（33/33 词条、132 章节，2026-11-12）。
-> **裁决**：本文件提供「风格是否成立」的判断标准与需求写法；具体数值 token 仍以 `design-styles.md` §1 底座、§4 封闭清单为准，冲突时无障碍优先、仓库事实优先。
+> **Load on demand**: read only after the `design-styles.md` §10 index confirms a match with this family; never load all 6 family files at once.
+> **Source**: complete distillation of the public SPICYTATER "design styles" catalog (33/33 entries, 132 sections, 2026-11-12).
+> **Arbitration**: this file provides the criteria for "whether a style holds up" and how to write the brief; concrete value tokens still follow `design-styles.md` §1 foundation and §4 closed list. On conflict, accessibility wins and repository facts win.
 
-**什么时候选它**：需要人的温度、材料故事、让画面参与解释
+**When to choose it**: when human warmth, material story, and visuals that help explain are needed
 
-**典型风险**：插画 / 纹理漂浮在业务之外；手写字体伤害中文长文
-
----
-
-## playful-illustration · 趣味插画 Playful Illustration
-
-> 族 D ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/playful-illustration>
-
-**一句话定义**：让插画承担解释、引导和情绪节奏，把复杂任务变成可以被看懂、记住并继续完成的视觉故事。
-
-**适用语境**：当学习路径、活动报名、团队协作或品牌服务需要让人快速理解下一步，同时保持轻松、亲近的气氛时，Playful Illustration 让画面本身参与信息表达。
-
-**视觉标签**：`PLAY / DAY` · `NEXT MOVE` · `68%`
-
-### ① 核心问题 · 让插画把下一步讲清楚
-
-Playful Illustration 不是给页面贴上可爱的图案，而是让插画参与解释：人物、路径、物件和色彩把任务进度、情绪或行动顺序变成读者可以迅速理解的视觉故事。
-
-- 先确定真实任务，再决定画面里谁在做什么；每个主要图形都应该能解释状态、关系或下一步。
-- 让标题、插画和入口共享一条视觉线索，读者不需要在装饰和内容之间来回猜。
-- 颜色和夸张比例可以制造轻松气氛，但时间、地点、进度和主要 CTA 仍要有稳定的文字层级。
-- 不同业务要重新选择对象、构图和节奏；同一套角色卡片换文案，不等于不同的页面案例。
-
-### ② 设计原则
-
-Playful Illustration 最容易被误解成“加几个可爱的角色”。真正的重点是让插画承担信息职责：它可以解释一个状态、把参与者放进同一场景、引导视线沿路径前进，也可以把陌生的任务变得愿意开始。
-
-- 画面中的人物、物件和动作要对应真实内容，删除后应该能说清楚少了哪条信息。
-- 把插画当成内容层的一部分，和标题、时间、数量、主按钮共享清晰的阅读顺序。
-- 颜色可以分组反馈和制造氛围，但不要让每个区域都高饱和，避免插画抢走任务本身。
-- 不同场景要重新画不同的对象与构图：复盘、活动、学习的视觉动作不应共用一套卡片骨架。
-
-它和普通插图装饰的边界在于：装饰只增加气氛，Playful Illustration 还要让人更快理解“这里发生什么、我现在在哪里、下一步该做什么”。
-
-### ③ 典型使用场景
-
-- 团队复盘天气板：用天气与角色把反馈类型和下一次实验变成共同可见的画布。
-- 儿童工作坊活动页：用有动作的活动插画建立期待，再用时间线和报名入口完成转化。
-- 语言学习路径：用角色、路标和节点把学习阶段变成可以继续走的故事线。
-
-**演示样张**
-
-- **团队复盘天气板**：用天气与角色把反馈类型和下一次实验变成共同可见的画布。
-- **儿童工作坊活动页**：用有动作的活动插画建立期待，再用时间线和报名入口完成转化。
-- **语言学习路径**：用角色、路标和节点把学习阶段变成可以继续走的故事线。
-
-### ④ 交给 Agent · 怎样把 Playful Illustration 需求交给 Agent？
-
-> 请制作一个真实业务页面，并让插画承担信息表达：先说明用户正在完成的任务、主要对象和下一步，再为它画出有动作、有关系的场景。请让标题、时间/数量/进度和主 CTA 保持清晰层级，用颜色和夸张比例建立轻松气氛但不要堆贴纸。请为桌面、720px、390px 和 320px 设计自然的上下重排，核心文字、插画线索和主要入口都必须可读，页面不得横向滚动或被裁切。
+**Typical risks**: illustrations / textures float outside the business; handwriting hurts long-form Chinese text
 
 ---
 
-## hand-drawn-ui · 手绘风 Hand-drawn UI
+## playful-illustration · Playful Illustration
 
-> 族 D ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/hand-drawn-ui>
+> Family D | about 8 minutes | original entry <https://spicytater.cn/terms/playful-illustration>
 
-**一句话定义**：把像纸上画出来的线条、标注和有限配色变成一套仍然清楚可用的页面语言，而不是给普通界面贴几只涂鸦。
+**One-line definition**: lets illustration carry explanation, guidance and emotional rhythm, turning complex tasks into a visual story that can be understood, remembered and completed.
 
-**适用语境**：当一个产品希望有人的温度、工作坊的亲近感或创作者的个性时，手绘风用不完全规则的线条和手写式标注建立语气，同时保留真实内容、层级和行动入口。
+**Applicable context**: when a learning path, event signup, team collaboration or brand service must let people quickly understand the next step while keeping a light, approachable atmosphere, Playful Illustration makes the visuals themselves part of the information delivery.
 
-**视觉标签**：`ISLAND WORKSHOP` · `PUT IDEAS ON PAPER` · `THIS WEEK'S WORKSHOP`
+**Visual tags**: `PLAY / DAY` · `NEXT MOVE` · `68%`
 
-### ① 核心问题 · 让灵感先落在纸上
+### ① Core problem · Let illustration explain the next step clearly
 
-手绘风 Hand-drawn UI 把纸面上不完全规则的线条、手写式标注和有限配色带进真实界面，让页面像有人亲手整理过一样亲近。它仍然要完成页面的基本责任：说明内容、建立层级、标出状态，并把用户带到下一步。
+Playful Illustration is not about sticking cute patterns onto the page; it makes illustration part of the explanation: characters, paths, objects and color turn task progress, mood or action sequence into a visual story the reader can grasp quickly.
 
-- 线条的轻微不规则、局部圈选和箭头可以提示阅读路径，但标题、正文、状态和入口必须使用稳定的可读排版。
-- 把手绘痕迹放在真实内容关系旁边：课程标注课程，项目批注项目，功能插图解释功能，不让装饰漂浮在业务之外。
-- 用一张纸面作为共享场景表面，再用分隔线、重点色和局部纹理组织区域；不要在外层背景里再套浏览器壳或装饰卡片。
-- 手写字体适合短标签、便签和提示，长段中文仍要优先保证字形、行高和换行清楚。
+- Determine the real task first, then decide who does what in the picture; every main graphic should explain a status, relationship or next step.
+- Let the title, illustration and entry share one visual cue, so the reader does not have to guess back and forth between ornament and content.
+- Color and exaggerated proportion can create a light atmosphere, but time, location, progress and the primary CTA still need a stable text hierarchy.
+- Different businesses must re-choose objects, composition and rhythm; one set of character cards with swapped copy does not equal different page cases.
 
-判断一张页面是否成立，可以先把所有涂鸦和纹理拿掉，再看用户能否找到页面主张、内容关系和主要入口；如果去掉装饰后只剩一张普通模板，说明手绘风还没有参与信息结构。
+### ② Design principles
 
-### ② 设计原则
+Playful Illustration is most easily misunderstood as "add a few cute characters". The real point is giving illustration an information duty: it can explain a status, put participants into the same scene, guide the eye along a path, and make an unfamiliar task something people are willing to start.
 
-手绘风容易和趣味插画、低保真线框、复古拟物混在一起。它的核心不是“看起来像手画的”这一层表面，而是把人的痕迹放进页面的信息关系：线条指向内容，标注解释动作，有限的颜色帮助用户找到重点。
+- Characters, objects and actions in the picture must correspond to real content; if removed, it should be possible to say which piece of information is missing.
+- Treat illustration as part of the content layer, sharing a clear reading order with titles, times, quantities and the primary button.
+- Color can group feedback and create atmosphere, but do not make every area highly saturated, so the illustration does not steal the task itself.
+- Different scenarios must draw different objects and compositions: the visual actions of a retrospective, an event and learning should not share one card skeleton.
 
-- 它和趣味插画的差别在于插画可以独立讲故事，手绘风 UI 则要求线稿、箭头和纹理参与导航、分组或行动提示。
-- 它和低保真线框的差别在于手绘风是可交付的视觉语言，不代表页面还没有完成；真实文字、状态和入口仍要达到产品页面的清楚程度。
-- 它和复古拟物的差别在于手绘风借用的是笔触、纸张和批注感，不需要把按钮做成现实物件，也不应让材质覆盖语义。
-- 不规则应当有边界：保留少量线宽变化、手写短句和局部偏移，重复组件、表格和长文仍使用稳定的轨道与间距。
+The boundary with ordinary illustration ornament: ornament only adds atmosphere, while Playful Illustration must also make people faster to understand "what is happening here, where am I now, what should I do next".
 
-一个实用判断是：先隐藏所有纹理和涂鸦，页面是否仍然能被读懂；再逐个恢复标注，看它们是否真的让重点更快被找到。如果只是把规则界面换成手写字体，或者把插画铺满背景，就还没有形成手绘风 UI。
+### ③ Typical use cases
 
-### ③ 典型使用场景
+- Team retrospective weather board: uses weather and characters to turn feedback types and the next experiment into a canvas visible to all.
+- Children's workshop event page: uses event illustration with action to build anticipation, then completes conversion with a timeline and signup entry.
+- Language learning path: uses characters, signposts and nodes to turn learning stages into a storyline that can keep going.
 
-手绘风的样张要覆盖不同真实页面任务：作品集帮助访客理解项目，应用落地页帮助用户开始一个习惯，课程候补页帮助学习者判断节奏和报名。下面三张页面采用不同的内容对象、版式节奏和强调色，只共享线条亲近、标注有指向、内容仍然可读。
+**Demo samples**
 
-- 创作者作品集：用项目索引、工作痕迹和继续查看入口，把手绘批注变成作品浏览的导线。
-- 习惯应用落地页：用功能说明、今日记录和开始使用入口，让插图与线条解释真实产品循环。
-- 线上课程候补页：用课程周次、练习内容和名额动作，让手写式强调服务报名决定而不是只做海报。
+- **Team retrospective weather board**: uses weather and characters to turn feedback types and the next experiment into a canvas visible to all.
+- **Children's workshop event page**: uses event illustration with action to build anticipation, then completes conversion with a timeline and signup entry.
+- **Language learning path**: uses characters, signposts and nodes to turn learning stages into a storyline that can keep going.
 
-**演示样张**
+### ④ For the Agent · How to hand a Playful Illustration brief to the Agent?
 
-- **创作者作品集**：项目关系、工作痕迹和继续查看入口形成作品浏览路径。
-- **习惯应用落地页**：功能、今日记录和开始使用入口围绕一个真实使用循环展开。
-- **线上课程候补页**：课程周次、练习内容、名额状态和报名动作组成决定路径。
-
-### ④ 交给 Agent · 怎样把手绘风需求交给 Agent？
-
-> 请制作一个手绘风 Hand-drawn UI 的完整中文页面，先确定真实页面任务，例如展示一组作品、介绍一个轻量应用或组织一门线上课程，再让不完全规则的墨线、手写式短标注、局部圈选和有限强调色参与信息层级。请保留真实标题、正文、状态、内容关系和主要入口，不要把普通页面外面套浏览器壳、装饰卡片或一张插画，也不要让所有文字都变成难读的手写字体。线条和箭头必须指向具体内容，纸面背景只作为单层场景表面；检查 1440px、720px、390px 和 320px，确认中文标题、项目/功能/课程清单和主要动作不裁切、不拥挤、不产生横向滚动。
+> Please build a real business page and let illustration carry the information: first state the task the user is completing, the main objects and the next step, then draw a scene with action and relationships for it. Keep a clear hierarchy for the title, time/quantity/progress and primary CTA; use color and exaggerated proportion to create a light atmosphere but do not pile up stickers. Design natural vertical reflow for desktop, 720px, 390px and 320px; core text, illustration cues and main entry points must all be readable, with no horizontal scroll or clipping.
 
 ---
 
-## organic-design · 有机设计 Organic Design
+## hand-drawn-ui · Hand-drawn UI
 
-> 族 D ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/organic-design>
+> Family D | about 8 minutes | original entry <https://spicytater.cn/terms/hand-drawn-ui>
 
-**一句话定义**：让自然材料、柔和曲线、真实来源和舒缓节奏共同组织页面，而不是只给界面加绿色和装饰形状。
+**One-line definition**: turns lines, annotations and a limited palette that look drawn on paper into a page language that is still clearly usable, instead of sticking a few doodles onto an ordinary interface.
 
-**适用语境**：当护肤、旅宿、家居或可持续品牌需要把材料、产地和人的感受讲清楚时，有机设计用自然形态、触感线索和清楚的行动入口建立可信的阅读路径。
+**Applicable context**: when a product wants human warmth, the approachability of a workshop or a creator's personality, Hand-drawn UI builds tone with imperfectly regular lines and handwritten annotations while keeping real content, hierarchy and action entries.
 
-**视觉标签**：`MATERIAL ARCHIVE` · `NORDIC LINEN` · `VIEW MATERIALS`
+**Visual tags**: `ISLAND WORKSHOP` · `PUT IDEAS ON PAPER` · `THIS WEEK'S WORKSHOP`
 
-### ① 核心问题 · 让材料自己说明价值
+### ① Core problem · Let ideas land on paper first
 
-有机设计 Organic Design 把自然来源、材料质感、柔和形态和人的阅读节奏放在同一条关系里。它可以使用曲线、低对比色面、纹理和不规则边界，但这些表面必须让真实材料和内容更容易被理解。
+Hand-drawn UI brings imperfectly regular lines, handwritten annotations and a limited palette from paper into the real interface, making the page feel as approachable as something someone arranged by hand. It still has to fulfill the basic duties of a page: explain content, establish hierarchy, mark status, and lead the user to the next step.
 
-- 先确定真实对象，例如植物配方、木材样本、旅程章节或手工工艺，再让形态和颜色围绕对象展开。
-- 让产地、材质、制作方式和维护信息成为页面内容，不用抽象的自然口号代替可验证的信息。
-- 用连续曲线、自然留白和缓慢节奏引导阅读，但标题、指标、按钮和导航仍然要有清楚的边界。
-- 颜色可以来自土壤、植物、石材或水面，阴影和纹理只在表达材料层次时出现，不能把页面包成装饰性卡片。
+- Slight line irregularity, local circling and arrows can hint at reading paths, but titles, body text, statuses and entries must use stable, readable typography.
+- Put hand-drawn traces next to real content relationships: a course annotation marks the course, a project note marks the project, a feature illustration explains the feature; do not let ornament float outside the business.
+- Use one paper surface as the shared scene surface, then organize areas with dividers, accent color and local texture; do not nest a browser shell or decorative card in the outer background.
+- Handwriting suits short labels, sticky notes and hints; long-form Chinese text must still prioritize clear letterforms, line height and wrapping.
 
-最容易误读的地方，是把有机设计等同于绿色渐变、叶片图标和圆角气泡。真正成立的页面会让自然形态服务材料、故事和行动；如果去掉装饰后信息关系完全不存在，说明设计只做了表面模仿。
+To judge whether a page holds up, first remove all doodles and textures and see whether the user can still find the page's claim, content relationships and main entry; if only an ordinary template remains after removing ornament, Hand-drawn UI has not yet entered the information structure.
 
-### ② 设计原则
+### ② Design principles
 
-有机设计和极简、侘寂、玻璃拟态都可能使用低噪声表面与柔和色彩，但有机设计的核心不是“更轻”或“更自然的颜色”，而是让自然材料、内容对象和人的节奏彼此对应。
+Hand-drawn UI is easily confused with Playful Illustration, low-fidelity wireframes and retro skeuomorphism. Its core is not the surface layer of "looking hand-drawn", but putting human traces into the page's information relationships: lines point at content, annotations explain actions, and limited color helps the user find what matters.
 
-- 它和现代简约的差别在于有机设计允许不规则曲线、纹理和材料痕迹，但这些变化必须来自真实对象，而不是随意装饰。
-- 它和日式侘寂的差别在于有机设计更强调自然生长、材料来源和内容流动，不必把页面压缩成克制的静默留白。
-- 它和玻璃拟态的差别在于有机设计的层次来自材料、光线和内容关系，不依赖半透明面板叠加出“漂浮”效果。
-- 标题、规格、价格、来源和操作入口仍然属于产品页面的基本结构，不能因为追求自然感就让重要信息变成隐约的装饰文字。
+- The difference from Playful Illustration is that illustration can tell a story on its own, while Hand-drawn UI requires line art, arrows and texture to take part in navigation, grouping or action hints.
+- The difference from a low-fidelity wireframe is that Hand-drawn UI is a deliverable visual language, not a sign that the page is unfinished; real text, statuses and entries must still reach the clarity of a product page.
+- The difference from retro skeuomorphism is that Hand-drawn UI borrows brushwork, paper and a sense of annotation, and does not need to turn buttons into real objects or let material cover semantics.
+- Irregularity should have boundaries: keep a small amount of line-width variation, handwritten short phrases and local offsets, while repeated components, tables and long text still use stable tracks and spacing.
 
-判断一张页面是否真正有机，可以先检查自然形态是否解释了内容对象，再检查来源和行动是否清楚可见。如果只剩绿色、米色、圆形和渐变，换成任意产品都成立，那它只是自然主题皮肤，不是有机设计。
+A practical check: first hide all textures and doodles and see whether the page is still understandable; then restore annotations one by one and see whether they really make the important things faster to find. If it only swaps a regular interface for handwriting, or fills the background with illustration, Hand-drawn UI has not yet been formed.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-有机设计的样张必须服务真实页面任务：商品页要建立材料信任并促成购买，旅程页要让人继续探索，材料档案要支持比较和索取样品。下面三张页面各自采用不同的信息关系和视觉节奏。
+Hand-drawn UI samples must cover different real page tasks: a portfolio helps visitors understand projects, an app landing page helps users start a habit, a course waitlist page helps learners judge pace and sign up. The three pages below use different content objects, layout rhythms and accent colors, sharing only approachable lines, purposeful annotations and content that stays readable.
 
-- 植物护肤商品详情：用来源、配方和规格支撑购买，不让自然背景盖住产品信息。
-- 自然旅程章节导览：用章节、地点和下一段入口组织探索，让曲线成为内容流动的线索。
-- 家居材料档案：用样本、工艺和维护信息支持比较，让真实材质成为页面主角。
+- Creator portfolio: uses the project index, work traces and continue-viewing entry to turn handwritten annotations into a guide through the work.
+- Habit app landing page: uses feature descriptions, today's log and the get-started entry so illustration and lines explain the real product loop.
+- Online course waitlist page: uses course weeks, exercise content and seat actions so handwritten emphasis serves the signup decision rather than just making a poster.
 
-**演示样张**
+**Demo samples**
 
-- **植物护肤商品详情**：来源、配方和购买入口沿一条真实的材料路径排列。
-- **自然旅程章节导览**：章节、地点和下一段入口组成一条可以继续走下去的内容路径。
-- **家居材料档案**：样本、工艺和维护信息支持用户比较并索取材料。
+- **Creator portfolio**: project relationships, work traces and the continue-viewing entry form a browse path through the work.
+- **Habit app landing page**: features, today's log and the get-started entry unfold around one real usage loop.
+- **Online course waitlist page**: course weeks, exercise content, seat status and the signup action form a decision path.
 
-### ④ 交给 Agent · 怎样把有机设计需求交给 Agent？
+### ④ For the Agent · How to hand a Hand-drawn UI brief to the Agent?
 
-> 请制作一个有机设计 Organic Design 的完整中文页面，先确定真实页面任务，例如植物护肤商品详情、自然旅程章节导览或家居材料档案，再把真实材料、来源、工艺和主要行动放在同一条清楚的阅读路径上。可以使用来自植物、土壤、水面和天然纤维的颜色、柔和曲线、低对比纹理和自然留白，但不要只堆绿色渐变、叶片图标、圆角气泡或玻璃面板。标题、规格、价格、产地、导航和按钮必须保持清楚的字号、字重、行高与触达面积；390px 和 320px 下优先保留材料名称、关键信息和主要行动，不裁切文字，不产生横向滚动，也不要在共享背景里再套一张装饰卡片。
+> Please build a complete page with real Chinese copy in the Hand-drawn UI style. First determine the real page task, for example showing a set of works, introducing a lightweight app or organizing an online course, then let imperfectly regular ink lines, handwritten short annotations, local circling and a limited accent color take part in the information hierarchy. Keep real titles, body text, statuses, content relationships and main entry points; do not wrap an ordinary page in a browser shell, decorative card or a single illustration, and do not turn all text into hard-to-read handwriting. Lines and arrows must point at concrete content, and the paper background serves only as a single-layer scene surface; check 1440px, 720px, 390px and 320px to confirm that headings, the project/feature/course list and main actions are not clipped, not crowded, and produce no horizontal scroll.
+
+---
+
+## organic-design · Organic Design
+
+> Family D | about 8 minutes | original entry <https://spicytater.cn/terms/organic-design>
+
+**One-line definition**: lets natural materials, soft curves, real provenance and a soothing rhythm organize the page together, instead of just adding green and decorative shapes to an interface.
+
+**Applicable context**: when skincare, lodging, home goods or sustainable brands must explain materials, origin and human feeling clearly, Organic Design builds a credible reading path with natural forms, tactile cues and clear action entries.
+
+**Visual tags**: `MATERIAL ARCHIVE` · `NORDIC LINEN` · `VIEW MATERIALS`
+
+### ① Core problem · Let the material explain its own value
+
+Organic Design places natural provenance, material texture, soft forms and human reading rhythm in one relationship. It can use curves, low-contrast surfaces, texture and irregular boundaries, but these surfaces must make real materials and content easier to understand.
+
+- First determine the real object, for example a plant formula, a wood sample, a journey chapter or a handcraft, then let form and color unfold around the object.
+- Make origin, material, production method and care information part of the page content; do not replace verifiable information with abstract natural slogans.
+- Use continuous curves, natural whitespace and a slow rhythm to guide reading, but titles, metrics, buttons and navigation still need clear boundaries.
+- Color can come from soil, plants, stone or water surface; shadows and textures appear only to express material layering, and must not wrap the page into a decorative card.
+
+The most easily misread point is equating Organic Design with green gradients, leaf icons and rounded bubbles. A page that truly holds up makes natural forms serve material, story and action; if the information relationships do not exist at all once ornament is removed, the design has only done surface imitation.
+
+### ② Design principles
+
+Organic Design, minimalism, Wabi-sabi and glassmorphism may all use low-noise surfaces and soft colors, but the core of Organic Design is not "lighter" or "more natural colors", but making natural material, content objects and human rhythm correspond to each other.
+
+- The difference from Minimalism is that Organic Design allows irregular curves, texture and material traces, but these variations must come from real objects, not random ornament.
+- The difference from Wabi-sabi is that Organic Design emphasizes natural growth, material provenance and content flow, and does not need to compress the page into restrained silent whitespace.
+- The difference from Glassmorphism is that Organic Design's layering comes from material, light and content relationships, not from stacking translucent panels into a "floating" effect.
+- Titles, specs, prices, provenance and action entries still belong to the basic structure of a product page; the pursuit of a natural feel must not turn important information into faint decorative text.
+
+To judge whether a page is truly organic, first check whether the natural forms explain the content objects, then check whether provenance and action are clearly visible. If only green, beige, circles and gradients remain and it would work for any product, it is only a nature-themed skin, not Organic Design.
+
+### ③ Typical use cases
+
+Organic Design samples must serve real page tasks: a product page must build material trust and drive purchase, a journey page must keep people exploring, a material archive must support comparison and sample requests. The three pages below each use different information relationships and visual rhythms.
+
+- Plant skincare product detail: uses provenance, formula and specs to support purchase, without letting the natural background cover product information.
+- Nature journey chapter guide: organizes exploration with chapters, locations and the next section entry, letting curves become cues of content flow.
+- Home material archive: uses samples, craft and care information to support comparison, letting real materials become the protagonist of the page.
+
+**Demo samples**
+
+- **Plant skincare product detail**: provenance, formula and the purchase entry line up along a real material path.
+- **Nature journey chapter guide**: chapters, locations and the next section entry form a content path that can keep going.
+- **Home material archive**: samples, craft and care information support users in comparing and requesting materials.
+
+### ④ For the Agent · How to hand an Organic Design brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Organic Design style. First determine the real page task, for example a plant skincare product detail, a nature journey chapter guide or a home material archive, then place real materials, provenance, craft and the main action on one clear reading path. You may use colors from plants, soil, water surface and natural fibers, soft curves, low-contrast texture and natural whitespace, but do not just pile up green gradients, leaf icons, rounded bubbles or glass panels. Titles, specs, prices, origin, navigation and buttons must keep clear font size, weight, line height and touch area; at 390px and 320px prioritize the material name, key information and main action, do not clip text, produce no horizontal scroll, and do not nest a decorative card inside the shared background.
 
 ---

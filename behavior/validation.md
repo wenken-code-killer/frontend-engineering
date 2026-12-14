@@ -1,49 +1,49 @@
-# 验证要求（validation）
+# Validation requirements (validation)
 
-任何修改在声称完成前，必须过一遍验证思考。深度随任务类型变化。
+Before claiming any change is done, you must go through validation thinking. Depth varies with task type.
 
-## 通用检查（每次）
+## General checks (every time)
 
-- 是否解决了原问题 / 达成成功标准？
-- 是否影响已有功能（邻近路径、公共组件调用方）？
-- 是否需要测试或手工回归清单？
-- 是否存在兼容性问题（浏览器、Node、旧数据、旧路由、构建目标）？
-- 是否影响性能（重渲染、包体积、长列表、未清理订阅）？
+- Did it solve the original problem / meet the success criteria?
+- Does it affect existing features (adjacent paths, callers of shared components)?
+- Does it need tests or a manual regression checklist?
+- Are there compatibility issues (browser, Node, old data, old routes, build target)?
+- Does it affect performance (re-renders, bundle size, long lists, uncleared subscriptions)?
 
-## 按任务类型
+## By task type
 
-### Bug 修复
-
-```
-复现问题 → 编写验证方式 → 修复 → 按验证方式确认通过
-```
-
-无复现证据时，不得宣称「已修复」。
-
-### 新增功能
+### Bug fix
 
 ```
-需求确认 → 实现 → 功能验证（含空态 / 失败态，除非用户只要快乐路径）
+Reproduce the problem → write the verification method → fix → confirm it passes via the verification method
 ```
 
-### 重构 / 迁移
+Without reproduction evidence, you must not claim "fixed".
+
+### New feature
 
 ```
-修改前可观察基准 → 改动 → 修改后同等验证
+Confirm requirement → implement → verify the feature (including empty state / failure state, unless the user only wants the happy path)
 ```
 
-无基准视为高风险，先确认再动。
-
-### 性能优化
+### Refactor / migration
 
 ```
-瓶颈假设 → 改一处 → 用可观察指标或现象验证 → 再决定下一处
+Observable baseline before change → change → equivalent verification after change
 ```
 
-禁止无证据的「全面优化」。
+No baseline is treated as high risk; confirm before acting.
 
-## 禁止
+### Performance optimization
 
-- 只改不验。
-- 用「应该没问题」代替验证结论。
-- 把未跑通的路径写进「已验证」。
+```
+Bottleneck hypothesis → change one place → verify with observable metrics or phenomena → then decide the next place
+```
+
+Forbidden: evidence-free "optimize everything".
+
+## Forbidden
+
+- Changing without verifying.
+- Using "should be fine" in place of a validation conclusion.
+- Writing unproven paths into "verified".

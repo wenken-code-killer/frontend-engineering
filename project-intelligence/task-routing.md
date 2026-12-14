@@ -1,68 +1,68 @@
-# 任务路由（task-routing）
+# Task routing (task-routing)
 
-根据识别结果判定**任务类型、路由与拟读文件**。本 Skill 不内置框架知识，因此这里不选
-「知识文件」，只选**纪律 + 设计知识 + 仓库事实 + 官方文档**的组合。
+Based on the detection results, determine the **task type, routing, and files to read**. This Skill does not build in framework knowledge, so here we do not pick
+"knowledge files", only the combination of **discipline + design knowledge + repo facts + official docs**.
 
-## 算法
+## Algorithm
 
-1. 读取【项目识别】卡片（语言 / 框架 / 构建 / 类型 / 状态 / 任务模式）。
-2. 判定任务类型 → 查下表得到「必读」与「按需读」。
-3. 判定路由：通用任务 → 仅基础 Skill；强平台绑定 → 输出【Skill 路由】（仅当宿主支持多 Skill 并行时建议启用专业 Skill）。
-4. 单次任务最多打开 **6–8** 个文件（behavior + 规则锚点 + design，不含仓库源码）。
-5. 无匹配 → 只保留 behavior + 仓库事实；框架细节查官方文档，**不编造**、**不复制**外部 Skill。
+1. Read the [Project detection] card (language / framework / build / type / state / task mode).
+2. Determine the task type → look up the table below for "must read" and "read on demand".
+3. Determine routing: generic task → base Skill only; platform-locked → output [Skill routing] (suggest enabling a specialized skill only when the host supports multiple parallel skills).
+4. A single task opens at most **6–8** files (behavior + rule anchors + design, excluding repo source).
+5. No match → keep only behavior + repo facts; for framework details consult official docs, **do not fabricate**, **do not copy** external Skills.
 
-## 任务类型路由表
+## Task type routing table
 
-| 任务类型 | 必读 | 按需读 | 路由 |
+| Task type | Must read | Read on demand | Routing |
 |----------|------|--------|------|
-| 局部 Bug / 样式微调 | modification | pitfalls 邻近条目 | 仅基础 Skill |
-| 新增页面 / 组件 / 功能 | thinking → implementation-strategy → modification | engineering-principles | 仅基础 Skill |
-| UI / 视觉 / 设计系统 / 海报单页 | thinking | `design/design-styles.md` §1–§9 | 仅基础 Skill |
-| 风格点名 / 选型 / 写设计 prompt | thinking | `design-styles.md` §10 → 命中的**单个** `design/styles/` 族文件 | 仅基础 Skill |
-| 架构调整 / 技术迁移 | thinking → decision-making → implementation-strategy | 仓库既有约定；目标栈官方迁移文档 | 视栈定 |
-| 性能优化 | thinking → implementation-strategy → validation | 先取可观察指标，再查目标栈官方性能文档 | 视栈定 |
-| 安全评审 | thinking → code-review | P0 禁止项 + 硬约束 6 | 仅基础 Skill |
-| 强平台绑定栈（小程序 / 深度元框架等） | modification | **仅通用工程纪律**；平台细则走官方文档 | 建议并行专业 Skill（宿主支持时） |
-| 跨栈 / 技术选型咨询 | decision-making | engineering-principles | 视栈定 |
+| Local bug / style tweak | modification | adjacent pitfalls entries | Base Skill only |
+| New page / component / feature | thinking → implementation-strategy → modification | engineering-principles | Base Skill only |
+| UI / visual / design system / poster single page | thinking | `design/design-styles.md` §1–§9 | Base Skill only |
+| Style naming / selection / writing a design prompt | thinking | `design-styles.md` §10 → the matching **single** family file in `design/styles/` | Base Skill only |
+| Architecture change / technology migration | thinking → decision-making → implementation-strategy | existing repo conventions; target stack official migration docs | Depends on stack |
+| Performance optimization | thinking → implementation-strategy → validation | first capture observable metrics, then consult target stack official performance docs | Depends on stack |
+| Security review | thinking → code-review | P0 forbidden items + hard constraints 6 | Base Skill only |
+| Platform-locked stack (mini program / deep meta-framework etc.) | modification | **generic engineering discipline only**; platform details via official docs | Suggest parallel specialized skill (when host supports) |
+| Cross-stack / technology selection consulting | decision-making | engineering-principles | Depends on stack |
 
-## 框架知识从哪来
+## Where framework knowledge comes from
 
-| 需要什么 | 来源（按优先级） |
+| What is needed | Source (by priority) |
 |----------|------------------|
-| 当前使用的框架版本 | `package.json` 依赖 / 锁定文件（**事实**） |
-| API、配置项、生命周期 | 对应版本的官方文档（**唯一权威**） |
-| 项目已有约定 | 仓库内邻近实现（**优先于任何通用建议**） |
-| 通用工程纪律 | 本 Skill 的 behavior / rules / pitfalls |
+| Framework version currently in use | `package.json` dependencies / lock file (**fact**) |
+| API, config options, lifecycle | official docs of the corresponding version (**sole authority**) |
+| Existing project conventions | nearby implementations in the repo (**takes priority over any general advice**) |
+| Generic engineering discipline | behavior / rules / pitfalls of this Skill |
 
-**禁止**：凭记忆写框架 API；把 A 框架经验套到 B 框架仓而不声明；用博客替代官方文档下结论。
+**Forbidden**: writing framework API from memory; applying A-framework experience to a B-framework repo without stating it; substituting blogs for official docs to draw conclusions.
 
-## 冲突优先级
-
-```
-仓库事实
-  > 目标栈官方文档（匹配当前依赖版本）
-  > design/（视觉决策，且仓库既有视觉约定优先）
-  > behavior / rules / pitfalls（纪律与经验）
-```
-
-## 禁止
-
-- 假设本 Skill 存在某个 `knowledge/` 文件——它已被移除。
-- 把未确认的框架细节写成事实。
-- 为补齐框架知识而在本 Skill 内新建摘要文件。
-- 形成 Skill 调用环（基础 → 专业 → 基础）。
-- 因「风格选型」一次打开全部 `design/styles/` 族文件；跨族对比最多 2 个且须在【任务分析】说明。
-
-## 输出
-
-在【任务分析】中写：
+## Conflict priority
 
 ```
-【Skill 路由】：仅基础 Skill / 建议并行启用 …（宿主支持多 Skill 时）
-任务类型：
-拟读文件：
+repo facts
+  > target stack official docs (matching current dependency versions)
+  > design/ (visual decisions, with existing repo visual conventions taking priority)
+  > behavior / rules / pitfalls (discipline and experience)
+```
+
+## Forbidden
+
+- Assuming a certain `knowledge/` file exists in this Skill — it has been removed.
+- Writing unconfirmed framework details as facts.
+- Creating summary files inside this Skill to fill in framework knowledge.
+- Forming a skill-call loop (base → specialized → base).
+- Opening all `design/styles/` family files at once for "style selection"; cross-family comparison at most 2 and must be explained in [Task analysis].
+
+## Output
+
+Write in [Task analysis]:
+
+```
+[Skill routing]: base Skill only / suggest enabling in parallel … (when host supports multiple skills)
+Task type:
+Files to read:
 - behavior/…
-- design/…（若涉及视觉）
-- 官方文档：（框架 + 版本）
-刻意排除：…
+- design/… (if visual is involved)
+- Official docs: (framework + version)
+Deliberately excluded: …
 ```

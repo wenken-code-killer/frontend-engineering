@@ -1,259 +1,259 @@
-# F · 页面 / 业务范式（5 种）
+# F · Page / business paradigms (5 styles)
 
-> **按需加载**：仅在 `design-styles.md` §10 索引中确认命中本族后读取；禁止一次加载全部 6 个族文件。
-> **来源**：SPICYTATER「设计风格」公开目录完整蒸馏（33/33 词条、132 章节，2026-11-12）。
-> **裁决**：本文件提供「风格是否成立」的判断标准与需求写法；具体数值 token 仍以 `design-styles.md` §1 底座、§4 封闭清单为准，冲突时无障碍优先、仓库事实优先。
+> **Load on demand**: read only after the `design-styles.md` §10 index confirms a match with this family; never load all 6 family files at once.
+> **Source**: complete distillation of the public SPICYTATER "design styles" catalog (33/33 entries, 132 sections, 2026-11-12).
+> **Arbitration**: this file provides the criteria for "whether a style holds up" and how to write the brief; concrete value tokens still follow `design-styles.md` §1 foundation and §4 closed list. On conflict, accessibility wins and repository facts win.
 
-**什么时候选它**：需求本质是一类页面的信息架构与决策路径，不只是视觉
+**When to choose it**: when the need is essentially the information architecture and decision path of a page type, not just visuals
 
-**典型风险**：做成品牌海报；缺少证据链、转化路径或工作状态
-
----
-
-## bento-grid · 便当格 Bento Grid
-
-> 族 F ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/bento-grid>
-
-**一句话定义**：用统一轨道、跨列主卡和不同密度的信息块，把复杂首页组织成一眼可扫读的模块网格。
-
-**适用语境**：首页信息不少，既要突出一个核心入口，又要让规格、功能、指标和补充入口保持可见。
-
-**视觉标签**：`BENTO GRID` · `ONE FOCUS / MANY MODULES` · `CURRENT FOCUS`
-
-### ① 核心问题 · Bento Grid 让复杂首页先有一个重点
-
-Bento Grid 用一组统一的行列轨道承载不同大小的内容模块：最重要的入口可以跨列占据更大区域，状态、统计和辅助入口则缩成短卡，仍然留在同一张页面里。它让信息丰富的首页既有重点，也有可扫读的全局关系。
-
-- 跨列或跨行的主卡先回答页面最重要的问题，让用户知道从哪里开始。
-- 短卡只承载一个信息任务，例如进度、人数、状态或一个辅助入口。
-- 所有模块共享列轨道、间距和边界，即使尺寸不同也不会像随机拼贴。
-- 窄屏不是把桌面卡片硬挤在一起，而是按主卡、状态和补充入口的阅读顺序自然堆叠。
-
-### ② 设计原则
-
-Bento Grid 最容易被误读成“把几个圆角卡片拼在一起”。真正的重点是尺寸、位置和内容优先级之间的关系：一个主卡为什么要跨列，旁边的短卡为什么只保留一个数字或入口，都应该能从页面任务中解释。
-
-- 如果每张卡都一样大、一样重，页面只有卡片列表，没有 Bento 的层级。
-- 如果卡片大小不一样却没有共同轨道、间距和对齐，页面会像随机拼贴，扫读成本反而更高。
-- 如果主卡没有承担明确的第一动作，跨列只是装饰，不能证明优先级。
-
-所以先决定页面的阅读起点，再分配模块尺寸；不要先画出不规则形状，再把任意内容塞进去。
-
-### ③ 典型使用场景
-
-- 发布会式规格墙：主卡先让用户记住核心规格，续航、指标和硬件能力沿轨道补齐。
-- 宠物健康首页：主卡回答当前状态，睡眠、步数和照护建议保持同屏可见。
-- SaaS 特性区：四个能力模块保持接近的阅读权重，组成适合横向扫读的功能矩阵。
-
-**演示样张**
-
-- **发布会式规格墙**：主卡先让用户记住核心规格，续航、指标和硬件能力沿轨道补齐。
-- **宠物健康首页**：主卡回答宠物当前状态，睡眠、步数和照护建议保持同屏可见。
-- **SaaS 特性区**：四个能力模块保持接近的阅读权重，组成适合横向扫读的功能矩阵。
-
-### ④ 交给 Agent · 怎样把 Bento Grid 需求交给 Agent？
-
-> 请制作一个 Bento Grid 风格的产品首页：先用一张跨列主卡说明用户当前最重要的任务，再用 4–5 个短模块补充进度、状态、推荐内容和下一步入口。所有模块必须共享清楚的列轨道、间距和边界；尺寸差异要对应信息优先级，不要为了不规则而不规则。请让 720px 以下切换为两列，390px 和 320px 下按主卡、状态、补充入口的顺序自然堆叠，保留可读文字和清晰的第一个动作，不产生横向滚动。
+**Typical risks**: turns into a brand poster; missing evidence chain, conversion path or working state
 
 ---
 
-## saas-marketing-site · SaaS 产品官网 SaaS Marketing Site
+## bento-grid · Bento Grid
 
-> 族 F ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/saas-marketing-site>
+> Family F | about 8 minutes | original entry <https://spicytater.cn/terms/bento-grid>
 
-**一句话定义**：用清楚的产品叙事、可信的产品证据和明确的转化入口，把 SaaS 的价值从一句口号推进到可理解、可试用的页面体验。
+**One-line definition**: uses unified tracks, column-spanning primary cards and information blocks of varying density to organize a complex homepage into a module grid that can be scanned at a glance.
 
-**适用语境**：当一个订阅制软件需要在官网同时解释产品价值、展示真实工作流、建立信任并推动试用或销售转化时，SaaS Marketing Site 用有节奏的营销页面把这些关系组织起来。
+**Applicable context**: the homepage has plenty of information, and it must both highlight one core entry and keep specs, features, metrics and supplementary entries visible.
 
-**视觉标签**：`NORTHSTAR` · `MOVE EVERY LAUNCH FORWARD` · `START FREE →`
+**Visual tags**: `BENTO GRID` · `ONE FOCUS / MANY MODULES` · `CURRENT FOCUS`
 
-### ① 核心问题 · SaaS 官网先让人相信产品，再让人点击入口
+### ① Core problem · Bento Grid gives a complex homepage one point of focus
 
-SaaS Marketing Site 不是一张把品牌口号、渐变背景和两个按钮堆在一起的落地页。它要把访客的判断拆成一条清楚的路径：先知道产品替谁解决什么问题，再看到真实工作区如何承载这个结果，最后在风险已经降低的时刻做试用、预约或购买决定。
+Bento Grid carries content modules of different sizes on one set of unified row and column tracks: the most important entry can span columns and occupy a larger area, while statuses, statistics and supplementary entries shrink into short cards and still stay on the same page. It gives an information-rich homepage both a focus and a scannable global relationship.
 
-- Hero 标题先说用户能推进的结果，例如让发布协作更快，而不是只说“重新想象未来”。
-- 产品截图、工作区、数据或流程必须是真实的产品证据，解释承诺如何在界面里发生。
-- 客户标识、结果数字和安全/集成信息负责降低陌生感，但不能抢走主要转化入口。
-- 导航、公告、CTA 和页面底部的下一步要形成连续路径，让用户知道现在可以试用、比较还是联系销售。
+- The column- or row-spanning primary card answers the page's most important question first, so the user knows where to start.
+- A short card carries only one information task, for example progress, headcount, status or one supplementary entry.
+- All modules share column tracks, spacing and boundaries, so even at different sizes they do not look like a random collage.
+- Narrow screens do not squeeze desktop cards together; they stack naturally in the reading order of primary card, status and supplementary entry.
 
-### ② 设计原则
+### ② Design principles
 
-SaaS Marketing Site 很容易被做成一张漂亮但空洞的宣传海报：大标题说“更高效”，旁边放一张无法读懂的抽象渐变图，再用重复按钮催促用户注册。真正的 SaaS 官网要让视觉层级和商业判断对齐，让每个主要区块回答一个具体问题。
+Bento Grid is most easily misread as "patching a few rounded cards together". The real point is the relationship between size, position and content priority: why one primary card spans columns, why the short card next to it keeps only one number or entry, must be explainable from the page task.
 
-- 如果首屏没有产品对象、工作流或可验证结果，访客无法判断承诺是否真的属于这个产品。
-- 如果价格、客户证明和安全信息与 CTA 互相争夺第一视觉重量，页面会让用户更难做决定，而不是更容易转化。
-- 如果首页、定价页和企业信任页只是同一套深色 Hero 换文案，页面没有根据任务调整内容对象和阅读节奏。
+- If every card is the same size and weight, the page is only a card list without Bento hierarchy.
+- If card sizes differ but there is no shared track, spacing or alignment, the page looks like a random collage and scanning cost actually increases.
+- If the primary card does not carry an explicit first action, the column span is only ornament and does not prove priority.
 
-先写清楚访客此刻要做的商业判断，再选择产品截图、价格比较、客户结果、安全认证或集成地图作为证据；颜色和动效只能放大关系，不能代替关系。
+So decide the page's reading starting point first, then allocate module sizes; do not draw irregular shapes first and then stuff arbitrary content in.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-- 产品增长首页：用价值主张、真实工作区和客户标识回答“它能帮我推进什么”，把首次试用入口放在证据之后。
-- 团队定价转化页：用方案差异、推荐计划和年度购买动作帮助已经理解产品的团队完成比较。
-- 企业信任与集成页：用安全认证、系统连接和架构评估入口降低正式采购的风险。
+- Launch-event spec wall: the primary card makes the core spec memorable first, and battery life, metrics and hardware capability fill in along the tracks.
+- Pet health homepage: the primary card answers the current status, with sleep, steps and care advice visible on the same screen.
+- SaaS feature section: four capability modules keep similar reading weight, forming a feature matrix suited to horizontal scanning.
 
-**演示样张**
+**Demo samples**
 
-- **产品增长首页**：让访客先理解发布协作的价值，再从真实工作区指标进入免费试用。
-- **团队定价转化页**：把席位、协作权限和支持服务放进一张可比较的购买决策页。
-- **企业信任与集成页**：把安全认证、系统连接和架构评估入口变成采购者可以核对的证据。
+- **Launch-event spec wall**: the primary card makes the core spec memorable first, and battery life, metrics and hardware capability fill in along the tracks.
+- **Pet health homepage**: the primary card answers the pet's current status, with sleep, steps and care advice visible on the same screen.
+- **SaaS feature section**: four capability modules keep similar reading weight, forming a feature matrix suited to horizontal scanning.
 
-### ④ 交给 Agent · 怎样把 SaaS Marketing Site 需求交给 Agent？
+### ④ For the Agent · How to hand a Bento Grid brief to the Agent?
 
-> 请制作一张 SaaS Marketing Site 风格的完整营销页面：先确定访客此刻要做的商业判断，是理解产品、比较定价，还是确认企业信任；再用一句具体价值主张建立阅读起点，并用真实工作区、方案差异、客户结果、安全认证或集成对象证明这句话如何成立。主要 CTA 必须承接当前证据之后的下一步，不要只堆蓝紫渐变、抽象 3D 图形和重复按钮。请让 720px 以下按价值、证据、行动收拢，390px 和 320px 下保留完整标题、关键证明和主要入口，文字不被裁切、不出现横向滚动；如果换成定价页或企业信任页，必须重新组织内容对象、布局节奏和配色，而不是复用首页模板。
-
----
-
-## b2b-corporate-site · B2B 企业官网 B2B Corporate Site
-
-> 族 F ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/b2b-corporate-site>
-
-**一句话定义**：让复杂产品、行业方案、客户证据和联系动作围绕企业决策路径组织，而不是只做一张品牌海报。
-
-**适用语境**：当企业需要同时服务采购者、技术人员、管理者和合作伙伴时，B2B 企业官网用方案分类、可信证据、客户案例和明确转化入口降低理解与决策成本。
-
-**视觉标签**：`ENTERPRISE SOLUTIONS` · `TRUSTED GROWTH` · `TALK TO AN EXPERT`
-
-### ① 核心问题 · 让复杂业务更容易做决定
-
-B2B 企业官网 B2B Corporate Site 不是把公司资料搬到网上，而是帮助不同角色从业务问题进入方案、证据和下一步行动。它需要解释客户面对的挑战、企业能提供什么、过去如何交付，以及现在可以怎样开始。
-
-- 用行业、方案、客户成功和资源组织导航，让用户从自己的问题进入，而不是从内部部门名称开始。
-- 把能力、客户结果、交付方式、安全或合作伙伴信号放进页面证据链，避免只写“领先、创新、赋能”。
-- 为演示、咨询、询价、下载资料等动作提供清楚入口，同时说明用户会得到什么。
-- 在窄屏下保留问题、方案价值和联系动作，控制标题字重、行高和信息密度，不让页面变成一堵黑色营销墙。
-
-判断一个 B2B 页面是否成立，可以先问用户能否在几秒内找到与自己相关的问题，再问页面是否给出了足够证据和明确下一步。如果只剩企业口号、功能列表和一个“联系我们”，它还不是一条完整的企业决策路径。
-
-### ② 设计原则
-
-B2B 企业官网和 SaaS 产品官网、企业宣传册、客户案例库都可能使用大标题和指标，但 B2B 的核心是服务多角色、长决策和高信任成本。页面必须帮助用户判断“这是否适合我的业务”，而不只是记住品牌。
-
-- 它和 SaaS 产品官网的差别在于 B2B 企业官网通常同时承载行业方案、咨询服务、交付能力和客户关系，不只卖一个产品。
-- 它和企业宣传册的差别在于页面要提供可继续的路径：查看方案、验证案例、下载资源、联系专家，而不是停在公司简介。
-- 它和客户案例库的差别在于首页先建立问题与能力的总关系，案例库再为具体行业和规模提供证据。
-- 用数据时必须说明对象、时间或结果含义；指标不是装饰，不能把没有上下文的数字放成信任替代品。
-
-一个实用判断是：把企业名称和颜色遮住，用户是否还能根据问题、方案、证据和动作理解页面在帮助谁。如果不能，就需要重写信息架构，而不是再增加一排客户 Logo。
-
-### ③ 典型使用场景
-
-B2B 企业官网的样张要覆盖不同决策任务：方案页帮助用户评估能力，咨询页帮助用户评估合作，案例库帮助用户通过相似客户结果降低风险。下面三张页面采用不同结构，只共享问题清楚、证据可信和下一步明确。
-
-- 企业平台方案页：从业务问题进入能力、指标和演示入口。
-- 企业咨询服务页：从行业挑战进入服务方法、伙伴生态和客户结果。
-- 客户成功案例库：从筛选条件进入案例摘要、结果证据和联系动作。
-
-**演示样张**
-
-- **企业平台方案页**：问题、能力、指标和演示入口形成评估路径。
-- **企业咨询服务页**：能力、交付方法、伙伴生态和客户结果同时出现。
-- **客户成功案例库**：筛选、结果摘要和下一步联系动作服务自主评估。
-
-### ④ 交给 Agent · 怎样把 B2B 企业官网需求交给 Agent？
-
-> 请制作一个 B2B 企业官网 B2B Corporate Site 风格的完整中文页面，先确定企业客户要做的决策，例如评估平台方案、了解咨询交付或查找相似客户案例，再把业务问题、方案能力、客户结果、交付方式和联系动作放在同一条清楚路径上。可以使用企业品牌色、数据指标、行业导航和客户证据，但不要只堆公司口号、功能列表、Logo 墙或没有上下文的数字。请让演示、咨询、询价、下载资源等动作说明用户下一步会得到什么；检查 1440px、720px、390px 和 320px，确认中文标题、案例摘要、筛选入口和主要动作不裁切、不拥挤，也不要在共享背景里再套一张装饰卡片。
+> Please build a Bento Grid product homepage: first use one column-spanning primary card to state the user's most important current task, then use 4–5 short modules to add progress, status, recommended content and the next entry. All modules must share clear column tracks, spacing and boundaries; size differences must correspond to information priority, and do not be irregular for the sake of irregularity. Below 720px switch to two columns; at 390px and 320px stack naturally in the order of primary card, status, supplementary entry, keep readable text and a clear first action, and produce no horizontal scroll.
 
 ---
 
-## dtc-e-commerce · DTC 品牌电商 DTC E-commerce
+## saas-marketing-site · SaaS Marketing Site
 
-> 族 F ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/dtc-e-commerce>
+> Family F | about 8 minutes | original entry <https://spicytater.cn/terms/saas-marketing-site>
 
-**一句话定义**：品牌通过自己的线上渠道直接面对顾客，把产品故事、购买体验、售后关系和第一方反馈放在同一条链路里。
+**One-line definition**: uses a clear product narrative, credible product evidence and an explicit conversion entry to move SaaS value from a slogan to a page experience that can be understood and tried.
 
-**适用语境**：当品牌希望掌握产品表达、价格、顾客关系和复购体验时，DTC 电商把首页、产品页、组合选择和会员服务连成一段直接关系。
+**Applicable context**: when a subscription software must, on its own site, explain product value, show real workflows, build trust and drive trial or sales conversion at the same time, SaaS Marketing Site organizes these relationships with a rhythmic marketing page.
 
-**视觉标签**：`EVERYDAY LAB` · `PUT A BETTER PRODUCT WITHIN REACH` · `STORY · PRODUCT · RELATIONSHIP`
+**Visual tags**: `NORTHSTAR` · `MOVE EVERY LAUNCH FORWARD` · `START FREE →`
 
-### ① 核心问题 · 让好产品直接来到你面前
+### ① Core problem · A SaaS site makes people believe the product first, then makes them click the entry
 
-DTC 品牌电商不是把普通商城换成一套品牌色，而是让品牌直接负责从故事、产品、购买到售后和复购的整段体验。顾客看到的不只是商品，也能理解为什么值得买以及买后会发生什么。
+SaaS Marketing Site is not a landing page stacking a brand slogan, a gradient background and two buttons. It must split the visitor's judgment into a clear path: first know who the product solves what problem for, then see how a real workspace carries that result, and finally make a trial, booking or purchase decision at the moment risk has already been lowered.
 
-- 先说明品牌为什么做这件事，再让产品细节、价格和购买动作顺着故事出现。
-- 用材质、规格、评价、配送和售后回答顾客的真实疑问，不用夸张口号替代信任。
-- 让组合选择、会员服务和补货关系继续承接购买，品牌不在结账页结束。
+- The Hero headline states the result the user can advance, for example making release collaboration faster, not just "reimagine the future".
+- Product screenshots, workspaces, data or flows must be real product evidence, explaining how the promise happens inside the interface.
+- Customer logos, result numbers and security/integration information reduce unfamiliarity, but must not steal the main conversion entry.
+- Navigation, announcement, CTA and the next step at the page bottom must form a continuous path, so the user knows whether they can try now, compare, or contact sales.
 
-判断页面是否真正像 DTC 电商，可以暂时拿掉品牌口号，再看产品、价格、信任信息、购买和后续服务是否仍然连得起来；如果只剩一张漂亮商品海报，就还没有建立直接关系。
+### ② Design principles
 
-### ② 设计原则
+SaaS Marketing Site is easily made into a beautiful but empty promotional poster: a big headline saying "more efficient", an unreadable abstract gradient image beside it, and repeated buttons urging signup. A real SaaS site must align visual hierarchy with business judgment, so each major block answers one concrete question.
 
-DTC 容易和普通电商、品牌宣传页或一次性落地页混在一起。它的关键不是有没有购物车，而是品牌是否把产品价值、顾客信任和购买后的关系真正接在一起。
+- If above the fold there is no product object, workflow or verifiable result, the visitor cannot judge whether the promise really belongs to this product.
+- If price, customer proof and security information compete with the CTA for primary visual weight, the page makes the decision harder rather than driving conversion more easily.
+- If the homepage, pricing page and enterprise trust page are the same dark Hero with swapped copy, the page has not adjusted content objects and reading rhythm to the task.
 
-- 它和普通电商的差别在于品牌不只陈列商品，还直接负责产品解释、价格体验和顾客关系。
-- 它和品牌宣传页的差别在于顾客可以从故事自然进入产品、规格、购买和配送，而不是停在口号。
-- 它和一次性促销页的差别在于评价、售后、会员和补货仍然是体验的一部分。
+First write down clearly the business judgment the visitor must make right now, then choose product screenshots, price comparison, customer results, security certifications or an integration map as evidence; color and motion can only amplify relationships, never replace them.
 
-一个实用判断是：顾客能否从页面回答为什么买、买什么、怎么选、什么时候到以及之后怎么办；再检查品牌表达是否真的帮助了这些决定。
+### ③ Typical use cases
 
-### ③ 典型使用场景
+- Product growth homepage: uses value proposition, real workspace and customer logos to answer "what can it help me advance", placing the first trial entry after the evidence.
+- Team pricing conversion page: uses plan differences, the recommended plan and the annual purchase action to help teams who already understand the product complete a comparison.
+- Enterprise trust and integration page: uses security certifications, system connections and an architecture assessment entry to lower the risk of formal procurement.
 
-DTC 电商的样张要覆盖不同真实购物任务：新品发布需要讲清价值，组合选择需要帮助决策，会员补货需要继续维护关系。下面三张页面采用不同结构，只共享品牌直接负责的内容与动作。
+**Demo samples**
 
-- 新品发布与产品详情：让品牌理由、产品细节、信任信息和购买动作连起来。
-- 日常组合选择：让顾客按需求搭配产品，理解每件产品在组合里的角色。
-- 会员补货与售后：让购买后的提醒、订单和服务继续回到品牌关系里。
+- **Product growth homepage**: lets visitors understand the value of release collaboration first, then enter the free trial from real workspace metrics.
+- **Team pricing conversion page**: puts seats, collaboration permissions and support services into one comparable purchase decision page.
+- **Enterprise trust and integration page**: turns security certifications, system connections and the architecture assessment entry into evidence a buyer can verify.
 
-**演示样张**
+### ④ For the Agent · How to hand a SaaS Marketing Site brief to the Agent?
 
-- **新品发布与产品详情**：品牌理由、产品细节、信任信息和购买动作连起来。
-- **日常组合选择**：按需求搭配产品，理解每件产品在组合里的角色。
-- **会员补货与售后**：购买后的提醒、订单和服务继续回到品牌关系里。
-
-### ④ 交给 Agent · 怎样把 DTC 品牌电商需求交给 Agent？
-
-> 请制作一张 DTC 品牌电商风格的完整中文页面：先确定一个真实购物任务，例如新品发布、产品组合选择或会员补货，再把品牌理由、产品细节、价格、信任、购买和后续关系组织成一条清楚路径。必须让产品名、价格、规格、状态和主要动作在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要用通用背景包住所有内容，也不要用大幅品牌口号替代商品信息和售后条件。
+> Please build a complete marketing page in the SaaS Marketing Site style: first determine the business judgment the visitor must make right now — understanding the product, comparing pricing, or confirming enterprise trust — then establish a reading starting point with one concrete value proposition, and prove how that sentence holds with a real workspace, plan differences, customer results, security certifications or integration objects. The primary CTA must pick up the next step after the current evidence; do not just pile up blue-purple gradients, abstract 3D graphics and repeated buttons. Below 720px collapse by value, evidence, action; at 390px and 320px keep the full title, key proof and main entry, with no clipped text and no horizontal scroll; if the task becomes a pricing page or an enterprise trust page, content objects, layout rhythm and color must be re-organized rather than reusing the homepage template.
 
 ---
 
-## terminal-aesthetic · 终端极客风 Terminal Aesthetic
+## b2b-corporate-site · B2B Corporate Site
 
-> 族 F ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/terminal-aesthetic>
+> Family F | about 8 minutes | original entry <https://spicytater.cn/terms/b2b-corporate-site>
 
-**一句话定义**：用等宽文字、命令提示符、日志状态和克制的高对比色，把页面组织成像终端一样直接、可读、可操作的工作表面。
+**One-line definition**: organizes complex products, industry solutions, customer evidence and contact actions around the enterprise decision path, instead of producing just a brand poster.
 
-**适用语境**：当开发者工具、命令行产品、运维系统或技术作品需要表达准确、直接和可掌控的工作状态时，终端极客风把命令、输出和下一步动作放在同一条清晰的阅读路径上。
+**Applicable context**: when an enterprise must serve buyers, technical staff, managers and partners at the same time, a B2B corporate site reduces understanding and decision cost with solution categories, credible evidence, customer cases and explicit conversion entries.
 
-**视觉标签**：`TERMINAL AESTHETIC` · `COMMAND READY` · `RUN COMMAND`
+**Visual tags**: `ENTERPRISE SOLUTIONS` · `TRUSTED GROWTH` · `TALK TO AN EXPERT`
 
-### ① 核心问题 · 让每条命令都有下一步
+### ① Core problem · Make complex business easier to decide on
 
-终端极客风 Terminal Aesthetic 把命令提示符、等宽文字、日志输出和状态标记变成页面的主要语言。它不只是深色背景，而是让用户知道当前在哪里、刚刚执行了什么、结果是什么，以及接下来可以做什么。
+B2B Corporate Site is not moving company materials onto the web; it helps different roles move from a business problem into solutions, evidence and the next action. It needs to explain the challenges customers face, what the enterprise can provide, how it has delivered in the past, and how to start now.
 
-- 用等宽字体、固定的缩进和清楚的提示符区分命令、输出、注释与状态，不让所有文字看起来像同一层。
-- 用青绿、蓝色、琥珀和红色表达已完成、进行中、提醒和失败；颜色要有状态含义，不能只追求霓虹效果。
-- 把长日志按命令或任务分组，让用户可以扫描标题、时间和结果，再按需要阅读细节。
-- 可以使用光标、闪烁、扫描线或字符装饰，但必须尊重减少动效设置，并且不能让文字变得难以阅读。
+- Organize navigation by industry, solution, customer success and resources, so users enter from their own problem rather than from internal department names.
+- Put capabilities, customer results, delivery methods, security or partner signals into the page's evidence chain, avoiding lines like "leading, innovative, empowering" alone.
+- Provide clear entries for actions such as demo, consultation, quote request and resource download, and state what the user will get.
+- On narrow screens keep the problem, solution value and contact action, and control heading weight, line height and information density so the page does not become a black marketing wall.
 
-最容易误读的地方，是把终端极客风做成一块没有层级的黑色文字墙。真正成立的页面会把提示符、命令、输出、状态和动作排成可追踪的过程，让用户像操作工具一样理解页面。
+To judge whether a B2B page holds up, first ask whether the user can find a problem relevant to them within seconds, then ask whether the page provides enough evidence and a clear next step. If only company slogans, a feature list and a "contact us" remain, it is not yet a complete enterprise decision path.
 
-### ② 设计原则
+### ② Design principles
 
-终端极客风和深色界面、赛博朋克、复古计算机风格都可能使用深色背景和等宽文字，但它们的判断重点不同。终端极客风关注命令、输出和状态是否形成可操作的工作表面。
+B2B Corporate Site, SaaS Marketing Site, corporate brochures and customer case libraries may all use big headlines and metrics, but the core of B2B is serving multiple roles, long decisions and high trust cost. The page must help users judge "does this fit my business", not just remember the brand.
 
-- 它和普通深色界面的差别在于页面不是把内容放进深色主题，而是让提示符、日志和状态成为内容结构本身。
-- 它和赛博朋克的差别在于不依赖霓虹、故障和未来城市装饰；颜色首先要表达状态，其次才是气氛。
-- 它和复古计算机风的差别在于不必模拟某个年代的屏幕或字符终端，可以使用现代的会话、分组输出和发布流程。
-- 它和纯代码展示页的差别在于终端极客风还需要上下文、状态和下一步动作，而不是只有一段看起来像代码的文字。
+- The difference from a SaaS Marketing Site is that a B2B corporate site usually carries industry solutions, consulting services, delivery capability and customer relationships at once, not just one product.
+- The difference from a corporate brochure is that the page must offer continuable paths: view solutions, verify cases, download resources, contact an expert, rather than stopping at a company introduction.
+- The difference from a customer case library is that the homepage first establishes the overall relationship between problems and capabilities, while the case library then provides evidence for specific industries and sizes.
+- When using data, state what the object, time or result means; metrics are not ornament, and numbers without context must not become a substitute for trust.
 
-判断页面是否成立，可以依次找到提示符、当前命令、结果状态和下一步动作。如果用户只能看到黑底和发光字，却无法判断事情做到哪一步，就需要重排信息，而不是继续增加特效。
+A practical check: cover the company name and colors and see whether the user can still understand whom the page is helping based on problems, solutions, evidence and actions. If not, the information architecture needs rewriting, not another row of customer logos.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-终端极客风的价值不在于所有页面都长得像命令行，而在于它能把不同技术任务的输入、过程、状态和动作组织成直接的工作路径。下面分别模拟工具文档、运维状态和发布控制台。
+B2B Corporate Site samples must cover different decision tasks: a solution page helps users evaluate capability, a consulting page helps users evaluate partnership, a case library helps users lower risk through similar customer results. The three pages below use different structures, sharing only clear problems, credible evidence and an explicit next step.
 
-- 命令行工具文档首页：先让用户找到安装命令和第一条可运行的示例，再把输出结果解释清楚。
-- 服务器运维状态页：用状态色、时间戳和日志定位异常，不用满屏警告制造紧张感。
-- 项目发布控制台：把构建、测试、发布和回滚阶段排成可追踪顺序，明确当前可以执行的动作。
+- Enterprise platform solution page: moves from business problem into capabilities, metrics and the demo entry.
+- Enterprise consulting service page: moves from industry challenges into service method, partner ecosystem and customer results.
+- Customer success case library: moves from filter conditions into case summaries, result evidence and the contact action.
 
-**演示样张**
+**Demo samples**
 
-- **命令行工具文档首页**：先找到安装命令和第一条可运行示例，再阅读结果。
-- **服务器运维状态页**：状态色、时间戳和日志行帮助值班人员定位异常。
-- **项目发布控制台**：构建、测试和发布阶段形成一条明确的上线路径。
+- **Enterprise platform solution page**: problem, capabilities, metrics and the demo entry form an evaluation path.
+- **Enterprise consulting service page**: capabilities, delivery method, partner ecosystem and customer results appear together.
+- **Customer success case library**: filters, result summaries and the next contact action serve self-directed evaluation.
 
-### ④ 交给 Agent · 怎样把终端极客风需求交给 Agent？
+### ④ For the Agent · How to hand a B2B Corporate Site brief to the Agent?
 
-> 请制作一个终端极客风的完整页面，先选择真实任务，例如命令行工具文档首页、服务器运维状态页或项目发布控制台，再围绕提示符、当前命令、输出结果和下一步动作组织页面。使用等宽文字和深色单层工作表面，用青绿、蓝色、琥珀和红色表达明确状态；把长日志按命令或任务分组，并保留清楚的时间、分支、版本或服务信息。不要把黑色背景、乱码、扫描线和霓虹发光本身当成风格，390px 和 320px 下要保证命令与关键输出可换行、完整可读，不裁切文字，不产生横向滚动。
+> Please build a complete page with real Chinese copy in the B2B Corporate Site style. First determine the decision the enterprise customer must make, for example evaluating a platform solution, understanding consulting delivery or finding similar customer cases, then place the business problem, solution capability, customer results, delivery method and contact action on one clear path. You may use corporate brand colors, data metrics, industry navigation and customer evidence, but do not just pile up company slogans, feature lists, logo walls or numbers without context. Make demo, consultation, quote request and resource download actions state what the user will get next; check 1440px, 720px, 390px and 320px to confirm that headings, case summaries, filter entries and main actions are not clipped, not crowded, and do not nest a decorative card inside the shared background.
+
+---
+
+## dtc-e-commerce · DTC E-commerce
+
+> Family F | about 8 minutes | original entry <https://spicytater.cn/terms/dtc-e-commerce>
+
+**One-line definition**: the brand faces customers directly through its own online channel, placing product story, purchase experience, post-purchase relationship and first-party feedback on the same chain.
+
+**Applicable context**: when a brand wants to control product expression, price, customer relationship and repurchase experience, DTC e-commerce links homepage, product page, bundle selection and membership service into one direct relationship.
+
+**Visual tags**: `EVERYDAY LAB` · `PUT A BETTER PRODUCT WITHIN REACH` · `STORY · PRODUCT · RELATIONSHIP`
+
+### ① Core problem · Bring a good product directly to the customer
+
+DTC e-commerce is not swapping a generic store for a set of brand colors; it makes the brand directly responsible for the whole experience from story, product and purchase to after-sales and repurchase. Customers see not just goods, but can also understand why it is worth buying and what happens after purchase.
+
+- First explain why the brand does this, then let product details, price and the purchase action appear along the story.
+- Answer the customer's real questions with material, specs, reviews, delivery and after-sales service; do not replace trust with exaggerated slogans.
+- Let bundle selection, membership service and restock relationships continue to carry the purchase; the brand does not end at checkout.
+
+To judge whether a page really looks like DTC e-commerce, temporarily remove the brand slogan and see whether product, price, trust information, purchase and follow-up service still connect; if only a pretty product poster remains, a direct relationship has not been established.
+
+### ② Design principles
+
+DTC is easily confused with ordinary e-commerce, brand promotional pages or one-off landing pages. Its key is not whether there is a cart, but whether the brand really connects product value, customer trust and the post-purchase relationship.
+
+- The difference from ordinary e-commerce is that the brand does not just display goods; it is directly responsible for product explanation, price experience and customer relationship.
+- The difference from a brand promotional page is that customers can move naturally from story into product, specs, purchase and delivery, rather than stopping at a slogan.
+- The difference from a one-off promotion page is that reviews, after-sales, membership and restock remain part of the experience.
+
+A practical check: can the customer answer from the page why to buy, what to buy, how to choose, when it arrives and what happens afterwards; then check whether the brand expression really helped those decisions.
+
+### ③ Typical use cases
+
+DTC e-commerce samples must cover different real shopping tasks: a new product launch must explain value clearly, bundle selection must help decisions, membership restock must keep the relationship going. The three pages below use different structures, sharing only content and actions the brand is directly responsible for.
+
+- New product launch and product detail: connects brand reasoning, product details, trust information and the purchase action.
+- Everyday bundle selection: lets customers assemble products by need and understand each product's role in the bundle.
+- Membership restock and after-sales: lets post-purchase reminders, orders and service return to the brand relationship.
+
+**Demo samples**
+
+- **New product launch and product detail**: brand reasoning, product details, trust information and the purchase action connect.
+- **Everyday bundle selection**: assemble products by need and understand each product's role in the bundle.
+- **Membership restock and after-sales**: post-purchase reminders, orders and service return to the brand relationship.
+
+### ④ For the Agent · How to hand a DTC E-commerce brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the DTC e-commerce style: first determine a real shopping task, for example a new product launch, product bundle selection or membership restock, then organize brand reasoning, product details, price, trust, purchase and the follow-up relationship into one clear path. The product name, price, specs, statuses and primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a generic background, and do not replace product information and after-sales terms with large brand slogans.
+
+---
+
+## terminal-aesthetic · Terminal Aesthetic
+
+> Family F | about 8 minutes | original entry <https://spicytater.cn/terms/terminal-aesthetic>
+
+**One-line definition**: uses monospace type, command prompts, log statuses and restrained high-contrast color to organize the page into a working surface as direct, readable and operable as a terminal.
+
+**Applicable context**: when a developer tool, command-line product, ops system or technical work must express an accurate, direct and controllable working state, Terminal Aesthetic puts commands, output and the next action on one clear reading path.
+
+**Visual tags**: `TERMINAL AESTHETIC` · `COMMAND READY` · `RUN COMMAND`
+
+### ① Core problem · Give every command a next step
+
+Terminal Aesthetic turns command prompts, monospace type, log output and status markers into the page's main language. It is not just a dark background; it lets the user know where they are now, what was just executed, what the result is, and what can be done next.
+
+- Use monospace fonts, fixed indentation and clear prompts to separate command, output, comments and status, so all text does not look like the same layer.
+- Use cyan-green, blue, amber and red to express completed, in progress, warning and failed; color must carry status meaning, not just pursue a neon effect.
+- Group long logs by command or task, so users can scan titles, times and results, then read details as needed.
+- Cursors, blinking, scan lines or character ornament are allowed, but must respect reduced-motion settings and must not make text hard to read.
+
+The most easily misread point is making Terminal Aesthetic into a hierarchy-free wall of black text. A page that truly holds up arranges prompt, command, output, status and action into a traceable process, so the user understands the page the way they operate a tool.
+
+### ② Design principles
+
+Terminal Aesthetic, Dark UI, cyberpunk and retro computer styles may all use dark backgrounds and monospace type, but their judging focus differs. Terminal Aesthetic cares whether commands, output and statuses form an operable working surface.
+
+- The difference from ordinary Dark UI is that the page does not put content into a dark theme, but makes prompt, logs and status the content structure itself.
+- The difference from cyberpunk is that it does not rely on neon, glitch and futuristic city ornament; color must express status first and atmosphere second.
+- The difference from retro computer style is that it does not need to simulate the screen or character terminal of a particular era; modern sessions, grouped output and release flows are allowed.
+- The difference from a pure code showcase page is that Terminal Aesthetic also needs context, status and the next action, not just a passage that looks like code.
+
+To judge whether a page holds up, locate in order the prompt, current command, result status and next action. If the user only sees black background and glowing text but cannot tell how far things have progressed, the information needs re-arranging rather than more effects.
+
+### ③ Typical use cases
+
+The value of Terminal Aesthetic is not that every page looks like a command line, but that it can organize the input, process, status and action of different technical tasks into a direct working path. The samples below simulate tool documentation, ops status and a release console.
+
+- Command-line tool documentation homepage: first let the user find the install command and the first runnable example, then explain the output clearly.
+- Server ops status page: use status color, timestamps and logs to locate anomalies, without a screen full of warnings creating tension.
+- Project release console: arrange build, test, release and rollback stages in a traceable order, with the currently executable action explicit.
+
+**Demo samples**
+
+- **Command-line tool documentation homepage**: first find the install command and the first runnable example, then read the result.
+- **Server ops status page**: status color, timestamps and log lines help on-call staff locate anomalies.
+- **Project release console**: build, test and release stages form a clear go-live path.
+
+### ④ For the Agent · How to hand a Terminal Aesthetic brief to the Agent?
+
+> Please build a complete page in the Terminal Aesthetic style. First choose a real task, for example a command-line tool documentation homepage, a server ops status page or a project release console, then organize the page around prompt, current command, output result and next action. Use monospace type and a dark single-layer working surface, and use cyan-green, blue, amber and red to express explicit statuses; group long logs by command or task, and keep clear time, branch, version or service information. Do not treat black backgrounds, garbled characters, scan lines and neon glow as the style itself; at 390px and 320px ensure commands and key output can wrap and are fully readable, with no clipped text and no horizontal scroll.
 
 ---

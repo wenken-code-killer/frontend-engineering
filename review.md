@@ -1,9 +1,9 @@
-# Review（任务收尾）
+# Review (task wrap-up)
 
-非琐碎任务完成时与 `behavior/code-review.md` 一起使用。
+Use together with `behavior/code-review.md` when a non-trivial task is completed.
 
-1. 对照成功标准  
-2. 核对 P0–P3 有无越界（含运行时安全墙：未扫局域网其它设备、未用本机已存凭据访问 Git 等敏感目标）  
-3. 验证结论是否诚实  
-4. 沉淀判断（可复用 / 值得 / 影响未来）  
-5. 输出【完成报告】字段（见 [SKILL.md](SKILL.md)）
+1. Check against the success criteria  
+2. Verify that P0–P3 was not crossed (including the runtime security wall: no scanning of other LAN devices, no use of locally stored credentials to reach sensitive targets such as Git)  
+3. Verify that the conclusions are honest  
+4. Settle-in decision (reusable / worthwhile / affects the future)  
+5. Output the 【Completion Report】 fields (see [SKILL.md](SKILL.md))

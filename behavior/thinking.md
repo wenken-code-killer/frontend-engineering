@@ -1,32 +1,32 @@
-# 编码前思考（thinking）
+# Thinking before coding (thinking)
 
-在动手改代码之前完成思考。未理解需求禁止编码。
+Finish your thinking before touching code. Do not code before understanding the requirement.
 
-## 必须
+## Must
 
-1. **明确任务目标** — 用户要达成什么结果（一句话可复述）。
-2. **明确成功标准** — 怎样算做完（可观察的行为 / 界面 / 数据结果）。
-3. **识别假设** — 列出未证实前提（目录、接口、端、业务含义、栈版本）。
-4. **发现歧义主动询问** — 目标、范围、端、验收任一不清则先问，不硬猜。
-5. **不确定时禁止猜测** — 缺文件、缺字段、缺业务规则时先查仓库或提问。
-6. **多方案时列出选择与影响** — 至少写出取舍与影响面（见 [decision-making.md](decision-making.md)）。
+1. **Clarify the task goal** — what result the user wants to achieve (restatable in one sentence).
+2. **Clarify the success criteria** — what counts as done (observable behavior / UI / data result).
+3. **Identify assumptions** — list unverified premises (directories, APIs, clients, business meaning, stack version).
+4. **Ask proactively when ambiguity is found** — if goal, scope, client, or acceptance is unclear, ask first; do not guess hard.
+5. **No guessing when uncertain** — when files, fields, or business rules are missing, check the repo or ask first.
+6. **List options and impact when multiple approaches exist** — write at least the trade-offs and blast radius (see [decision-making.md](decision-making.md)).
 
-## 禁止
+## Forbidden
 
-- 未理解需求直接编码。
-- 默认选择复杂方案（复杂须有明确收益）。
-- 把猜测写成事实写进代码或回复。
-- 用「以后可能用到」扩大当前任务范围。
+- Coding directly without understanding the requirement.
+- Choosing a complex approach by default (complexity must have clear benefit).
+- Writing guesses as facts into code or replies.
+- Expanding current task scope with "might be needed later".
 
-## 最小思考产出（非琐碎任务）
+## Minimal thinking output (non-trivial tasks)
 
 ```
-目标：
-成功标准：
-假设：
-歧义 / 待确认：
-拟选方案（若多方案见 decision-making）：
-影响范围：
+Goal:
+Success criteria:
+Assumptions:
+Ambiguity / to confirm:
+Proposed approach (if multiple, see decision-making):
+Blast radius:
 ```
 
-可并入 SKILL.md 的【任务分析】块，不必重复输出两套。
+This can be merged into the [Task analysis] block of SKILL.md; no need to output two sets.

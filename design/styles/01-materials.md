@@ -1,298 +1,298 @@
-# A · 材质与深度（6 种）
+# A · Materials and depth (6 styles)
 
-> **按需加载**：仅在 `design-styles.md` §10 索引中确认命中本族后读取；禁止一次加载全部 6 个族文件。
-> **来源**：SPICYTATER「设计风格」公开目录完整蒸馏（33/33 词条、132 章节，2026-11-12）。
-> **裁决**：本文件提供「风格是否成立」的判断标准与需求写法；具体数值 token 仍以 `design-styles.md` §1 底座、§4 封闭清单为准，冲突时无障碍优先、仓库事实优先。
+> **Load on demand**: read only after the `design-styles.md` §10 index confirms a match with this family; never load all 6 family files at once.
+> **Source**: complete distillation of the public SPICYTATER "design styles" catalog (33/33 entries, 132 sections, 2026-11-12).
+> **Arbitration**: this file provides the criteria for "whether a style holds up" and how to write the brief; concrete value tokens still follow `design-styles.md` §1 foundation and §4 closed list. On conflict, accessibility wins and repository facts win.
 
-**什么时候选它**：需要靠表面、光感、体积、透明层次建立可触摸 / 可进入的亲近感
+**When to choose it**: when closeness that feels touchable / enterable must be built from surface, light, volume and translucent layering
 
-**典型风险**：材质盖过文字对比；所有模块做成同一种软卡片
+**Typical risks**: material overpowers text contrast; every module becomes the same soft card
 
 ---
 
-## claymorphism · 黏土拟态 Claymorphism
+## claymorphism · Claymorphism
 
-> 族 A ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/claymorphism>
+> Family A | about 8 minutes | original entry <https://spicytater.cn/terms/claymorphism>
 
-**一句话定义**：用柔软的体积、低对比表面和内外阴影，让真实信息像可触摸的黏土模块一样有层次，但仍然保持清楚的阅读和操作路径。
+**One-line definition**: uses soft volume, low-contrast surfaces and inner/outer shadows to make real information feel layered like touchable clay modules, while keeping clear reading and operating paths.
 
-**适用语境**：当一个面向普通用户的健康、生活或个人效率页面需要亲近、轻松又可操作时，Claymorphism 用柔和材质把目标、状态和下一步包在可读的实体感模块里。
+**Applicable context**: when a health, lifestyle or personal-productivity page aimed at ordinary users needs to feel approachable, relaxed and operable, Claymorphism wraps goals, statuses and the next step in readable, physical-feeling modules using soft material.
 
-**视觉标签**：`MELLOW / DAY` · `TODAY 72%` · `START TODAY →`
+**Visual tags**: `MELLOW / DAY` · `TODAY 72%` · `START TODAY →`
 
-### ① 核心问题 · 先让今天变得轻一点，再告诉人下一步做什么
+### ① Core problem · Make today feel lighter first, then tell people what to do next
 
-Claymorphism 不是把所有元素做成鼓起的糖果。它用低对比的底色、柔和的外阴影和内凹阴影，把页面里的目标、状态和行动变成像黏土一样有体积的实体；但信息仍然要像一个认真工作的健康计划页面一样可读。
+Claymorphism is not about turning every element into a bulging candy. It uses low-contrast base colors, soft outer shadows and inset shadows to turn the goals, statuses and actions on the page into clay-like physical volumes; but the information must still be as readable as a health plan page that is doing serious work.
 
-- 主目标使用更完整的凸起表面和更大的体积，让用户先知道今天要完成什么。
-- 进度、输入或已完成状态可以用内凹表面表达被记录的关系，不要只用一条浅色线暗示状态。
-- 真正需要点击的行动才使用清楚的高亮色和轻微凸起，避免每个模块都像主按钮。
-- 圆角、阴影和柔和色彩必须服务层级；正文、数字和按钮文字仍要有足够对比，不能被“可爱”掩盖。
+- The primary goal uses a fuller raised surface and larger volume, so the user first knows what to complete today.
+- Progress, input or completed states can use inset surfaces to express a recorded relationship; do not merely hint at state with a pale line.
+- Only actions that really need clicking use a clear highlight color and slight raise, so that not every module looks like a primary button.
+- Border radius, shadow and soft color must serve hierarchy; body text, numbers and button labels still need enough contrast and must not be masked by "cuteness".
 
-### ② 设计原则
+### ② Design principles
 
-Claymorphism 最容易被误解成“圆角越大越可爱”。如果每个区块都有厚重阴影、每个文字都放在浮起的卡片上，页面会失去信息层级；如果只剩渐变背景和气泡，也没有真实对象说明这些表面为什么存在。
+Claymorphism is most easily misunderstood as "the bigger the radius, the cuter". If every block has a heavy shadow and every text sits on a floating card, the page loses information hierarchy; if only gradient backgrounds and bubbles remain, there is no real object explaining why these surfaces exist.
 
-- 凸起表面负责让主目标或主要行动被看见，内凹表面负责表达输入、进度或已经被记录的状态，两者不能随意互换。
-- 一个页面应该只有少数高亮体积；辅助内容可以落在同一柔和背景上，让用户知道哪里重要、哪里只是上下文。
-- 柔和阴影改变的是层级和触感，不是文字对比度；数字、标签和按钮仍然要能在 390px 和 320px 下快速读出。
+- Raised surfaces make the primary goal or primary action visible; inset surfaces express input, progress or an already-recorded state. The two must not be swapped at will.
+- A page should have only a few highlighted volumes; supporting content can sit on the same soft background, so the user knows what matters and what is only context.
+- Soft shadows change hierarchy and tactility, not text contrast; numbers, labels and buttons must still be quickly readable at 390px and 320px.
 
-先问每个圆角和阴影在解释什么关系，再决定它的厚度、颜色和位置。健康、食谱和预算页面可以共享黏土感，但不能共享同一组卡片比例和内容顺序。
+First ask what relationship each radius and shadow explains, then decide its thickness, color and position. Health, recipe and budget pages can share the clay feel, but must not share the same card proportions and content order.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-- 每日习惯工作台：用主目标、完成度和下一项任务把亲近的情绪入口落到一个具体行动。
-- 一周食谱计划：用日期、菜品和准备时间组织柔和但有节奏的采购流程。
-- 月度预算回顾：用余额、分类和储蓄目标说明柔软视觉不能牺牲金额关系。
+- Daily habit workspace: uses the primary goal, completion and next task to land an approachable emotional entry into one concrete action.
+- Weekly recipe plan: uses dates, dishes and prep time to organize a soft but rhythmic shopping flow.
+- Monthly budget review: uses balance, categories and savings goals to show that soft visuals must not sacrifice amount relationships.
 
-**演示样张**
+**Demo samples**
 
-- **每日习惯工作台**：把今天的目标、完成度和下一项行动放在一块低压力但有层级的柔软界面里。
-- **一周食谱计划**：用日期、菜品和准备时间形成有节奏的周末采购页面，柔和但不把内容揉成一团。
-- **月度预算回顾**：用余额、分类支出和储蓄目标把财务回顾做得亲近，但让金额关系保持明确。
+- **Daily habit workspace**: puts today's goal, completion and next action in one low-pressure but hierarchical soft interface.
+- **Weekly recipe plan**: uses dates, dishes and prep time to form a rhythmic weekend shopping page, soft without kneading the content into one lump.
+- **Monthly budget review**: makes the financial review approachable through balance, category spending and savings goals, while keeping amount relationships explicit.
 
-### ④ 交给 Agent · 怎样把 Claymorphism 需求交给 Agent？
+### ④ For the Agent · How to hand a Claymorphism brief to the Agent?
 
-> 请制作一个真实的个人生活或效率页面：先确定用户要完成的目标，再用低对比背景、柔软凸起模块和内凹状态区把目标、证据和下一步行动排出优先级。圆角、阴影和高亮色必须说明页面里的真实关系，不能把所有内容都做成同样厚度的气泡。主目标使用可辨认的凸起体积，状态或已记录内容使用内凹关系，主要 CTA 才使用有限的高亮色；正文、数字和按钮文字必须清楚，不能因为浅色背景、内阴影或低对比而难以阅读。健康、食谱、预算等不同页面要根据任务重排内容对象和版式节奏，不复用同一套卡片模板。在 390px 和 320px 下保留页面标题、关键数字、主任务和入口；检查所有标题换行、按钮边界和 scrollWidth，不允许横向滚动或裁切。
+> Please build a real personal lifestyle or productivity page: first determine the goal the user must complete, then use a low-contrast background, soft raised modules and inset state areas to prioritize the goal, evidence and next action. Border radius, shadow and highlight color must explain real relationships on the page; do not turn all content into bubbles of the same thickness. The primary goal uses a recognizable raised volume, states or recorded content use inset relationships, and only the primary CTA uses a limited highlight color; body text, numbers and button labels must be clear and must not become hard to read because of a pale background, inner shadow or low contrast. Health, recipe, budget and other pages must re-arrange content objects and layout rhythm per task, not reuse one card template. At 390px and 320px keep the page title, key numbers, main task and entry points; check all heading wrapping, button boundaries and scrollWidth, and allow no horizontal scroll or clipping.
 
 ---
 
 ## frutiger-aero · Frutiger Aero
 
-> 族 A ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/frutiger-aero>
+> Family A | about 8 minutes | original entry <https://spicytater.cn/terms/frutiger-aero>
 
-**一句话定义**：把蓝天、水、草地、透明玻璃和高光球体组合成乐观的数字自然，让清晰信息像漂浮在真实环境里的物件一样可亲近。
+**One-line definition**: combines blue sky, water, grass, transparent glass and glossy spheres into an optimistic digital nature, so clear information feels as approachable as objects floating in a real environment.
 
-**适用语境**：当页面需要表达开放、健康、环保或面向大众的科技感时，Frutiger Aero 用自然意象和高亮材质降低距离感，同时保持明确的操作入口。
+**Applicable context**: when a page must express openness, health, environmental friendliness or mass-market tech appeal, Frutiger Aero uses natural imagery and glossy materials to reduce distance while keeping clear operating entry points.
 
-**视觉标签**：`NATURE TECH` · `CLEAR / 24°` · `PLAN ROUTE →`
+**Visual tags**: `NATURE TECH` · `CLEAR / 24°` · `PLAN ROUTE →`
 
-### ① 核心问题 · Frutiger Aero 让科技看起来像一片可以走进去的自然环境
+### ① Core problem · Frutiger Aero makes technology look like a natural environment you can walk into
 
-Frutiger Aero 把蓝天、水、草地、叶片、透明玻璃和柔和高光放在同一张页面里。它不是把真实照片贴在界面背后，而是让自然意象承担场景和情绪，让玻璃面板承担状态和行动：用户先知道自己身处什么环境，再读懂温度、容量、潮汐或下一步。
+Frutiger Aero puts blue sky, water, grass, leaves, transparent glass and soft highlights on the same page. It does not paste real photos behind the interface; it lets natural imagery carry the setting and mood while glass panels carry status and action: the user first knows what environment they are in, then reads temperature, capacity, tide or the next step.
 
-- 天空、水面和草地先建立开放、健康、环保或面向大众的场景，让信息不再像孤立的后台数据。
-- 透明面板、软阴影和高光球体可以制造亲近的材质，但文字和操作区域必须保持足够对比与清晰边界。
-- 蓝色、青色、绿色和白色可以形成清洁的自然科技感，颜色要和天气、环境、存储或探索任务建立关系。
-- 不同页面可以有不同自然主体：天气页强调天空与路线，云端页强调绿色数据，海洋页强调水面与探索，但都要保留明确的主要动作。
+- Sky, water surface and grass first establish an open, healthy, eco-friendly or mass-market setting, so information no longer looks like isolated backend data.
+- Transparent panels, soft shadows and glossy spheres can create approachable material, but text and operating areas must keep sufficient contrast and clear boundaries.
+- Blue, cyan, green and white can form a clean natural-tech feel, and color must relate to weather, environment, storage or exploration tasks.
+- Different pages can have different natural subjects: a weather page emphasizes sky and routes, a cloud page emphasizes green data, an ocean page emphasizes water surface and exploration, but all must keep an explicit primary action.
 
-### ② 设计原则
+### ② Design principles
 
-Frutiger Aero 很容易被做成蓝色渐变、透明卡片和几个气泡的组合。那只是表面拟态，没有真正的自然科技关系。真正的 Frutiger Aero 会让自然意象解释页面处境，让玻璃和高光帮助用户靠近信息，同时把数字、状态和行动保持在可读的层级里。
+Frutiger Aero is easily reduced to a combination of blue gradients, transparent cards and a few bubbles. That is only surface mimicry without a real nature-tech relationship. Real Frutiger Aero lets natural imagery explain the page's situation, lets glass and highlights bring the user closer to information, and keeps numbers, statuses and actions in a readable hierarchy.
 
-- 如果天空、海水和叶片只是随机背景，用户无法从自然环境理解页面任务，装饰就和内容脱节。
-- 如果玻璃面板透明到文字和背景混在一起，亲近感会变成阅读负担；状态、按钮和数值必须有稳定对比。
-- 如果所有页面都使用同样的蓝色气泡和同样的卡片比例，页面没有自己的业务任务，也看不出风格如何适配不同语境。
+- If sky, sea water and leaves are only random backgrounds, the user cannot understand the page task from the natural setting, and the ornament is disconnected from the content.
+- If glass panels are so transparent that text and background blend together, approachability becomes a reading burden; statuses, buttons and values must have stable contrast.
+- If every page uses the same blue bubbles and the same card proportions, the page has no business task of its own and it is impossible to see how the style adapts to different contexts.
 
-先确定自然场景和用户要完成的事，再选择天空、水、植物或生态对象；让材料气质服务状态和行动，而不是代替内容。
+First determine the natural setting and what the user must accomplish, then choose sky, water, plants or ecological objects; let the material character serve status and action instead of replacing content.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-**演示样张**
+**Demo samples**
 
-- **户外天气路线页**：温度、空气、潮湿度和一条推荐路线在天空环境里形成清楚的今日决策。
-- **绿色云端存储页**：容量、同步和节能数据组成一个更像生态仪表盘的云端备份首页。
-- **海洋目的地导览页**：目的地、潮汐和活动预约形成一张可浏览、可行动的海岛入口。
+- **Outdoor weather route page**: temperature, air, humidity and one recommended route form a clear decision for today inside a sky environment.
+- **Green cloud storage page**: capacity, sync and energy-saving data form a cloud backup homepage that feels more like an ecological dashboard.
+- **Ocean destination guide page**: destination, tides and activity booking form a browsable, actionable island entry point.
 
-### ④ 交给 Agent · 怎样把 Frutiger Aero 需求交给 Agent？
+### ④ For the Agent · How to hand a Frutiger Aero brief to the Agent?
 
-> 请制作一张 Frutiger Aero 风格的完整页面：先确定一个真实的自然科技语境，例如天气路线、绿色云端服务或海洋目的地，再让蓝天、水、草地、叶片或透明高光承担场景关系。请用半透明玻璃面板承载真实的温度、容量、潮汐、同步或预约信息，保证文字和按钮在自然背景上仍然清楚；不要只堆蓝色渐变、气泡和玻璃拟态。页面要让用户第一眼感到开放、健康或可探索，第二眼找到一个明确的下一步。请让 720px 以下按场景、状态、动作收拢，390px 和 320px 下保留完整标题、关键数据和主要按钮，缩小装饰但不裁切文字、不产生横向滚动。
+> Please build a complete page in the Frutiger Aero style: first determine a real nature-tech context, such as a weather route, a green cloud service or an ocean destination, then let blue sky, water, grass, leaves or transparent highlights carry the setting relationships. Use translucent glass panels to carry real temperature, capacity, tide, sync or booking information, and ensure text and buttons remain clear on the natural background; do not just pile up blue gradients, bubbles and glassmorphism. The page must make the user feel open, healthy or explorable at first glance and find one clear next step at the second. Below 720px collapse by scenario, status, action; at 390px and 320px keep the full title, key data and primary buttons, shrink ornament but do not clip text or produce horizontal scroll.
 
 ---
 
 ## y2k · Y2K
 
-> 族 A ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/y2k>
+> Family A | about 8 minutes | original entry <https://spicytater.cn/terms/y2k>
 
-**一句话定义**：把千禧年早期的消费电子、网络界面和未来想象揉进一套可读的页面语言：银色材质、透明塑料、CD 光泽和高亮色彩共同服务入口与状态。
+**One-line definition**: folds the consumer electronics, network interfaces and future imaginings of the early millennium into a readable page language: silver materials, transparent plastic, CD sheen and bright colors all serving entry points and statuses.
 
-**适用语境**：当音乐、相机、个人主页或设备同步页需要带出 2000 年前后的数字乐观感时，Y2K 用实体设备的体积和网络界面的透明层次建立记忆点，同时保留真实内容的可操作性。
+**Applicable context**: when a music, camera, personal homepage or device sync page needs to evoke the digital optimism around the year 2000, Y2K uses the volume of physical devices and the translucent layering of network interfaces to create a memory point while keeping real content operable.
 
-**视觉标签**：`AERO//2000` · `NOW SPINNING` · `MIX / SNAP / SYNC`
+**Visual tags**: `AERO//2000` · `NOW SPINNING` · `MIX / SNAP / SYNC`
 
-### ① 核心问题 · Y2K 先让设备发光，再让内容被看见
+### ① Core problem · Y2K makes the device glow first, then lets the content be seen
 
-Y2K 把千禧年早期对数字生活的想象落在具体设备上：银色外壳、透明塑料、CD 光泽和液晶式小标签一起构成页面，但真正的焦点仍然是正在播放的内容、设备状态和下一步入口。
+Y2K lands the early-millennium imagination of digital life on concrete devices: silver casing, transparent plastic, CD sheen and LCD-style small labels together form the page, but the real focus is still the content being played, the device status and the next entry point.
 
-- 金属和塑料要先说明这是一个有体积的消费电子对象，再承载媒体、规格或社区内容。
-- 透明面板用来建立层级和状态关系；它不能只是把正文放在一块模糊玻璃上。
-- 银色、深蓝和高亮色可以形成强烈对比，但粉色、湖蓝或酸橙只应该对应播放、在线、同步或购买等真实动作。
-- CD、耳机、相机或像素状态灯是语义锚点，不要用大量闪光、星星和无意义的渐变代替页面结构；390px 和 320px 仍要看清标题、状态和主入口。
+- Metal and plastic must first establish that this is a physical consumer-electronics object, then carry media, specs or community content.
+- Transparent panels establish hierarchy and status relationships; they must not simply place body text on a piece of frosted glass.
+- Silver, deep blue and highlight colors can create strong contrast, but pink, lake blue or acid lime should only correspond to real actions such as play, online, sync or purchase.
+- CDs, headphones, cameras or pixel status lights are semantic anchors; do not replace page structure with lots of sparkles, stars and meaningless gradients; at 390px and 320px the title, status and main entry must still be legible.
 
-### ② 设计原则
+### ② Design principles
 
-Y2K 容易被误读成一组外观滤镜：银色、玻璃、荧光色和渐变确实常见，但它们只有在说明早期数字设备、个人媒体或网络状态时才构成风格。页面要让人感到“这是一个可以操作的未来消费电子对象”，同时让内容关系保持清楚。
+Y2K is easily misread as a set of appearance filters: silver, glass, fluorescent colors and gradients are indeed common, but they only constitute the style when they explain early digital devices, personal media or network status. The page must make people feel "this is a future consumer-electronics object you can operate", while keeping content relationships clear.
 
-- 先定一个真实对象：播放器、相机、聊天室或设备同步台；如果没有对象，金属材质只会变成装饰。
-- 把透明层放在状态或辅助信息上，把主标题、曲名、规格和行动入口留在最稳定的表面上。
-- 用一到两种高亮色建立状态语义；颜色越亮，承担的动作越应该具体。
+- First define a real object: a player, a camera, a chat room or a device sync station; without an object, metallic material becomes mere ornament.
+- Put translucent layers on status or supporting information, and keep the main headline, track names, specs and action entry points on the most stable surface.
+- Use one or two highlight colors to establish status semantics; the brighter the color, the more specific the action it should carry.
 
-和单纯的玻璃拟态相比，Y2K 更强调实体设备的轮廓、早期数字媒介的符号和略带玩具感的未来想象；和纯复古海报相比，它必须仍然像一个真实的页面。
+Compared with plain glassmorphism, Y2K emphasizes the outline of physical devices, the symbols of early digital media and a slightly toy-like future imagination; compared with a pure retro poster, it must still look like a real page.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-- 音乐混音室：用 CD、播放队列和粉色行动入口，说明 Y2K 如何让媒体状态成为页面主角。
-- 数码相机产品页：用银色设备主体、青色透明规格层和购买入口，说明材质必须服务产品比较。
-- 社区脉冲聊天室：用透明消息气泡、在线状态和酸橙新消息提示，说明同一视觉语言也能承载交流任务。
+- Music mixing room: uses CDs, the play queue and a pink action entry to show how Y2K makes media status the protagonist of the page.
+- Digital camera product page: uses a silver device body, a cyan translucent spec layer and a purchase entry to show that material must serve product comparison.
+- Community pulse chat room: uses translucent message bubbles, online status and an acid-lime new-message hint to show that the same visual language can also carry communication tasks.
 
-**演示样张**
+**Demo samples**
 
-- **音乐混音室**：用 CD、播放队列和粉色行动入口，说明 Y2K 如何让媒体状态成为页面主角。
-- **数码相机产品页**：用银色设备主体、青色透明规格层和购买入口，说明材质必须服务产品比较。
-- **社区脉冲聊天室**：用透明消息气泡、在线状态和酸橙新消息提示，说明同一视觉语言也能承载交流任务。
+- **Music mixing room**: uses CDs, the play queue and a pink action entry to show how Y2K makes media status the protagonist of the page.
+- **Digital camera product page**: uses a silver device body, a cyan translucent spec layer and a purchase entry to show that material must serve product comparison.
+- **Community pulse chat room**: uses translucent message bubbles, online status and an acid-lime new-message hint to show that the same visual language can also carry communication tasks.
 
-### ④ 交给 Agent · 怎样把 Y2K 需求交给 Agent？
+### ④ For the Agent · How to hand a Y2K brief to the Agent?
 
-> 请制作一个有真实页面语境的 Y2K 界面：先定义播放器、相机、社区或设备同步等完整主体，再用银色金属外壳、透明塑料面板、CD/液晶/早期数码设备语义建立体积和层级。高亮色只承担播放、在线、同步、购买等具体状态或入口，不能只堆渐变、星光和玻璃质感。桌面保留设备对象与内容层的叠放关系，390px 和 320px 下改为自然单列，标题、状态、主要数据和 CTA 必须可读，页面不得出现横向滚动或被裁切。
-
----
-
-## glassmorphism · 玻璃拟态 Glassmorphism
-
-> 族 A ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/glassmorphism>
-
-**一句话定义**：用半透明、背景模糊、细边缘和环境色层次制造轻盈的玻璃感，但始终让文字、状态和主要动作清楚可见。
-
-**适用语境**：当页面需要在彩色背景或空间化环境里保留层次与轻盈感时，玻璃拟态把内容放进可透出背景的材质表面，而不是把所有内容做成不透明卡片。
-
-**视觉标签**：`AMBIENT WORKSPACE` · `FLOAT ABOVE THE NOISE` · `TODAY'S OVERVIEW`
-
-### ① 核心问题 · 让信息浮在环境之上
-
-玻璃拟态 Glassmorphism 把半透明、背景模糊、细边缘和环境色带进界面，让内容像浮在一层有深度的空气里。它仍然要完成页面的基本责任：建立层级、表达状态、标出焦点，并把用户带到下一步。
-
-- 先建立一层有意义的环境背景，再用少量玻璃表面承载内容；不要让每个模块都变成透明小卡片。
-- 透明和模糊表达前后关系，标题、数值、按钮、错误和键盘焦点必须用独立对比保证可读。
-- 玻璃表面要有细边缘和明确层级，但不能用阴影、光斑或渐变替代真实的状态文字。
-- 在背景变亮、关闭透明效果、放大文字和窄屏下检查主要内容是否仍能被找到。
-
-判断一张页面是否真正玻璃拟态，可以先去掉模糊和透明，再看内容关系是否仍成立；如果只剩一堆漂浮卡片，说明材质已经代替了信息结构。
-
-### ② 设计原则
-
-玻璃拟态容易和新拟态、材质设计、渐变背景混在一起。它的识别点不是“透明”本身，而是背景环境、半透明前景和清晰内容之间形成了真实的前后关系。
-
-- 它和新拟态的差别在于层次来自环境透出、模糊和玻璃边缘，而不是同色表面的凸起与凹陷。
-- 它和材质设计的差别在于玻璃拟态把透明环境作为主要视觉语言，但仍然可以借用材质系统的层级和可读性原则。
-- 它和普通渐变背景的差别在于玻璃前景真正承载内容，不能只是给背景加几团彩色光斑。
-- 透明度、模糊和边缘要有边界：重要文字、状态、焦点和操作结果不能只依赖背景深浅来区分。
-
-一个实用判断是：先把玻璃层改成不透明，再把背景改成灰度，用户是否仍能看出主标题、当前状态和下一步；如果不能，就要调整信息结构和对比，而不是继续加透明效果。
-
-### ③ 典型使用场景
-
-玻璃拟态的样张要覆盖不同真实页面任务：数据工作台需要状态概览，旅行页需要环境与选择，媒体页需要不打断内容的控制。下面三张页面采用不同的信息对象、版式节奏和背景色，只共享环境透出、玻璃边缘和清楚焦点。
-
-- 环境数据工作台：让玻璃层承载数据概览，背景只提供空间，不抢走信息焦点。
-- 旅行天气选择页：让环境氛围连接目的地与选择，但把日期、天气和预订状态单独说清楚。
-- 沉浸式媒体控制页：让控制层透出媒体环境，播放状态和进度仍有明确边界。
-
-**演示样张**
-
-- **环境数据工作台**：状态、趋势和下一步保持在清楚的前景。
-- **旅行天气选择页**：目的地氛围、天气信息和预订动作保持连贯。
-- **沉浸式媒体控制页**：媒体环境保持可见，播放控制只在需要时出现。
-
-### ④ 交给 Agent · 怎样把玻璃拟态需求交给 Agent？
-
-> 请制作一个玻璃拟态 Glassmorphism 风格的完整中文页面，先确定真实页面任务，例如环境数据工作台、旅行天气选择页或沉浸式媒体控制页，再用一层有意义的环境色、半透明前景、背景模糊和细边缘建立空间层次。请保留真实标题、正文、数值、状态和主要入口，不要把所有内容拆成玻璃小卡片，不要在共享背景里再套浏览器壳或第二层装饰卡片。透明度和模糊不能代替文字对比、键盘焦点和状态说明；检查 1440px、720px、390px 和 320px，确认中文标题、关键数据、主要动作和控制状态不裁切、不拥挤、不产生横向滚动。
+> Please build a Y2K interface with a real page context: first define a complete subject such as a player, a camera, a community or device sync, then build volume and hierarchy with silver metal casing, transparent plastic panels and CD/LCD/early-digital-device semantics. Highlight colors carry only concrete statuses or entry points such as play, online, sync, purchase; do not just pile up gradients, starlight and glassy texture. On desktop keep the stacked relationship between device object and content layer; at 390px and 320px switch to a natural single column, and the title, status, key data and CTA must be readable, with no horizontal scroll or clipping.
 
 ---
 
-## neumorphism · 新拟态 Neumorphism
+## glassmorphism · Glassmorphism
 
-> 族 A ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/neumorphism>
+> Family A | about 8 minutes | original entry <https://spicytater.cn/terms/glassmorphism>
 
-**一句话定义**：用同色系表面、柔和明暗和轻微凹凸感制造触感，但必须让文字、状态和操作边界保持可辨认。
+**One-line definition**: uses translucency, background blur, fine edges and ambient color layering to create a light glass feel, while always keeping text, statuses and the primary action clearly visible.
 
-**适用语境**：当专注计时、音频控制、健康记录等单一任务页面需要安静、触感化的操作反馈时，新拟态用柔和表面表达“按下、凸起和嵌入”，而不是把所有内容都做成无边界的软卡片。
+**Applicable context**: when a page must keep layering and lightness inside a colorful background or spatial environment, glassmorphism places content on material surfaces that let the background show through, instead of turning all content into opaque cards.
 
-**视觉标签**：`FOCUS SESSION` · `25:00` · `START TIMER`
+**Visual tags**: `AMBIENT WORKSPACE` · `FLOAT ABOVE THE NOISE` · `TODAY'S OVERVIEW`
 
-### ① 核心问题 · 把触感留给真正的操作
+### ① Core problem · Let information float above the environment
 
-新拟态 Neumorphism 让控件像从同色系表面轻轻凸起或压入，通过柔和高光、阴影和圆润边缘制造触感。它的困难也在这里：如果所有元素都和背景一样，用户会分不清按钮、输入区和装饰，所以文字、边框、焦点和状态必须独立成立。
+Glassmorphism brings translucency, background blur, fine edges and ambient color into the interface, so content seems to float in a layer of air with depth. It still has to fulfill the basic duties of a page: establish hierarchy, express status, mark focus, and lead the user to the next step.
 
-- 先确定一个单一任务，例如专注计时、音频控制或轻量记录，再让触感围绕主要操作服务。
-- 阴影表达表面关系，不能替代标签、状态词、错误说明和焦点指示。
-- 交互元素使用清楚的边框、强调色或按下状态补足低对比风险，不能只靠光暗变化。
-- 在放大文字、灰度、键盘焦点和窄屏下检查每个操作是否仍然可辨认。
+- First establish a meaningful ambient background, then use a small number of glass surfaces to carry content; do not turn every module into a small transparent card.
+- Transparency and blur express front-back relationships; headlines, values, buttons, errors and keyboard focus must be made readable by independent contrast.
+- Glass surfaces need fine edges and a clear hierarchy, but shadows, light spots or gradients must not replace real status text.
+- Check whether the main content can still be found when the background gets brighter, transparency is switched off, text is zoomed and the screen is narrow.
 
-判断页面是否真正新拟态，可以先看它是否有明确的单一任务，再把阴影去掉检查信息和操作是否仍然存在。如果去掉阴影后用户完全不知道哪里能按，说明触感已经越过了信息边界。
+To judge whether a page is truly glassmorphism, you can first remove the blur and transparency and see whether the content relationships still hold; if only a pile of floating cards remains, the material has replaced the information structure.
 
-### ② 设计原则
+### ② Design principles
 
-新拟态和玻璃拟态、材质设计、拟物化都可能使用层次和材质感，但新拟态的识别点是同色系表面上的凸起与凹陷。它不是把所有区域做成低对比灰色，也不是用阴影隐藏真实的界限。
+Glassmorphism is easily confused with neumorphism, Material Design and gradient backgrounds. Its identifying point is not "transparency" itself, but a real front-back relationship between the ambient background, the translucent foreground and clear content.
 
-- 它和玻璃拟态的差别在于层次来自同色系表面和光源方向，而不是透明、模糊和背景穿透。
-- 它和材质设计的差别在于新拟态强调柔和触感，不能因此放弃清楚的状态、焦点和操作反馈。
-- 它和拟物化的差别在于新拟态不需要复制真实物件细节，只借用凸起、压入和触摸的感觉。
-- 页面越复杂，越要减少软表面数量；重要文字、按钮、错误和选中状态不能只靠阴影区分。
+- The difference from neumorphism is that layering comes from environment see-through, blur and glass edges, not from raised and inset same-color surfaces.
+- The difference from Material Design is that glassmorphism makes the translucent environment its main visual language, though it can still borrow the layering and readability principles of material systems.
+- The difference from an ordinary gradient background is that the glass foreground really carries content; it must not just add a few colored light spots to a background.
+- Transparency, blur and edges need boundaries: important text, statuses, focus and operation results must not be distinguished only by how light or dark the background is.
 
-一个实用判断是：先把阴影调成灰度，再检查用户能否找出主按钮、当前状态和下一步。如果不能，就要补充颜色、边框或文字，而不是把阴影做得更重。
+A practical check: first make the glass layer opaque, then make the background grayscale, and see whether the user can still identify the main headline, current status and next step; if not, adjust the information structure and contrast instead of adding more transparency.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-新拟态的样张要覆盖不同的单一任务：专注计时需要大而安静的时间主体，音频控制需要可触摸的旋钮和进度，健康记录需要低压力的连续反馈。下面三张页面采用不同结构，只共享克制的软表面和清楚的操作状态。
+Glassmorphism samples must cover different real page tasks: a data workspace needs a status overview, a travel page needs environment and choice, a media page needs controls that do not interrupt the content. The three pages below use different information objects, layout rhythms and background colors, sharing only environment see-through, glass edges and a clear focus.
 
-- 专注计时器：让时间成为唯一的视觉中心，开始、暂停和模式文字保持可辨认。
-- 音频播放控制台：用旋钮、进度和播放列表建立真实控制关系，不用软卡片包住全部内容。
-- 每日健康记录：用柔和表面承载记录节奏，指标和已完成状态仍有独立边界。
+- Ambient data workspace: let the glass layer carry the data overview, with the background providing only space and not stealing the information focus.
+- Travel weather selection page: let the ambient atmosphere connect destination and choice, but state date, weather and booking status separately and clearly.
+- Immersive media control page: let the control layer show through to the media environment, while play status and progress keep clear boundaries.
 
-**演示样张**
+**Demo samples**
 
-- **专注计时器**：时间、模式和开始动作保持单一中心。
-- **音频播放控制台**：播放主体、旋钮、进度和队列各自承担不同控制任务。
-- **每日健康记录**：指标、提醒和时间线保持轻量，但不让软表面吞掉数据。
+- **Ambient data workspace**: status, trends and the next step stay in a clear foreground.
+- **Travel weather selection page**: destination atmosphere, weather information and booking action stay coherent.
+- **Immersive media control page**: the media environment stays visible, and playback controls appear only when needed.
 
-### ④ 交给 Agent · 怎样把新拟态需求交给 Agent？
+### ④ For the Agent · How to hand a Glassmorphism brief to the Agent?
 
-> 请制作一个新拟态 Neumorphism 风格的完整中文页面，先确定一个单一任务，例如专注计时器、音频播放控制台或每日健康记录，再用同色系背景、柔和高光、外阴影和内阴影表达轻微凸起与按下感。请让标题、数字、按钮、标签、错误和键盘焦点独立可辨认，不要把所有内容都做成无边界的灰色软卡片；阴影不能单独承担状态和可点击性。检查 1440px、720px、390px 和 320px，确认中文标题、计时数字、主要动作和状态不裁切、不拥挤，不要在共享背景里再套一张装饰卡片。
+> Please build a complete page with real Chinese copy in the Glassmorphism style. First determine the real page task, for example an ambient data workspace, a travel weather selection page or an immersive media control page, then build spatial layering with one meaningful ambient color layer, a translucent foreground, background blur and fine edges. Keep real headlines, body text, values, statuses and main entry points; do not split all content into small glass cards, and do not nest a browser shell or a second decorative card layer inside the shared background. Transparency and blur must not replace text contrast, keyboard focus and status descriptions; check 1440px, 720px, 390px and 320px to confirm that headings, key data, main actions and control states are not clipped, not crowded, and produce no horizontal scroll.
 
 ---
 
-## skeuomorphism · 拟物化 Skeuomorphism
+## neumorphism · Neumorphism
 
-> 族 A ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/skeuomorphism>
+> Family A | about 8 minutes | original entry <https://spicytater.cn/terms/neumorphism>
 
-**一句话定义**：借用真实物件的材质、形状和操作暗示，让陌生的数字功能先获得熟悉的入口。
+**One-line definition**: uses same-color surfaces, soft light and shade and a slight raised/inset feel to create tactility, while text, statuses and operating boundaries must stay recognizable.
 
-**适用语境**：当用户需要理解一个不熟悉的数字对象时，拟物化用纸张、牌桌、书架、旋钮或材质纹理建立可识别的心智模型，但装饰不能取代清楚的文字和交互反馈。
+**Applicable context**: when a single-task page such as a focus timer, audio control or health log needs quiet, tactile operating feedback, neumorphism uses soft surfaces to express "pressed, raised and inset", instead of turning all content into borderless soft cards.
 
-**视觉标签**：`FAMILIAR OBJECTS` · `KEEP THE NEXT STEP CLOSE` · `PAPER · WOOD · METAL`
+**Visual tags**: `FOCUS SESSION` · `25:00` · `START TIMER`
 
-### ① 核心问题 · 让熟悉的物件带路
+### ① Core problem · Reserve tactility for real operations
 
-拟物化把现实世界里已经被用户理解的物件、材质和操作暗示带进数字界面：横线纸让人想到书写，牌桌让人想到参与和比较，书架让人想到收藏与浏览。它的价值不是把页面做得更逼真，而是让用户更快形成正确的心智模型。
+Neumorphism makes controls seem to rise gently out of or sink into same-color surfaces, creating tactility through soft highlights, shadows and rounded edges. Its difficulty lies here too: if every element is the same as the background, users cannot tell buttons, input areas and ornament apart, so text, borders, focus and statuses must stand on their own.
 
-- 先确认要借用的真实对象，以及它在现实中代表的动作或关系，再决定纹理、阴影和形状。
-- 物件隐喻必须和数字功能一致：纸张要能写，书架要能找书，牌桌要能看状态并进入下一步。
-- 在 720px、390px 和 320px 下优先保留标题、对象识别、主要动作和结果，不让材质把文字压成装饰。
+- First define a single task, such as a focus timer, audio control or lightweight logging, then let tactility serve the primary operation.
+- Shadows express surface relationships and must not replace labels, status words, error messages and focus indicators.
+- Interactive elements use clear borders, accent colors or pressed states to offset the low-contrast risk; they must not rely only on light-dark changes.
+- Check whether every operation is still recognizable with text zoomed, in grayscale, with keyboard focus and on a narrow screen.
 
-### ② 设计原则
+To judge whether a page is truly neumorphic, first see whether it has an explicit single task, then remove the shadows and check whether the information and operations still exist. If with shadows removed the user has no idea where to press, tactility has crossed the information boundary.
 
-拟物化最容易被误解成“加上纹理、阴影和高光就够了”。真正的判断标准是：现实物件的线索是否帮助用户理解数字对象和下一步动作；如果隐喻与数字能力冲突，页面就会看起来像现实物件，却无法像数字产品一样被搜索、排序、跳转或继续操作。
+### ② Design principles
 
-- 它和纯装饰材质不同，纸张、木材、金属和玻璃必须暗示对象、关系或动作，而不是只承担背景。
-- 它和新拟态不同，新拟态主要借助同色系凸起和凹陷制造触感；拟物化借用的是具体现实对象及其操作模型。
-- 它和真实物件的复制品不同，数字页面仍要保留搜索、排序、文本可读性、无障碍语义和明确反馈。
+Neumorphism, glassmorphism, Material Design and skeuomorphism may all use layering and material feel, but neumorphism's identifying point is raised and inset shapes on same-color surfaces. It is not about making every area low-contrast gray, nor about hiding real boundaries with shadows.
 
-### ③ 典型使用场景
+- The difference from glassmorphism is that layering comes from same-color surfaces and light direction, not transparency, blur and background see-through.
+- The difference from Material Design is that neumorphism emphasizes soft tactility, and must not give up clear statuses, focus and operating feedback because of it.
+- The difference from skeuomorphism is that neumorphism does not need to copy real object details, only borrows the feel of raise, press and touch.
+- The more complex the page, the fewer soft surfaces it should use; important text, buttons, errors and selected states must not be distinguished by shadow alone.
 
-拟物化可以进入纸张笔记、绿色牌桌和木质书架等不同任务。三张样张共享材质线索和熟悉的物件关系，但分别围绕记录、比较和继续阅读组织信息，不把所有页面都包成同一种皮革或木框。
+A practical check: first turn the shadows to grayscale, then check whether the user can find the primary button, current status and next step. If not, add color, borders or text instead of making shadows heavier.
 
-- 纸张笔记：让横线、页签和保存结果服务书写与继续编辑。
-- 绿色牌桌：让桌面、筹码和排名服务参与、比较和下一场挑战。
-- 木质书架：让书脊、封面和进度服务内容识别与继续阅读。
+### ③ Typical use cases
 
-**演示样张**
+Neumorphism samples must cover different single tasks: a focus timer needs a large, quiet time subject, audio control needs touchable knobs and progress, a health log needs low-pressure continuous feedback. The three pages below use different structures, sharing only restrained soft surfaces and clear operating states.
 
-- **纸张笔记**：横线、页签和保存结果共同说明内容可以继续书写。
-- **绿色牌桌**：桌面、筹码和排名牌共同说明参与与比较的下一步。
-- **木质书架**：书脊、封面和阅读进度共同说明如何找到并继续阅读。
+- Focus timer: make time the only visual center, with start, pause and mode labels staying recognizable.
+- Audio playback console: use knobs, progress and a playlist to build real control relationships, without wrapping all content in soft cards.
+- Daily health log: use soft surfaces to carry the logging rhythm, with metrics and completed states keeping independent boundaries.
 
-### ④ 交给 Agent · 怎样把拟物化需求交给 Agent？
+**Demo samples**
 
-> 请制作一张拟物化风格的完整中文页面：先确定真实对象和数字任务，例如纸张笔记、绿色牌桌或木质书架，再用对应的材质、形状、阴影、纹理和操作暗示帮助用户快速建立心智模型。纸张必须对应书写与保存，牌桌必须对应参与、比较与挑战，书架必须对应查找、排序与继续阅读；所有标题、状态、主要动作和结果仍要清楚可读，不要只做皮革、木材或金属装饰，不要套浏览器窗口壳，也不要把内容包进统一通用背景。请在 720px、390px 和 320px 下检查物件线索、标题、主要入口和反馈结果完整可见。
+- **Focus timer**: time, mode and the start action keep a single center.
+- **Audio playback console**: the playback subject, knob, progress and queue each carry a different control task.
+- **Daily health log**: metrics, reminders and the timeline stay lightweight, but soft surfaces do not swallow the data.
+
+### ④ For the Agent · How to hand a Neumorphism brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Neumorphism style. First determine a single task, for example a focus timer, an audio playback console or a daily health log, then express a slight raised and pressed feel with a same-color background, soft highlights, outer shadows and inner shadows. Make titles, numbers, buttons, labels, errors and keyboard focus independently recognizable; do not turn all content into borderless gray soft cards, and shadows must not alone carry state and clickability. Check 1440px, 720px, 390px and 320px to confirm that headings, timer digits, main actions and statuses are not clipped or crowded, and do not nest a decorative card inside the shared background.
+
+---
+
+## skeuomorphism · Skeuomorphism
+
+> Family A | about 8 minutes | original entry <https://spicytater.cn/terms/skeuomorphism>
+
+**One-line definition**: borrows the material, shape and operating hints of real objects so unfamiliar digital functions first gain a familiar entry point.
+
+**Applicable context**: when users must understand an unfamiliar digital object, skeuomorphism uses paper, card tables, bookshelves, knobs or material textures to build a recognizable mental model, but ornament must not replace clear text and interaction feedback.
+
+**Visual tags**: `FAMILIAR OBJECTS` · `KEEP THE NEXT STEP CLOSE` · `PAPER · WOOD · METAL`
+
+### ① Core problem · Let familiar objects lead the way
+
+Skeuomorphism brings objects, materials and operating hints that users already understand from the real world into the digital interface: ruled paper suggests writing, a card table suggests participation and comparison, a bookshelf suggests collection and browsing. Its value is not making the page more realistic, but helping users form the right mental model faster.
+
+- First confirm the real object to borrow and the action or relationship it represents in reality, then decide texture, shadow and shape.
+- The object metaphor must match the digital function: paper must be writable, a bookshelf must let you find books, a card table must let you see status and take the next step.
+- At 720px, 390px and 320px prioritize the title, object recognition, main action and result, and do not let material press the text into ornament.
+
+### ② Design principles
+
+Skeuomorphism is most easily misunderstood as "adding texture, shadow and highlight is enough". The real criterion is: do the cues of the real object help the user understand the digital object and the next action; if the metaphor conflicts with the digital capability, the page will look like a real object yet cannot be searched, sorted, jumped through or continued like a digital product.
+
+- Unlike purely decorative material, paper, wood, metal and glass must suggest an object, relationship or action, not merely serve as background.
+- Unlike neumorphism, which mainly uses same-color raise and inset to create tactility, skeuomorphism borrows a concrete real object and its operating model.
+- Unlike a replica of the real object, the digital page must still keep search, sorting, text readability, accessibility semantics and explicit feedback.
+
+### ③ Typical use cases
+
+Skeuomorphism can enter different tasks such as paper notes, a green card table and a wooden bookshelf. The three samples share material cues and familiar object relationships, but organize information around recording, comparison and continued reading respectively, and do not wrap every page in the same leather or wood frame.
+
+- Paper notes: let rules, tabs and the save result serve writing and continued editing.
+- Green card table: let the table, chips and ranking serve participation, comparison and the next round.
+- Wooden bookshelf: let spines, covers and progress serve content recognition and continued reading.
+
+**Demo samples**
+
+- **Paper notes**: rules, tabs and the save result together show that content can keep being written.
+- **Green card table**: the table, chips and ranking board together show the next step of participation and comparison.
+- **Wooden bookshelf**: spines, covers and reading progress together show how to find and continue reading.
+
+### ④ For the Agent · How to hand a Skeuomorphism brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the skeuomorphism style: first determine the real object and the digital task, for example paper notes, a green card table or a wooden bookshelf, then use the corresponding material, shape, shadow, texture and operating hints to help the user build a mental model quickly. Paper must correspond to writing and saving, the card table must correspond to participation, comparison and challenge, the bookshelf must correspond to finding, sorting and continued reading; all titles, statuses, main actions and results must still be clearly readable, and do not produce only leather, wood or metal ornament, do not wrap it in a browser window shell, and do not wrap content in a uniform generic background. At 720px, 390px and 320px check that object cues, titles, main entry points and feedback results are fully visible.
 
 ---

@@ -2,8 +2,8 @@
 
 ## R-ENG-001
 
-**最小改动映射任务目标**  
+**Minimal diff maps to the task goal**  
 confidence: high  
 
-diff 与文件列表应能一对一解释任务目标；无关重构单独提案。  
-related: behavior/implementation-strategy.md  
+The diff and file list should explain the task goal one to one; unrelated refactoring goes in a separate proposal.  
+related: behavior/implementation-strategy.md

@@ -1,204 +1,204 @@
-# E · 平台设计系统（4 种）
+# E · Platform design systems (4 styles)
 
-> **按需加载**：仅在 `design-styles.md` §10 索引中确认命中本族后读取；禁止一次加载全部 6 个族文件。
-> **来源**：SPICYTATER「设计风格」公开目录完整蒸馏（33/33 词条、132 章节，2026-11-12）。
-> **裁决**：本文件提供「风格是否成立」的判断标准与需求写法；具体数值 token 仍以 `design-styles.md` §1 底座、§4 封闭清单为准，冲突时无障碍优先、仓库事实优先。
+> **Load on demand**: read only after the `design-styles.md` §10 index confirms a match with this family; never load all 6 family files at once.
+> **Source**: complete distillation of the public SPICYTATER "design styles" catalog (33/33 entries, 132 sections, 2026-11-12).
+> **Arbitration**: this file provides the criteria for "whether a style holds up" and how to write the brief; concrete value tokens still follow `design-styles.md` §1 foundation and §4 closed list. On conflict, accessibility wins and repository facts win.
 
-**什么时候选它**：做跨页面、跨设备的产品界面，需要可预测控件与一致语义
+**When to choose it**: when building cross-page, cross-device product interfaces that need predictable controls and consistent semantics
 
-**典型风险**：只抄圆角 / 阴影 / 透明，丢掉导航、层级、反馈、无障碍
+**Typical risks**: copying only border radius / shadow / transparency while losing navigation, hierarchy, feedback and accessibility
 
 ---
 
-## material-design · 材质设计 Material Design
+## material-design · Material Design
 
-> 族 E ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/material-design>
+> Family E | about 8 minutes | original entry <https://spicytater.cn/terms/material-design>
 
-**一句话定义**：用实体表面、层级阴影、网格间距和明确的动作反馈，把数字界面组织成一组可以被理解和操作的材料空间。
+**One-line definition**: uses physical surfaces, layered shadows, grid spacing and explicit action feedback to organize the digital interface into a set of material spaces that can be understood and operated.
 
-**适用语境**：当任务工作台、邮箱、行程或健康服务需要让用户知道内容位于哪一层、下一步在哪里时，Material Design 用表面、动效和浮动动作入口建立连续的操作关系。
+**Applicable context**: when a task workspace, inbox, itinerary or health service must let users know which layer content sits on and where the next step is, Material Design builds continuous operating relationships with surfaces, motion and a floating action entry.
 
-**视觉标签**：`MATERIAL / TODAY` · `72%` · `ADD TASK +`
+**Visual tags**: `MATERIAL / TODAY` · `72%` · `ADD TASK +`
 
-### ① 核心问题 · 材质设计让每个下一步都有自己的表面
+### ① Core problem · Material Design gives every next step a surface of its own
 
-Material Design 把数字界面想象成一组有厚度和前后关系的实体表面：应用栏建立坐标，内容纸面承载任务，进度表面解释状态，浮动动作入口在当前上下文中提示下一步。
+Material Design imagines the digital interface as a set of physical surfaces with thickness and front-back relationships: the app bar establishes coordinates, the content sheet carries tasks, progress surfaces explain status, and the floating action entry hints at the next step within the current context.
 
-- 阴影不是装饰，而是说明哪个表面位于上层、哪个表面仍属于背景或底层。
-- 网格与间距先建立阅读节奏，再用颜色表达重点；不要把所有信息都包成相同的圆角卡片。
-- FAB 只承担一个清楚的主要动作，并且不能遮住任务、指标或关键说明。
-- 动效应当让表面升起、内容定位或动作反馈更容易理解；减少动效时仍要保留完整的状态和结果。
+- Shadow is not ornament; it explains which surface is above and which still belongs to the background or a lower layer.
+- Grid and spacing establish reading rhythm first, then color expresses emphasis; do not wrap all information in identical rounded cards.
+- The FAB carries only one clear primary action and must not cover tasks, metrics or key descriptions.
+- Motion should make surfaces rising, content positioning or action feedback easier to understand; with reduced motion the complete states and results must remain.
 
-### ② 设计原则
+### ② Design principles
 
-Material Design 容易被缩减成“白色卡片加阴影”。真正的重点是把界面当成一组有空间关系的材料：表面承载内容，间距建立节奏，动作从当前层级中出现，动效帮助用户理解状态如何变化。
+Material Design is easily reduced to "white cards plus shadows". The real point is treating the interface as a set of materials with spatial relationships: surfaces carry content, spacing establishes rhythm, actions emerge from the current layer, and motion helps users understand how states change.
 
-- 每一层 elevation 都要回答它为什么在上面；如果去掉阴影不会损失关系，就不需要继续加阴影。
-- 主表面可以承载连续的信息流，列表行、指标和分组不必全部独立成卡。
-- FAB 是单一主要动作的浮动入口，不是把所有按钮都做成圆形，也不能覆盖用户正在阅读的内容。
-- 动效要解释表面进入、内容切换或操作结果；只做弹跳和缩放而不改变理解关系，仍然不是 Material Design。
+- Every elevation layer must answer why it is above; if removing the shadow loses no relationship, stop adding shadows.
+- The primary surface can carry a continuous information flow; list rows, metrics and groups do not all need to become separate cards.
+- The FAB is a floating entry for a single primary action; it does not mean turning all buttons into circles, and it must not cover content the user is reading.
+- Motion must explain surface entry, content switching or operation results; bounce and scale that do not change understanding are still not Material Design.
 
-它和普通卡片化页面的边界在于：Material Design 关心的是层级、节奏和动作因果，而不是卡片数量；和扁平设计的差异也不在于阴影多寡，而在于空间关系是否帮助用户判断下一步。
+The boundary with an ordinary card-based page: Material Design cares about hierarchy, rhythm and action causality, not the number of cards; the difference from Flat Design is also not the amount of shadow, but whether spatial relationships help the user judge the next step.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-- 收件箱批量处理：让邮件列表、优先级和归档入口处在同一内容表面中。
-- 城市行程规划：用路线表面、票据层和保存动作表达连续的出行流程。
-- 健康计划记录：把指标、时间线和预约动作从数据关系自然引向下一步。
+- Inbox batch processing: keeps the message list, priority and archive entry on the same content surface.
+- City itinerary planning: uses route surfaces, ticket layers and the save action to express a continuous travel flow.
+- Health plan log: leads naturally from data relationships to metrics, timeline, booking action and the next step.
 
-**演示样张**
+**Demo samples**
 
-- **收件箱批量处理**：让邮件列表、优先级和归档入口处在同一内容表面中。
-- **城市行程规划**：用路线表面、票据层和保存动作表达连续的出行流程。
-- **健康计划记录**：把指标、时间线和预约动作从数据关系自然引向下一步。
+- **Inbox batch processing**: keeps the message list, priority and archive entry on the same content surface.
+- **City itinerary planning**: uses route surfaces, ticket layers and the save action to express a continuous travel flow.
+- **Health plan log**: leads naturally from data relationships to metrics, timeline, booking action and the next step.
 
-### ④ 交给 Agent · 怎样把 Material Design 需求交给 Agent？
+### ④ For the Agent · How to hand a Material Design brief to the Agent?
 
-> 请制作一个有真实页面语境的 Material Design 界面：先定义任务工作台、收件箱、行程或健康记录等完整主体，再用应用栏、内容纸面、有限的 elevation、稳定的网格间距和一个明确的 FAB 或底部动作入口建立前后关系。阴影必须说明表面层级，颜色必须说明状态或行动，动效必须说明进入、切换或反馈，不能只是给普通卡片加阴影。桌面保留表面与动作的空间关系，390px 和 320px 下自然收为单列，核心标题、数据、状态和主要 CTA 必须可读，FAB 不得遮挡内容，页面不得横向滚动或被裁切。
+> Please build a Material Design interface with a real page context: first define a complete subject such as a task workspace, an inbox, an itinerary or a health log, then establish front-back relationships with an app bar, content sheets, limited elevation, stable grid spacing and one explicit FAB or bottom action entry. Shadows must explain surface hierarchy, colors must explain status or action, and motion must explain entry, switching or feedback; do not just add shadows to ordinary cards. On desktop keep the spatial relationship between surface and action; at 390px and 320px collapse naturally to a single column, the core title, data, statuses and primary CTA must be readable, the FAB must not cover content, and the page must have no horizontal scroll or clipping.
 
 ---
 
 ## fluent-design · Fluent Design
 
-> 族 E ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/fluent-design>
+> Family E | about 8 minutes | original entry <https://spicytater.cn/terms/fluent-design>
 
-**一句话定义**：用自然的导航、平静的层次、轻量材质和自适应布局，让界面在不同设备上保持熟悉、专注和可继续操作。
+**One-line definition**: uses natural navigation, calm layering, lightweight materials and adaptive layout so the interface stays familiar, focused and continuable across devices.
 
-**适用语境**：当桌面工具、协作工作台或系统设置需要在大屏和小屏之间保持清楚的层级时，Fluent Design 用导航、间距、材质和控件行为把注意力带到下一步。
+**Applicable context**: when a desktop tool, collaboration workspace or system settings must keep a clear hierarchy between large and small screens, Fluent Design brings attention to the next step with navigation, spacing, material and control behavior.
 
-**视觉标签**：`TODAY'S TASKS` · `72%` · `OPEN TASKS`
+**Visual tags**: `TODAY'S TASKS` · `72%` · `OPEN TASKS`
 
-### ① 核心问题 · 让任务自然进入下一步
+### ① Core problem · Let tasks flow naturally into the next step
 
-Fluent Design 把界面做成一种熟悉、平静而能继续工作的系统体验：导航告诉用户身处哪里，标题和间距建立层级，轻量材质让不同表面有关系，命令和结果始终靠近当前任务。它可以有个性，但不应该让装饰挡住下一步。
+Fluent Design makes the interface a familiar, calm system experience that can keep working: navigation tells the user where they are, titles and spacing establish hierarchy, lightweight materials relate different surfaces, and commands and results always stay close to the current task. It can have personality, but ornament should not block the next step.
 
-- 先建立自然的导航和内容层级，再决定是否需要 Mica、Acrylic 或其他材质；材质只承担表面关系，不替代信息结构。
-- 用四像素节奏、邻近关系、清楚标题和有限强调色让页面可扫描，避免每个区域都变成浮动卡片。
-- 让桌面和窄屏使用同一套语义，但允许导航、命令、列表和详情根据空间重排；390px 和 320px 下也要保留当前上下文和主要动作。
+- Establish natural navigation and content hierarchy first, then decide whether Mica, Acrylic or another material is needed; material carries only surface relationships, not the information structure.
+- Use a four-pixel rhythm, proximity, clear titles and a limited accent color to keep the page scannable, avoiding turning every area into a floating card.
+- Let desktop and narrow screens share one set of semantics, while allowing navigation, commands, lists and details to reflow with space; at 390px and 320px the current context and primary action must remain.
 
-### ② 设计原则
+### ② Design principles
 
-Fluent Design 容易被误解成‘Windows 风格的圆角卡片’，或被简化成把所有背景做成半透明。它真正解决的是跨设备的熟悉感、专注感和连贯性：用户能看懂导航、当前任务、可用命令以及结果之间的关系。
+Fluent Design is easily misunderstood as 'Windows-style rounded cards', or simplified into making all backgrounds translucent. What it really solves is cross-device familiarity, focus and continuity: the user can understand the relationships among navigation, current task, available commands and results.
 
-- 它和玻璃拟态不同，Acrylic 或 Mica 只是特定表面材料；如果没有导航、层级和可读性，透明本身不能构成 Fluent。
-- 它和 Material Design 都重视层级与组件，但 Fluent 更强调平台熟悉感、自然适配、命令入口和跨设备的连贯体验，不能只复制阴影和浮层。
-- 它和普通后台模板不同，导航、间距和命令栏必须服务当前任务；不要让每一块信息都变成同样大小的卡片。
+- Unlike glassmorphism, Acrylic or Mica are only specific surface materials; without navigation, hierarchy and readability, transparency alone cannot constitute Fluent.
+- It and Material Design both value hierarchy and components, but Fluent emphasizes platform familiarity, natural adaptation, command entries and a continuous cross-device experience; it must not merely copy shadows and overlays.
+- Unlike an ordinary admin template, navigation, spacing and the command bar must serve the current task; do not turn every block of information into a card of the same size.
 
-### ③ 典型使用场景
+### ③ Typical use cases
 
-Fluent Design 可以进入资料库、系统设置和团队工作台等不同任务。下面三张样张共享自然导航、平静层级和轻量材质，但分别围绕查找内容、调整偏好和推进协作组织页面。
+Fluent Design can enter different tasks such as a library, system settings and a team workspace. The three samples below share natural navigation, calm hierarchy and lightweight materials, but organize the page around finding content, adjusting preferences and advancing collaboration respectively.
 
-- 资料库与最近文件：让导航、列表、当前选中项和详情回答‘我在哪里、我选了什么、接下来做什么’。
-- 系统设置与偏好：用分组、间距和当前值降低寻找成本，不让材质遮住选择结果。
-- 团队工作台与进度：让任务、负责人、进度和命令在桌面与窄屏上保持可继续的关系。
+- Library and recent files: lets navigation, list, current selection and details answer 'where am I, what did I select, what do I do next'.
+- System settings and preferences: uses grouping, spacing and current values to reduce search cost, without letting material hide the chosen result.
+- Team workspace and progress: keeps tasks, owners, progress and commands in a continuable relationship on desktop and narrow screens.
 
-**演示样张**
+**Demo samples**
 
-- **资料库与最近文件**：导航、列表和详情共同回答下一步在哪里。
-- **系统设置与偏好**：分组、当前值和保存动作沿同一层级排列。
-- **团队工作台与进度**：任务、负责人和命令在不同屏幕上继续保持关联。
+- **Library and recent files**: navigation, list and details together answer where the next step is.
+- **System settings and preferences**: grouping, current values and the save action line up along the same hierarchy.
+- **Team workspace and progress**: tasks, owners and commands stay connected across screens.
 
-### ④ 交给 Agent · 怎样把 Fluent Design 需求交给 Agent？
+### ④ For the Agent · How to hand a Fluent Design brief to the Agent?
 
-> 请制作一张 Fluent Design 风格的完整中文页面：先确定真实任务，例如资料库、系统设置或团队工作台，再用自然的导航、清楚的标题层级、四像素节奏、轻量的 Mica/Acrylic 表面、有限的强调色和明确的命令入口组织内容。材质只负责建立关系，不要把页面做成玻璃拟态或卡片墙；不要套浏览器窗口壳，不要把所有内容放进同一种浮动背景。请在 720px、390px 和 320px 下检查导航、当前标题、主要命令、列表/详情或设置结果完整可读，窄屏需要重排关系而不是缩小整张桌面页面。
-
----
-
-## notion-style · Notion 风 Notion Style
-
-> 族 E ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/notion-style>
-
-**一句话定义**：用页面、块、层级和可切换的数据视图组织复杂内容，让工作区像一张可以继续编辑的思考画布。
-
-**适用语境**：当团队需要把文档、任务、知识和内容计划放在同一个可持续编辑的工作区里时，Notion 风把结构本身变成导航。
-
-**视觉标签**：`WORKSPACE / PRODUCT GUIDE` · `PUT COMPLEX CONTENT ON ONE PAGE` · `PAGES · BLOCKS · VIEWS`
-
-### ① 核心问题 · 把复杂内容放进一页
-
-Notion 风 Notion Style 用页面、块、层级和可切换的数据视图组织工作，让页面像一张可以继续编辑的思考画布。它不是浅灰背景加几个圆角块，而是让内容关系本身成为导航。
-
-- 用工作区、页面树和清楚的标题层级让人知道自己在哪里，也知道下一步可以打开什么。
-- 用段落、列表、属性、任务和数据库视图承载真实内容，块的排列要服务阅读或编辑。
-- 同一组内容可以有不同视图，但不能复制成互相失真的几份静态卡片。
-
-判断页面是否真正 Notion 风，可以先拿掉图标和浅灰色，再看页面层级、块内容和继续编辑的入口是否仍然成立；如果只剩几块留白，就还没有建立工作区。
-
-### ② 设计原则
-
-Notion 风容易和现代简约、文档工具、卡片式后台混在一起。它的核心不是浅色或圆角，而是把页面、块和数据库视图组织成可以不断增长的工作空间。
-
-- 它和现代简约的差别在于 Notion 风保留编辑痕迹、页面层级和内容块，不追求只展示一个最终答案。
-- 它和卡片式后台的差别在于块不只是统计卡片，每个条目都应该能继续打开、补充或换一种视图。
-- 它和普通文档页的差别在于数据库、属性和不同视图可以把同一内容连接到任务、计划或协作。
-
-一个实用判断是：去掉图标和颜色后，用户是否仍能找到页面、读懂块的关系并继续编辑；再逐项恢复视觉提示，看它是否真的帮助导航或判断。
-
-### ③ 典型使用场景
-
-Notion 风的样张要覆盖不同真实工作任务：知识库需要页面树和阅读路径，路线图需要看板与时间线，内容日历需要日期与条目详情。下面三张页面采用不同结构，只共享块级层级和可继续编辑的工作区语言。
-
-- 产品知识库：让页面树、文档块和关联入口支持持续阅读与维护。
-- 项目路线图：让同一批项目在看板和时间线之间切换，服务计划与执行。
-- 内容日历：让日期、属性和正文块形成从选题到发布的连续工作流。
-
-**演示样张**
-
-- **产品知识库**：页面树、文档块和关联入口支持持续阅读与维护。
-- **项目路线图**：同一批项目在看板和时间线之间切换，服务计划与执行。
-- **内容日历**：日期、属性和正文块形成从选题到发布的连续工作流。
-
-### ④ 交给 Agent · 怎样把 Notion 风需求交给 Agent？
-
-> 请制作一张 Notion 风格的完整中文页面：先确定一个真实的工作区任务，例如知识库、项目路线图或内容日历，再用页面树、标题、块级内容、属性和合适的数据视图建立可继续编辑的关系。必须让标题、正文、状态和主要入口在 720px、390px 和 320px 下完整可读；不要套浏览器窗口壳，不要把所有内容包在统一装饰背景里，也不要只做浅灰背景加几个空卡片。
+> Please build a complete page with real Chinese copy in the Fluent Design style: first determine the real task, for example a library, system settings or a team workspace, then organize content with natural navigation, a clear title hierarchy, a four-pixel rhythm, lightweight Mica/Acrylic surfaces, a limited accent color and explicit command entries. Material is responsible only for establishing relationships; do not turn the page into glassmorphism or a card wall; do not wrap it in a browser window shell, and do not put all content on one kind of floating background. At 720px, 390px and 320px check that navigation, the current title, main commands, the list/detail or settings result are fully readable; narrow screens need reflowed relationships, not a shrunken desktop page.
 
 ---
 
-## apple-hig · 苹果风 Apple HIG
+## notion-style · Notion Style
 
-> 族 E ｜ 约 8 分钟 ｜ 原词条 <https://spicytater.cn/terms/apple-hig>
+> Family E | about 8 minutes | original entry <https://spicytater.cn/terms/notion-style>
 
-**一句话定义**：用清晰层级、克制留白、系统导航、可预测控件和无障碍语义，让界面在用户操作前就显得熟悉、可靠而易懂。
+**One-line definition**: uses pages, blocks, hierarchy and switchable data views to organize complex content, so the workspace feels like a thinking canvas that can keep being edited.
 
-**适用语境**：当移动端、平板或桌面产品需要让用户快速完成日程、设置、媒体、支付或健康等任务时，Apple HIG 用系统化的导航、控件反馈和内容优先级减少认知负担。
+**Applicable context**: when a team needs documents, tasks, knowledge and content plans in one continuously editable workspace, Notion Style turns structure itself into navigation.
 
-**视觉标签**：`FOCUS / TODAY` · `45 MIN` · `START FOCUS`
+**Visual tags**: `WORKSPACE / PRODUCT GUIDE` · `PUT COMPLEX CONTENT ON ONE PAGE` · `PAGES · BLOCKS · VIEWS`
 
-### ① 核心问题 · 让系统界面在操作前就变得熟悉
+### ① Core problem · Put complex content on one page
 
-Apple HIG 关注的是一整套可预测的系统关系：用户知道自己在哪里、能做什么、操作后会发生什么，也能通过文字、结构和辅助语义理解同一个结果。视觉上的克制只是这些关系变清楚后的结果。
+Notion Style organizes work with pages, blocks, hierarchy and switchable data views, making the page a thinking canvas that can keep being edited. It is not a pale gray background with a few rounded blocks; it makes content relationships themselves the navigation.
 
-- 用侧栏、工具栏、标签栏或分段入口提供稳定的位置感，不让导航藏在只靠图标猜测的装饰里。
-- 把标题、分组、列表行和主要动作排成自然阅读顺序，连续内容不要被无意义的卡片切碎。
-- 控件要有熟悉的形态、清楚的标签和可观察的状态；颜色可以强化反馈，但不能成为唯一证据。
-- 动态效果只帮助用户理解层级、转场或结果，减少动效后仍必须保留完整的内容和反馈。
-- 可访问名称、焦点顺序、对比度和 VoiceOver 能读出的信息属于页面结构，不是视觉完成后的附加装饰。
+- Use the workspace, page tree and a clear title hierarchy so people know where they are and what they can open next.
+- Use paragraphs, lists, properties, tasks and database views to carry real content; block arrangement must serve reading or editing.
+- The same set of content can have different views, but must not be copied into several static cards that distort each other.
 
-### ② 设计原则
+To judge whether a page is truly Notion Style, first remove the icons and pale gray and see whether the page hierarchy, block content and continue-editing entry still hold; if only a few blocks of whitespace remain, a workspace has not been established.
 
-Apple HIG 最容易被缩减成白色背景、圆角矩形和蓝色按钮。真正的边界在于：系统外观只是表面，HIG 还要求导航位置稳定、控件行为可预测、信息层级清楚，并且让不同能力的用户都能理解同一个页面结果。
+### ② Design principles
 
-- 留白要帮助标题、分组和主要动作建立优先级，不是把内容稀释成一张没有重点的白纸。
-- 系统控件旁边要有明确的当前值、可访问名称或结果文案；图标不能替代所有说明。
-- 列表、设置和票据等连续内容应保持一致的边距、分隔和触控目标，减少用户重新学习的成本。
-- 动态反馈、焦点顺序、键盘/辅助技术语义与视觉层级共同组成界面，不要只验收静态截图。
+Notion Style is easily confused with Minimalism, document tools and card-based admin interfaces. Its core is not pale color or rounded corners, but organizing pages, blocks and database views into a workspace that can keep growing.
 
-它和普通极简页面的差异在于：Apple HIG 不只追求少，而是把系统关系、操作反馈和无障碍路径一起做得可预期；和“苹果风皮肤”的差异在于，删除圆角和蓝色后，信息结构仍然应该成立。
+- The difference from Minimalism is that Notion Style keeps editing traces, page hierarchy and content blocks, and does not aim to present only one final answer.
+- The difference from a card-based admin interface is that blocks are not just stat cards; every entry should be able to open further, be extended, or switch to another view.
+- The difference from an ordinary document page is that databases, properties and different views can connect the same content to tasks, plans or collaboration.
 
-### ③ 典型使用场景
+A practical check: after removing icons and color, can the user still find pages, understand block relationships and keep editing; then restore visual hints item by item and see whether they really help navigation or judgment.
 
-- 专注模式设置：让开关、结束时间和允许通知在同一系统层级中表达可预测状态。
-- 登机行程查看：把登机口、时间线和票据入口按 glanceable 优先级排好。
-- 无障碍账单摘要：让数字、分类、付款入口和 VoiceOver 文本共同表达完整信息。
+### ③ Typical use cases
 
-**演示样张**
+Notion Style samples must cover different real work tasks: a knowledge base needs a page tree and reading path, a roadmap needs a board and timeline, a content calendar needs dates and entry details. The three pages below use different structures, sharing only block-level hierarchy and a continuable workspace language.
 
-- **专注模式设置**：让开关、结束时间和允许通知在同一系统层级中表达可预测状态。
-- **登机行程查看**：把登机口、时间线和票据入口按 glanceable 优先级排好。
-- **无障碍账单摘要**：让数字、分类、付款入口和 VoiceOver 文本共同表达完整信息。
+- Product knowledge base: lets the page tree, document blocks and related entries support continuous reading and maintenance.
+- Project roadmap: lets the same set of projects switch between board and timeline, serving planning and execution.
+- Content calendar: lets dates, properties and body blocks form a continuous workflow from topic selection to publishing.
 
-### ④ 交给 Agent · 怎样把 Apple HIG 需求交给 Agent？
+**Demo samples**
 
-> 请制作一个真实的移动端、平板或桌面任务页面，并按 Apple HIG 的方式建立可预测的系统关系：先说明用户在哪里、要完成什么以及下一步入口，再用稳定的侧栏/工具栏/标签栏、清晰的分组层级、熟悉的控件尺寸和相邻状态文字组织内容。颜色、圆角和轻量动效只能强化层级与反馈，不能代替语义。请同时提供可访问名称、焦点/阅读顺序、对比度和 VoiceOver 能理解的文本结果；在 720px、390px、320px 下导航自然收拢，标题、核心数据、主要控件和结果反馈都要可读，页面不得横向滚动或被裁切。
+- **Product knowledge base**: page tree, document blocks and related entries support continuous reading and maintenance.
+- **Project roadmap**: the same set of projects switches between board and timeline, serving planning and execution.
+- **Content calendar**: dates, properties and body blocks form a continuous workflow from topic selection to publishing.
+
+### ④ For the Agent · How to hand a Notion Style brief to the Agent?
+
+> Please build a complete page with real Chinese copy in the Notion style: first determine a real workspace task, for example a knowledge base, a project roadmap or a content calendar, then build continuable relationships with a page tree, titles, block-level content, properties and an appropriate data view. The title, body text, statuses and main entry must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a uniform decorative background, and do not just do a pale gray background with a few empty cards.
+
+---
+
+## apple-hig · Apple HIG
+
+> Family E | about 8 minutes | original entry <https://spicytater.cn/terms/apple-hig>
+
+**One-line definition**: uses clear hierarchy, restrained whitespace, system navigation, predictable controls and accessibility semantics so the interface feels familiar, reliable and easy to understand before the user acts.
+
+**Applicable context**: when a mobile, tablet or desktop product must let users quickly complete tasks such as scheduling, settings, media, payment or health, Apple HIG reduces cognitive load with systematized navigation, control feedback and content priority.
+
+**Visual tags**: `FOCUS / TODAY` · `45 MIN` · `START FOCUS`
+
+### ① Core problem · Make the system interface familiar before any action
+
+Apple HIG is about a whole set of predictable system relationships: users know where they are, what they can do, what will happen after an action, and can understand the same result through text, structure and assistive semantics. Visual restraint is only the outcome of these relationships becoming clear.
+
+- Provide a stable sense of place with a sidebar, toolbar, tab bar or segmented entry; do not hide navigation inside ornament that can only be guessed from icons.
+- Arrange titles, groups, list rows and the primary action in a natural reading order; continuous content must not be chopped up by meaningless cards.
+- Controls need familiar shapes, clear labels and observable states; color can reinforce feedback but cannot be the only evidence.
+- Motion only helps users understand hierarchy, transition or result; with reduced motion the complete content and feedback must remain.
+- Accessible names, focus order, contrast and information VoiceOver can read belong to page structure, not to decoration added after the visuals are done.
+
+### ② Design principles
+
+Apple HIG is most easily reduced to a white background, rounded rectangles and blue buttons. The real boundary is: the system look is only the surface; HIG also requires a stable navigation position, predictable control behavior, clear information hierarchy, and that users of different abilities can all understand the same page result.
+
+- Whitespace should help titles, groups and the primary action establish priority, not dilute content into a focusless white sheet.
+- System controls need explicit current values, accessible names or result copy nearby; icons cannot replace all descriptions.
+- Continuous content such as lists, settings and tickets should keep consistent margins, dividers and touch targets, reducing the cost of relearning.
+- Dynamic feedback, focus order, keyboard/assistive-technology semantics and visual hierarchy together form the interface; do not accept only a static screenshot.
+
+The difference from an ordinary minimal page: Apple HIG does not only pursue less, but makes system relationships, operating feedback and accessibility paths predictable together; the difference from an "Apple-style skin" is that after deleting rounded corners and blue, the information structure should still hold.
+
+### ③ Typical use cases
+
+- Focus mode settings: lets switches, end time and allowed notifications express predictable states within the same system hierarchy.
+- Boarding pass itinerary view: arranges gate, timeline and ticket entry by glanceable priority.
+- Accessible bill summary: lets numbers, categories, payment entry and VoiceOver text together express complete information.
+
+**Demo samples**
+
+- **Focus mode settings**: lets switches, end time and allowed notifications express predictable states within the same system hierarchy.
+- **Boarding pass itinerary view**: arranges gate, timeline and ticket entry by glanceable priority.
+- **Accessible bill summary**: lets numbers, categories, payment entry and VoiceOver text together express complete information.
+
+### ④ For the Agent · How to hand an Apple HIG brief to the Agent?
+
+> Please build a real mobile, tablet or desktop task page and establish predictable system relationships the Apple HIG way: first state where the user is, what to complete and the next entry, then organize content with a stable sidebar/toolbar/tab bar, clear grouping hierarchy, familiar control sizes and adjacent status text. Color, border radius and lightweight motion may only reinforce hierarchy and feedback, not replace semantics. Also provide accessible names, focus/reading order, contrast and text results VoiceOver can understand; at 720px, 390px and 320px navigation collapses naturally, titles, core data, main controls and result feedback must be readable, and the page must have no horizontal scroll or clipping.
 
 ---

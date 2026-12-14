@@ -1,6 +1,6 @@
-# Rules（候选经验）
+# Rules (candidate experience)
 
-成长中的候选规则。**禁止通读**；经 [catalog.md](catalog.md) 检索，单次最多 3 条。  
-`confidence: low` 不当硬约束。
+Growing set of candidate rules. **Do not read through in full**; look them up via [catalog.md](catalog.md), at most 3 per lookup.  
+`confidence: low` is not treated as a hard constraint.
 
-新增规则须更新 `catalog.md` 与对应 category，并标注 confidence / status。
+New rules must update `catalog.md` and the corresponding category, and annotate confidence / status.
