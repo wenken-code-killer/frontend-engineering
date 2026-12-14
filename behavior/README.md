@@ -13,23 +13,18 @@
 | 技术决策方式 | 代码模板与模式库 |
 | 最小实现 / 克制开发 | 具体实现代码或业务方案正文 |
 
-知识在：`knowledge/` · `reference.md` · `pitfalls.md` · `rules/`。  
-过程在：`process/` · `knowledge/maintenance/`。  
-协作在：`agent-experience/`。  
-演化在：`knowledge-evolution/`。  
+知识在：`design/`（视觉设计） · `reference.md` · `pitfalls.md` · `rules/`。  
 识别在：`project-intelligence/`。
+
+框架 API / 配置 / 生命周期**不在本 Skill 内**：以仓库依赖版本 + 对应官方文档为准。
 
 ## 与其他层的关系
 
 ```
-project-intelligence  → 识别环境并选择知识
+project-intelligence  → 识别环境、判定任务类型与路由
 behavior              → 控制「怎么做」
-knowledge             → 提供「知道什么」
-knowledge-evolution   → 知识如何进化
-self-improvement      → 能力缺口如何补齐
-host-learning         → 技术方向如何调优先级
-process               → 记录「做完发生了什么」
-agent-experience      → 感知协作状态并优化沟通
+design                → 提供视觉设计知识
+rules                 → 候选经验（≤3 条，走 catalog）
 ```
 
 ## 加载规则（强制）
@@ -60,7 +55,7 @@ agent-experience      → 感知协作状态并优化沟通
 - 是否**值得沉淀**（有复现或明确价值）
 - 是否影响**未来开发**（公共约定、模式、决策边界）
 
-若值得：`knowledge/project-memory/discoveries`（未验证）或提案 rules / decision-log；验证后经 knowledge-evolution 晋升。  
-官方层仅经审查确认。
+若值得：在回复中给出可复用要点；是否写入 `pitfalls.md` / `rules/` 由宿主确认。  
+单仓特例不得升格为通用经验。
 
 **禁止**：为凑数记录无价值内容。

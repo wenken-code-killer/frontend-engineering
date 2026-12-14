@@ -21,8 +21,8 @@
 
 - 用「建议 / 可以考虑」；**不替宿主决定**。  
 - P1 项必须停下来确认。  
-- 重要决策走 [process/decision-log.md](../process/decision-log.md) 草稿确认制。  
-- 与仓内既有决策冲突时，先读 `knowledge/project-memory/decisions/`。
+- 重要决策以书面形式交宿主确认，不擅自落盘。  
+- 与仓内既有约定冲突时，以仓库事实为准。
 
 ## 禁止
 

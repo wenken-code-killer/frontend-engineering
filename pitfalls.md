@@ -1,13 +1,18 @@
 # Pitfalls（高频踩坑）
 
-仅收录**多项目或反复验证**的坑。单次现象进 discoveries。
+仅收录**多项目或反复验证**的坑；单次现象不作为通用结论。
 
 ## 种子条目
 
 ### PIT-LOAD-001 无关知识污染
 
-在错误栈上下文加载另一框架长文，导致 API/目录臆造。  
-**防法**：强制 project-intelligence → knowledge-selector。
+在错误栈上下文套用另一框架经验，导致 API/目录臆造。  
+**防法**：强制 project-intelligence → task-routing；框架细节只认仓库依赖版本 + 官方文档。
+
+### PIT-FACT-001 凭记忆写框架 API
+
+未查当前依赖版本与官方文档，直接按印象写配置项 / 生命周期 / 目录约定。  
+**防法**：SKILL.md §技术栈立场；R-KNOW-001。
 
 ### PIT-SCOPE-001 顺便重构
 
@@ -29,12 +34,4 @@
 基础与专业 Skill 互相「交回」执行权，上下文抖动。  
 **防法**：R-SKILL-LOOP-001；并行职责划分而非互相调用。
 
-### PIT-CE-001 整包复制外部 Skill
 
-发现流行 Skill 后直接并入或覆盖本 Skill。  
-**防法**：R-CE-LEARN-001；只抽象可验证子集并经确认。
-
-### PIT-CE-002 无 Python 却强改环境
-
-研究任务未检测环境即自动安装解释器/大量依赖。  
-**防法**：R-CE-PY-001；走 fallback A/B/C。

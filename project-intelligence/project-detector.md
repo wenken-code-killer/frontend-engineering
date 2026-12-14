@@ -1,9 +1,9 @@
 # 项目识别（project-detector）
 
-进入仓库后的**第一步**。目标：用最少读取建立可行动识别，再交给 technology / architecture / knowledge-selector。
+进入仓库后的**第一步**。目标：用最少读取建立可行动识别，再交给 technology / architecture / task-routing。
 
 **禁止**：未识别就按「常见商城 / 某母项目」臆造目录、组件名、接口。  
-**禁止**：为识别通读整个 knowledge 或 rules。
+**禁止**：为识别通读 design 族文件或 rules categories。
 
 ## 何时做
 
@@ -19,7 +19,7 @@
 1. 根配置：`package.json` / `pnpm-workspace` / `lerna`、锁文件、`tsconfig`、`jsconfig`  
 2. 框架入口：`vite.config.*`、`next.config.*`、`nuxt.config.*`、`angular.json`、`vue.config.js`、`pages.json`+`manifest.json`（uni-app）  
 3. 目录指纹：`src/`、`app/`、`pages/`、`packages/`、`apps/`  
-4. 继续：[technology-detector.md](technology-detector.md) → [architecture-detector.md](architecture-detector.md) → [knowledge-selector.md](knowledge-selector.md)
+4. 继续：[technology-detector.md](technology-detector.md) → [architecture-detector.md](architecture-detector.md) → [task-routing.md](task-routing.md)
 
 ## 输出卡片（写入对话即可）
 
@@ -34,7 +34,7 @@
 状态管理 / UI 库：（以仓库事实为准，未知则写「未确认」）
 规模印象：（小 / 中 / 大；基于 pages·packages·依赖面，非精确度量）
 本次模式：A–G
-拟加载知识：（由 knowledge-selector 列出）
+拟读文件：（由 task-routing 列出）
 ```
 
 ## 工程状态推断（低置信度，须标注）

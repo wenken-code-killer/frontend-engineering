@@ -6,4 +6,4 @@
 confidence: high  
 
 无瓶颈假设与验证方式不得展开「全面优化」。  
-related: knowledge/performance/measure-then-change.md  
+related: behavior/validation.md §性能优化  

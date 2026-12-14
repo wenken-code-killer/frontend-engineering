@@ -6,4 +6,4 @@
 confidence: high  
 
 diff 与文件列表应能一对一解释任务目标；无关重构单独提案。  
-related: knowledge/engineering/minimal-change.md  
+related: behavior/implementation-strategy.md  

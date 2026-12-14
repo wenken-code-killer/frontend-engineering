@@ -13,15 +13,6 @@
 - [ ] 验证结论诚实（未验不写「已验证」）  
 - [ ] 是否值得沉淀已判断（禁止凑数）  
 
-## 成长沉淀判断
-
-| 问题 | 动作 |
-|------|------|
-| 可复用且未验证 | 提案 `project-memory/discoveries` |
-| 同类问题复发 | knowledge-evolution |
-| 重要架构取舍 | decision-log 草稿 |
-| 官方能力变更 | official-review 草稿 |
-
 ## 禁止
 
 - 把 review 写成空话套话。
