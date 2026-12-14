@@ -14,9 +14,9 @@
 ## Example 2: Platform-locked project (skill routing)
 
 ```
-【Task Analysis】
+**Task Analysis**
 Detection summary: a platform-locked frontend project (illustrative)
-【Skill Routing】
+**Skill Routing**
 - frontend-engineering: general engineering discipline, modification discipline, project detection, task routing
 - If the host supports multiple skills in parallel and the matching specialized skill is installed: suggest enabling it in parallel to obtain platform lifecycle / limits / official APIs
 - Otherwise: official docs + repository facts; capability gaps may be recorded

@@ -13,7 +13,7 @@ related: SKILL.md §Core Operating Model
 **A dedicated stack must emit routing advice**
 confidence: high · status: confirmed
 
-When a dedicated stack such as a platform-locked stack is detected, the task analysis must include 【Skill Routing】; fabricating official platform details is forbidden.
+When a dedicated stack such as a platform-locked stack is detected, the task analysis must include **Skill Routing**; fabricating official platform details is forbidden.
 related: SKILL.md §Core Operating Model
 
 ## R-SKILL-OWN-001

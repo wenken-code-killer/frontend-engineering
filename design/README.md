@@ -18,7 +18,7 @@ The only built-in domain knowledge layer of this Skill. Framework-agnostic, it a
 ## Loading discipline (mandatory)
 
 1. **Read the `design-styles.md` §10 index first** to locate the matching slug and family file.
-2. **Open only the one** `styles/` family file that matches; cross-family comparison is limited to 2 files at most, and must be explained in [Task Analysis].
+2. **Open only the one** `styles/` family file that matches; cross-family comparison is limited to 2 files at most, and must be explained in **Task Analysis**.
 3. A single task may use at most 2 design files (`design-styles.md` + 1 family file). Do not read all six.
 4. When the task only involves UI polish / tokens / anti-AI-slop, reading §1–§9 is enough; do not open family files.
 
