@@ -35,7 +35,7 @@ This skill **runs independently** and does not hard-depend on any specialized sk
 4. Open only one family file, `design/styles/03-typography.md`, compare "applicable contexts" → choose `editorial` or `swiss-style`
 5. Self-check the nine iron rules in §10.1 one by one; color values / spacing / radii **come only from** the §1 foundation and the §4 closed list
 6. If a gradient is used, only one from the §1 gradient whitelist is allowed (Hero headline text)
-7. Output four items: why this choice / visual rules / explicit prohibitions / acceptance criteria (1440·720·390·320px)
+7. Output four items: why this choice / visual rules / explicit prohibitions / acceptance criteria (1440 / 1024 / 768 / 390 / 320px)
 
 **Wrong approach**: opening 6 family files at once, inventing color values from the style description, treating the P1 accessibility rule in §10 as "optional".
 

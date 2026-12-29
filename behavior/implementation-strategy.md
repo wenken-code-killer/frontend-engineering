@@ -63,6 +63,14 @@ Concise ≠ crude. Still required: error handling, edge states, maintainable nam
 
 Read nearby implementations and callers before changing; follow the profile and detection results; do not force A-stack habits onto a B-stack repo.
 
+## UI work entry discipline
+
+Before starting any non-trivial UI change or new screen, pick the entry mode:
+
+- **Refactoring an existing page**: emit a short visual diagnosis (3–8 concrete findings with their locations) before editing, then complete the change in one pass and check each finding against `design/alignment.md` §4 and `design/design-styles.md` §3.
+- **Creating from scratch**: establish the existing red lines (R1–R5, A1–A5, §4 closed value list, §1 gradient whitelist) before writing the first layout or style rule. Do not produce a generic template draft and polish it afterwards.
+- **Theme polarity**: inherit the target's existing light/dark polarity and purify within it. Never invert polarity unless the host explicitly asks.
+
 ## With other files
 
 - Multi-option trade-offs → [decision-making.md](decision-making.md)  

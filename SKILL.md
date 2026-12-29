@@ -120,7 +120,8 @@ it cover to cover.
 | UI / visual / colour and type / design system / poster or one-pager | `design/design-styles.md` §1–§9 |
 | Visual alignment / flush edges / baseline & axis discipline / cross-state geometry | `design/alignment.md` (+ `design-styles.md` §1–§9 when styling is also in scope) |
 | Overdamped motion / one-take choreography / no bounce | `design/motion.md` (baseline; optional deeper standalone skill listed in README) |
-| Naming a style / selecting / distinguishing / writing a design brief | `design/design-styles.md` §10 → the **single** matching `design/styles/` family file |
+| Naming a style / selecting / distinguishing / writing a design brief | `design/design-styles.md` §10.0 (mode gate) → §10 → the **single** matching `design/styles/` family file |
+| Surface mode (Flat / Layered) or data charts | `design/design-styles.md` §10.0 (mode gate); for charts read `design/charts.md` **instead of** `design-styles.md` §1–§9, never stacked |
 
 - Open at most **2** design files per task (`design-styles.md` + 1 family file, or `alignment.md` + `design-styles.md` §1–§9, or `motion.md` + `design-styles.md` §1–§9); cross-family comparison allows at most 2 family files and must be stated in the task analysis.
 - Colours / spacing / radii come only from the §4 closed value list; gradient rules come only from the §1 gradient whitelist — never improvise from a style description.

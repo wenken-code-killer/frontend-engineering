@@ -17,8 +17,9 @@ Based on the detection results, determine the **task type, routing, and files to
 |----------|------|--------|------|
 | Local bug / style tweak | modification | adjacent pitfalls entries | Base Skill only |
 | New page / component / feature | thinking → implementation-strategy → modification | engineering-principles | Base Skill only |
-| UI / visual / design system / poster single page | thinking | `design/design-styles.md` §1–§9 | Base Skill only |
-| Style naming / selection / writing a design prompt | thinking | `design-styles.md` §10 → the matching **single** family file in `design/styles/` | Base Skill only |
+| UI / visual / design system / poster single page | thinking | `design/design-styles.md` §10.0 (mode gate) + §1–§9; UI entry discipline in `behavior/implementation-strategy.md` | Base Skill only |
+| Style naming / selection / writing a design prompt | thinking | `design-styles.md` §10.0 → §10 → the matching **single** family file in `design/styles/` | Base Skill only |
+| Data charts / visualisations | thinking | `design/charts.md` (**replaces** `design-styles.md` §1–§9, never stacked) + `design/alignment.md` | Base Skill only |
 | Architecture change / technology migration | thinking → decision-making → implementation-strategy | existing repo conventions; target stack official migration docs | Depends on stack |
 | Performance optimization | thinking → implementation-strategy → validation | first capture observable metrics, then consult target stack official performance docs | Depends on stack |
 | Security review | thinking → code-review | P0 forbidden items + hard constraints 6 | Base Skill only |

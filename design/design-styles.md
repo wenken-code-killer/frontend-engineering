@@ -24,7 +24,7 @@ The greatest common denominator cross-verified across open-source UI libraries (
 | **R2** | Feedback | No hover-only feedback, no 0ms state switch, click feedback ≤100ms |
 | **R3** | Performance | CLS<0.1, input delay <100ms, virtualize lists of 50+ rows |
 | **R4** | Typography and color | Line length 65–75 characters; type scale 12/14/16/18/24/32; font weights 700 headings / 500 labels / 400 body; semantic color tokens only, no raw hex inside components; dark mode uses desaturated tones rather than a simple inversion |
-| **R5** | Layout | Mobile first, breakpoints 375/768/1024/1440; z-index scale 0/10/20/40/100/1000; no horizontal scroll; SVG icons, never emoji substitutes |
+| **R5** | Layout | Mobile first, breakpoints 1440 / 1024 / 768 / 390 / 320 (see `alignment.md` §3); z-index scale 0/10/20/40/100/1000; no horizontal scroll; SVG icons, never emoji substitutes |
 
 ### Gradient whitelist (the only permitted source of gradients site-wide)
 
@@ -88,7 +88,8 @@ Copy: no filler words: revolutionize / supercharge / cutting edge / effortless /
 ### Closed value list (values come only from here)
 
 - Spacing, 13 steps: 0 / 2 / 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96 px; primary button padding 8 vertical × 12 horizontal.
-- Border radius: use only Tailwind steps; nesting formula `inner = outer − gap` (applies when gap < 32px, effective only if the result >2).
+- Border radius: use only Tailwind steps; nesting formula `inner = outer − gap` (applies when gap < 32px, effective only if the result >2). Large content blocks never use pill corners; full-round corners are reserved for compact controls with height ≤40px.
+- Accent area: one primary colour only, ≤5% of the visible screen area; semantic status colours are desaturated and never compete with the primary (see §1.1).
 - Background: always flat solid color, no background gradients (exceptions in §1 gradient whitelist); card borders are either on all four sides or none, never a single-side border.
 - Dark backgrounds limited to: `#000000 / #181818 / #1F1F1F / #272727 / #313131 / #131209`.
 - Motion: base curve `cubic-bezier(0.22,1,0.36,1)`, displacement duration-500; hover color 300ms, never <200ms; animate transform/opacity only; respect prefers-reduced-motion.
@@ -140,6 +141,30 @@ body text outside 12–16px / line height outside 1.4–1.75 | dual CTA above th
 
 **Division of labor with §1–§9**: §1 shared token foundation, §2 four-style value cards, §4 closed value list handle **how to implement**; this section handles **which style to pick, whether a style holds up, and how to write the brief**. On conflict: repository facts > this section; §1 R1 accessibility red lines > any style expression; concrete color values/spacing/border radius always come from the §4 closed list, gradients always from the §1 gradient whitelist — never improvise from the style description.
 
+### 10.0 Mode gate (read before choosing a style)
+
+Decide the surface mode first, then pick the style family below:
+
+```
+Information density > 40% of viewport, or the main job is reading,
+operating or filling forms?
+  ├─ Yes → Flat (F)
+  └─ No → Hero / showcase / brand narrative?
+           ├─ Yes → Layered (D)
+           └─ No → Flat (F)
+
+A page may split by section: D for the Hero, F for the content body, both on
+the same alignment axis (A1). prefers-reduced-motion or low-power devices → F.
+Conflict order: repo conventions > A1–A5 > R1 > mode preference.
+```
+
+| Mode | Surface | Limits |
+|---|---|---|
+| **F — Flat** | No decorative shadows, no background gradients, hard edges, default zero card borders; hierarchy comes from scale, whitespace, axis, cut-edge order and single-accent weight | Showcase sites and documentation default here; does not revoke the §1 whitelist in other contexts |
+| **D — Layered** | §2 material families and the §1 gradient whitelist are permitted, at most **one** material device per screen | Bounded by §2 Glassmorphism (1–2 surfaces, contrast ≥4.5:1, fallback) and §9 (no glass on glass); at most 2 planes + 1 cut edge |
+
+Switching F ↔ D changes surface variables only; geometry, axis and type scale stay fixed (A2).
+
 ### 10.1 Nine iron rules (across all 33 styles, check each before shipping)
 
 | # | Iron rule | Criterion |
@@ -147,7 +172,7 @@ body text outside 12–16px / line height outside 1.4–1.75 | dual CTA above th
 | 1 | **De-ornament test** | De-ornament test: with gradients/textures/shadows/glows/illustrations switched off, the information hierarchy and primary action still hold; otherwise it is only a skin. |
 | 2 | **One primary action per screen** | One screen has only one highest-contrast primary action; multiple buttons fighting for attention means there is no hierarchy. |
 | 3 | **Real content beats visual mockups** | Headlines, dates, prices, statuses, values, errors and CTAs must be real readable text, never an empty shell poster. |
-| 4 | **Narrow screens are a hard acceptance test** | Accept at 1440 / 720 / 390 / 320px: no clipping, no crowding, no horizontal scroll; shrink ornament rather than text. |
+| 4 | **Narrow screens are a hard acceptance test** | Accept at 1440 / 1024 / 768 / 390 / 320px: no clipping, no crowding, no horizontal scroll; shrink ornament rather than text. |
 | 5 | **Color and material carry semantics** | Color and material carry semantics; status must not be conveyed by color alone — pair it with text/icon/structural cues. |
 | 6 | **Hierarchy comes from structure, not container count** | Hierarchy comes from structure, not container count; do not wrap all content in same-sized rounded cards. |
 | 7 | **Readability, focus and accessibility are structure** | Keyboard focus, accessible names, text zoom and reduced motion are structure, not patches applied after the visuals are done. |
@@ -186,7 +211,7 @@ Please build a complete page with real Chinese copy in the [style name] style:
 4. Do not [the style's 2–3 most common mistakes];
 5. Must keep real headlines, body text, statuses, values and the primary action,
    so the user recognizes the scenario at first glance and finds the next step at the second;
-6. Check 1440 / 720 / 390 / 320px: headings and key details are not clipped,
+6. Check 1440 / 1024 / 768 / 390 / 320px: headings and key details are not clipped,
    not crowded, and produce no horizontal scroll; shrink the ornament boundaries rather than compressing text;
 7. Acceptance: the information hierarchy still holds with ornament removed (if needed add checks for
    color off / text zoom / keyboard focus / reduced motion).

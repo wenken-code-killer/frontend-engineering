@@ -15,6 +15,7 @@ The only built-in domain knowledge layer of this Skill. Framework-agnostic, it a
 | `design-styles.md` §10 | Panoramic index of 33 styles (nine iron rules · six-family matrix · easily-confused groups · Agent prompt formula) |
 | `alignment.md` | Visual alignment specification: six dimensions, hard red lines A1–A5, closed geometry values, pre-delivery checklist |
 | `motion.md` | Overdamped motion baseline: M1–M3 principles, closed duration/curve table, prohibited patterns |
+| `charts.md` | On-demand chart refinement: bars, lines/areas, heatmaps, tooltips (chart tasks only) |
 | `styles/*.md` | Six family files: selection criteria / common misuse / ready-made prompts for the Agent |
 
 ## Loading discipline (mandatory)
@@ -26,7 +27,8 @@ Route by task type; **a single task may open at most 2 design files**. Never rea
 | UI polish / tokens / anti-AI-slop / colour and type | `design-styles.md` §1–§9 only |
 | Visual alignment / flush edges / baseline / state geometry | `alignment.md` + `design-styles.md` §1–§9 |
 | Motion / transitions / one-take choreography | `motion.md` + `design-styles.md` §1–§9 |
-| Naming / selecting / comparing / writing a style brief | `design-styles.md` §10 → **one** matching `styles/` family file |
+| Naming / selecting / comparing / writing a style brief | `design-styles.md` §10.0 mode gate → §10 → **one** matching `styles/` family file |
+| Data charts / visualisations | `charts.md` **instead of** `design-styles.md` §1–§9 (never stacked) |
 
 Cross-family comparison allows at most 2 family files and must be explained in **Task Analysis**.
 

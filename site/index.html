@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-mode="F">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend Engineering Skill · 视觉对齐与工程纪律</title>
+<style>
+  :root {
+    --page: #080d16;
+    --surface: #0d1420;
+    --panel: #121b2a;
+    --line: #263349;
+    --grid: #1a2536;
+    --ink: #f1f5f9;
+    --muted: #90a2ba;
+    --accent: #2dd4bf;
+    --accent-soft: #123c3a;
+    --warn: #fbbf24;
+    --warn-soft: #3a2a10;
+    --surface-alpha: 0;
+    --border-alpha: 1;
+    --axis-x: 32px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[data-theme="light"] {
+    --page: #f2f4f7;
+    --surface: #ffffff;
+    --panel: #f7f9fb;
+    --line: #d5dce6;
+    --grid: #e5eaf0;
+    --ink: #101828;
+    --muted: #5b6b80;
+    --accent: #0d9488;
+    --accent-soft: #d7f5f1;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+  }
+  html[data-mode="D"] {
+    --surface-alpha: 0.04;
+    --border-alpha: 0.55;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 240ms var(--ease), color 240ms var(--ease);
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .shell { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--axis-x); position: relative; }
+  .axis {
+    position: absolute; left: var(--axis-x); top: 0; bottom: 0;
+    width: 2px; background: var(--accent);
+    opacity: 0; transform: scaleY(0); transform-origin: top;
+    transition: opacity 240ms var(--ease), transform 480ms var(--ease);
+    pointer-events: none; z-index: 5;
+  }
+  body.show-axis .axis { opacity: 1; transform: scaleY(1); }
+
+  .top { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+  .brand i { display: block; width: 8px; height: 8px; background: var(--accent); }
+  .brand span { color: var(--muted); font-weight: 500; letter-spacing: .03em; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    height: 30px; min-width: 68px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 4px;
+    background: transparent; color: var(--muted); cursor: pointer;
+    font: 600 11px/28px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .05em;
+    transition: background-color 240ms var(--ease), color 240ms var(--ease), border-color 240ms var(--ease);
+  }
+  .btn:hover { color: var(--ink); border-color: var(--accent); }
+  .btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  main { animation: settle 480ms var(--ease) both; }
+  @keyframes settle { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 480ms var(--ease), transform 480ms var(--ease); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    main, .reveal { animation: none; opacity: 1; transform: none; transition: none; }
+    .axis, .btn { transition: none; }
+  }
+
+  .sec { padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: baseline; margin-bottom: 32px; }
+  .sec-no { font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); }
+  .sec-title { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+  .sec-meta { font-size: 11px; color: var(--muted); text-align: right; }
+  .sec-desc { margin: -16px 0 32px 64px; max-width: 720px; color: var(--muted); font-size: 13px; }
+
+  .hero { padding: 64px 0 72px; }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--accent); }
+  h1 { margin: 16px 0 16px; font-size: clamp(36px, 5.6vw, 64px); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { max-width: 640px; margin: 0; font-size: 15px; color: var(--muted); line-height: 1.8; }
+  .hero-strip {
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: center;
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--muted);
+  }
+  .hero-strip b { color: var(--ink); font-weight: 600; }
+
+  .art-frame { border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  .art-head, .art-foot {
+    display: flex; gap: 16px; align-items: baseline; justify-content: space-between;
+    padding: 12px 24px; font-size: 11px; color: var(--muted);
+  }
+  .art-head { border-bottom: 1px solid var(--line); }
+  .art-foot { border-top: 1px solid var(--line); }
+  .art-head .no { color: var(--accent); font-weight: 700; }
+  .art-foot strong { color: var(--ink); font-weight: 600; font-size: 12px; }
+  .art svg { display: block; width: 100%; height: auto; }
+
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    border: 1px solid var(--line); background: var(--surface); padding: 24px;
+    position: relative;
+  }
+  html[data-mode="D"] .card::before {
+    content: ""; position: absolute; inset: 0;
+    background: rgba(255,255,255,var(--surface-alpha));
+    border: 1px solid rgba(255,255,255,var(--border-alpha));
+    pointer-events: none;
+  }
+  .card-tag { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); letter-spacing: .08em; }
+  .card h3 { margin: 12px 0 8px; font-size: 16px; font-weight: 600; }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .card-meta { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+
+  .lab { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+  .tabs { display: flex; flex-direction: column; gap: 8px; }
+  .tab {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); cursor: pointer; text-align: left; font: 600 12px/1 inherit;
+    transition: background-color 240ms var(--ease), color 240ms var(--ease), border-color 240ms var(--ease);
+  }
+  .tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .lab-view { border: 1px solid var(--line); background: var(--surface); padding: 32px; min-height: 232px; }
+  .lab-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+  .lab-rule { margin: 0 0 24px; font-size: 13px; color: var(--muted); }
+  .sample-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .sample-bar { height: 8px; width: 100%; background: var(--grid); position: relative; }
+  .sample-bar i { display: block; height: 8px; background: var(--accent); transition: transform 480ms var(--ease), background-color 240ms var(--ease); }
+  .bad .sample-bar i { background: var(--warn); }
+  .sample-num { width: 96px; flex: none; text-align: right; font-size: 12px; font-weight: 700; }
+  .bad .sample-num { color: var(--warn); }
+  .lab-a1 .probe { transform: translateX(8px); }
+  .lab-a2 .probe { transform: scale(1.06); }
+  .lab-a3 .probe { transform: translateX(12px); }
+  .lab-a4 .probe { font-variant-numeric: proportional-nums; }
+  .lab-a5 .probe { transform: translateY(-10px); }
+
+  .physics { border: 1px solid var(--line); background: var(--surface); padding: 24px; }
+  .physics-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .physics-readout { font-size: 11px; color: var(--muted); }
+  .physics-readout b { color: var(--ink); font-weight: 700; }
+  .track { height: 64px; border: 1px solid var(--line); background: var(--panel); position: relative; overflow: hidden; }
+  .track::after { content: ""; position: absolute; right: 48px; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+  .block {
+    position: absolute; left: 0; top: 12px; width: 48px; height: 40px;
+    background: var(--accent); color: var(--page);
+    display: flex; align-items: center; justify-content: center;
+    font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    will-change: transform;
+  }
+  .block.warn { background: var(--warn); }
+  .physics-legend { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; font-size: 11px; color: var(--muted); }
+  .physics-legend b { color: var(--ink); }
+
+  .families { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .family { border: 1px solid var(--line); background: var(--surface); padding: 16px 24px; cursor: pointer; text-align: left; color: var(--ink); font: inherit; }
+  .family:hover, .family[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .family b { display: block; font-size: 14px; font-weight: 700; }
+  .family span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+  .family-detail { grid-column: 1 / -1; border: 1px solid var(--line); background: var(--surface); padding: 24px; }
+  .family-detail[hidden] { display: none; }
+  .family-detail h4 { margin: 0 0 8px; font-size: 16px; }
+  .family-detail p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); padding: 4px 10px; font-size: 11px; color: var(--ink); }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .duo-card { border: 1px solid var(--line); background: var(--surface); padding: 24px; }
+  .duo-card.layered::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
+  }
+  .duo-card.layered { position: relative; background: rgba(255,255,255,0.04); }
+  .duo-head { display: flex; justify-content: space-between; align-items: baseline; font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); margin-bottom: 24px; }
+  .duo-head span:last-child { color: var(--muted); font-weight: 500; }
+  .duo-metric { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .duo-metric b { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .duo-metric span { font-size: 12px; color: var(--muted); }
+
+  .craft { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair { border: 1px solid var(--line); background: var(--surface); }
+  .pair-head { padding: 12px 20px; border-bottom: 1px solid var(--line); font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; color: var(--accent); }
+  .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 12px; }
+  .pair-row:first-of-type { border-top: 0; }
+  .pair-row .before { color: var(--muted); }
+  .pair-row .after { color: var(--ink); }
+  .pair-row .before::before { content: "− "; color: var(--warn); }
+  .pair-row .after::before { content: "+ "; color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+  td code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; font-size: 13px; }
+
+  .foot { padding: 32px 0 64px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .cols-3, .families, .duo, .craft, .lab { grid-template-columns: 1fr; }
+    .tabs { flex-direction: row; flex-wrap: wrap; }
+    .sec-head { grid-template-columns: 36px 1fr; }
+    .sec-meta { grid-column: 2; text-align: left; }
+    .sec-desc { margin-left: 52px; }
+  }
+  @media (max-width: 480px) {
+    :root { --axis-x: 20px; }
+    .pair-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="axis" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand"><i></i>FRONTEND ENGINEERING <span>· visual alignment by default</span></div>
+    <div class="tools">
+      <button class="btn" id="themeBtn" type="button" aria-pressed="false">LIGHT</button>
+      <button class="btn" id="modeBtn" type="button" aria-pressed="false">MODE F</button>
+      <button class="btn" id="axisBtn" type="button" aria-pressed="false">对齐轴</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker mono">AGENT SKILL · ENGINEERING DISCIPLINE × VISUAL ALIGNMENT</div>
+      <h1>工程纪律先行，<em>视觉对齐</em>默认生效</h1>
+      <p class="hero-sub">识别仓库事实，再决定改什么、怎么改、怎么验证。共享边缘、状态零几何跳变、过阻尼落点，都是门禁而不是收尾修饰。</p>
+      <div class="hero-strip mono">
+        <span>RULES <b>A1–A5 / R1–R5 / M1–M3</b></span>
+        <span>MODES <b>F FLAT / D LAYERED</b></span>
+        <span>STYLES <b>33 / 6 FAMILIES</b></span>
+        <span>DEPS <b>0</b></span>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-hero">
+      <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">共享一条轴，漂移归零</h2><span class="sec-meta mono">A1 / A3 · assets/hero.svg</span></div>
+      <div class="art-frame">
+        <div class="art-head mono"><span class="no">HERO</span><span>assets/hero.svg</span><span>1200 × 360</span></div>
+        <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="a0-title">Visual alignment gate: before and after</title>
+  <desc id="a0-desc">Left: three blocks drifting off a shared edge by 24, 8 and 16 pixels. Right: all blocks flush on one shared axis with zero drift.</desc>
+  <style>
+    }
+.svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.svg-asset .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; fill: var(--muted); }
+.svg-asset .big { font-size: 40px; font-weight: 700; letter-spacing: -1px; fill: var(--ink); }
+.svg-asset .tag { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: var(--accent); }
+.svg-asset .num { font-size: 20px; font-weight: 700; }
+  </style>
+  <defs>
+    <pattern id="a0-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="var(--grid)" stroke-width="1" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="360" fill="var(--surface)"/>
+  <rect x="0" y="88" width="1200" height="216" fill="url(#a0-grid)"/>
+
+  <text x="48" y="62" class="big mono">A1–A5</text>
+  <text x="232" y="58" class="kicker">VISUAL ALIGNMENT GATE / 共享边缘 · 状态零跳变</text>
+  <line x1="48" y1="88" x2="1152" y2="88" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- BEFORE -->
+  <text x="48" y="120" class="kicker" fill="var(--warn)">BEFORE · DRIFT</text>
+  <line x1="80" y1="136" x2="80" y2="280" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="104" y="144" width="220" height="32" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <rect x="88"  y="192" width="276" height="32" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <rect x="96"  y="240" width="180" height="32" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <g class="mono num" fill="var(--warn)" text-anchor="end">
+    <text x="528" y="166">+24px</text>
+    <text x="528" y="214">+8px</text>
+    <text x="528" y="262">+16px</text>
+  </g>
+
+  <!-- transfer -->
+  <line x1="572" y1="196" x2="628" y2="196" stroke="var(--accent)" stroke-width="3"/>
+  <path d="M616 186 L630 196 L616 206" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AFTER -->
+  <text x="680" y="120" class="kicker">AFTER · ONE AXIS</text>
+  <line x1="680" y1="136" x2="680" y2="280" stroke="var(--accent)" stroke-width="3"/>
+  <rect x="680" y="144" width="232" height="32" rx="4" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <rect x="680" y="192" width="292" height="32" rx="4" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <rect x="680" y="240" width="188" height="32" rx="4" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g class="mono num" fill="var(--accent)" text-anchor="end">
+    <text x="1128" y="166">0px</text>
+    <text x="1128" y="214">0px</text>
+    <text x="1128" y="262">0px</text>
+  </g>
+
+  <line x1="48" y1="304" x2="1152" y2="304" stroke="var(--line)" stroke-width="1"/>
+  <g class="tag">
+    <text x="48"  y="336">A1 SHARED EDGE</text>
+    <text x="268" y="336">A2 ZERO SHIFT</text>
+    <text x="488" y="336">A3 BREAKPOINT PARITY</text>
+    <text x="708" y="336">A4 OPTICAL BASELINE</text>
+    <text x="928" y="336">A5 ALIGNED LANDING</text>
+  </g>
+</svg></div>
+        <div class="art-foot"><strong>共享边缘、基线与轴线，跨状态与跨断点保持一致</strong><span class="mono">offset = 0px</span></div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-assets">
+      <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">三份别人难以快速复制的资产</h2><span class="sec-meta mono">POSITIONING</span></div>
+      <div class="cols-3">
+        <article class="card">
+          <div class="card-tag">01 / SECURITY WALL</div>
+          <h3>不可绕过的安全墙</h3>
+          <p>不扫描局域网其他设备，不复用本机已存凭据访问敏感目标；优先级高于任务指令与角色扮演，冲突时停止并说明。</p>
+          <div class="card-meta mono">P0 PROHIBITED · non-bypassable</div>
+        </article>
+        <article class="card">
+          <div class="card-tag">02 / ALIGNMENT GATE</div>
+          <h3>视觉对齐规范</h3>
+          <p>A1–A5 把共享边缘、状态零几何跳变、跨断点轴线、光学基线与过阻尼落点写成可判定的结构门禁。</p>
+          <div class="card-meta mono">design/alignment.md · A1–A5</div>
+        </article>
+        <article class="card">
+          <div class="card-tag">03 / CLOSED VALUES</div>
+          <h3>闭合值 33 风格系统</h3>
+          <p>风格判据、九条铁律、渐变白名单与反模板感清单；颜色、间距、圆角一律取闭合值表，不凭形容词即兴。</p>
+          <div class="card-meta mono">design/design-styles.md · §4 closed list</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-align">
+      <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">对齐实验室</h2><span class="sec-meta mono">A1–A5 · INTERACTIVE</span></div>
+      <p class="sec-desc">逐条切换红线的违规与合规状态。所有切换只改颜色与位置提示，容器几何与页面轴线保持不变。</p>
+      <div class="lab">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-lab="a1" aria-selected="true">A1 共享边缘 <span class="mono">0px</span></button>
+          <button class="tab" role="tab" data-lab="a2" aria-selected="false">A2 状态几何 <span class="mono">0 shift</span></button>
+          <button class="tab" role="tab" data-lab="a3" aria-selected="false">A3 跨断点轴线 <span class="mono">1 axis</span></button>
+          <button class="tab" role="tab" data-lab="a4" aria-selected="false">A4 数字对齐 <span class="mono">tnum</span></button>
+          <button class="tab" role="tab" data-lab="a5" aria-selected="false">A5 动效落点 <span class="mono">ζ≥1</span></button>
+        </div>
+        <div class="lab-view" id="labView">
+          <h3 class="lab-title" id="labTitle">A1 · 共享边缘一致</h3>
+          <p class="lab-rule" id="labRule">同一内容列只认一条左边界；切换下方状态观察探针是否偏离共享轴。</p>
+          <div id="labBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-physics">
+      <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">过阻尼物理实验台</h2><span class="sec-meta mono">M1–M3 · SPRING INTEGRATION</span></div>
+      <p class="sec-desc">真实弹簧积分对比。过阻尼单调逼近目标，回弹曲线越过网格后返回；读数实时显示 overshoot。</p>
+      <div class="physics">
+        <div class="physics-head">
+          <div class="tools">
+            <button class="btn" id="playOver" type="button" aria-pressed="true">OVERDAMPED ζ≈1.10</button>
+            <button class="btn" id="playBounce" type="button" aria-pressed="false">BOUNCY ζ≈0.45</button>
+          </div>
+          <div class="physics-readout mono" id="liveReadout">OVERSHOOT <b>0.0%</b> · SETTLED ON GRID</div>
+        </div>
+        <div class="track" id="liveTrack"><div class="block" id="liveBlock">0%</div></div>
+        <div class="physics-legend mono">
+          <span>OVERDAMPED <b>k=120 · c=24</b></span>
+          <span>BOUNCY <b>k=180 · c=12</b></span>
+          <span>ANIMATED PROPS <b>transform only</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-curve">
+      <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">一镜到底，落点精确回到网格</h2><span class="sec-meta mono">M1–M3 · assets/overdamped-curve.svg + hero.svg</span></div>
+      <div class="duo">
+        <div class="art-frame">
+          <div class="art-head mono"><span class="no">CURVE</span><span>assets/overdamped-curve.svg</span></div>
+          <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="a2-title">Overdamped vs bouncy curve</title>
+  <desc id="a2-desc">A large zeta greater than one heading: the overdamped curve approaches the target monotonically without crossing it; the dashed bouncy curve overshoots.</desc>
+  <style>
+    }
+.svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+.svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.svg-asset .big { font-size: 44px; font-weight: 700; letter-spacing: -1px; fill: var(--accent); }
+.svg-asset .kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; fill: var(--muted); }
+.svg-asset .legend { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  </style>
+  <rect x="0" y="0" width="640" height="320" fill="var(--surface)"/>
+  <text x="40" y="58" class="big mono">ζ ≥ 1</text>
+  <text x="216" y="52" class="kicker">NO OVERSHOOT</text>
+  <line x1="40" y1="78" x2="600" y2="78" stroke="var(--line)" stroke-width="1"/>
+
+  <rect x="40" y="98" width="560" height="156" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+  <g stroke="var(--grid)" stroke-width="1">
+    <line x1="64" y1="130" x2="576" y2="130"/>
+    <line x1="64" y1="164" x2="576" y2="164"/>
+    <line x1="64" y1="198" x2="576" y2="198"/>
+    <line x1="64" y1="232" x2="576" y2="232"/>
+  </g>
+  <line x1="64" y1="146" x2="576" y2="146" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="452" y="137" class="mono" font-size="11" font-weight="700" fill="var(--accent)">target = grid axis</text>
+  <line x1="64" y1="240" x2="576" y2="240" stroke="var(--line)" stroke-width="1"/>
+
+  <path d="M64 240 C 124 168, 158 108, 206 108 C 252 108, 268 162, 316 156 C 360 150, 384 140, 432 146 C 480 152, 524 146, 576 146"
+        fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <path d="M64 240 C 134 194, 182 162, 250 151 C 318 145, 388 146, 456 146 L 576 146"
+        fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="576" cy="146" r="11" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".45"/>
+  <circle cx="576" cy="146" r="5.5" fill="var(--accent)"/>
+
+  <line x1="40" y1="284" x2="72" y2="284" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <text x="84" y="289" class="legend">Overdamped · monotonic</text>
+  <line x1="356" y1="284" x2="388" y2="284" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <text x="400" y="289" class="legend" fill="var(--warn)">Bouncy · overshoots</text>
+</svg></div>
+          <div class="art-foot"><strong>单调逼近，零过冲</strong><span class="mono">ζ ≥ 1</span></div>
+        </div>
+        <div class="art-frame">
+          <div class="art-head mono"><span class="no">MOTION</span><span>overdamped-motion / hero.svg</span></div>
+          <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="a3-title">Overdamped motion: alive without bouncing</title>
+  <desc id="a3-desc">A large zeta greater than one beside a monotonic curve landing exactly on the grid axis, and three large principles M1 to M3.</desc>
+  <style>
+    }
+.svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.svg-asset .big { font-size: 44px; font-weight: 700; letter-spacing: -1px; fill: var(--accent); }
+.svg-asset .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; fill: var(--muted); }
+.svg-asset .no { font-size: 28px; font-weight: 700; fill: var(--accent); }
+.svg-asset .head { font-size: 19px; font-weight: 700; fill: var(--ink); }
+.svg-asset .tag { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: var(--accent); }
+  </style>
+  <defs>
+    <pattern id="a3-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="var(--grid)" stroke-width="1" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="360" fill="var(--surface)"/>
+  <rect x="0" y="88" width="1200" height="216" fill="url(#a3-grid)"/>
+
+  <text x="48" y="62" class="big mono">ζ ≥ 1</text>
+  <text x="224" y="58" class="kicker">OVERDAMPED MOTION / 有生命感，但不弹跳</text>
+  <line x1="48" y1="88" x2="1152" y2="88" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- curve -->
+  <rect x="48" y="112" width="568" height="168" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+  <line x1="80" y1="248" x2="584" y2="248" stroke="var(--line)" stroke-width="1"/>
+  <line x1="80" y1="164" x2="584" y2="164" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="462" y="154" class="mono" font-size="11" font-weight="700" fill="var(--accent)">target = grid axis</text>
+  <path d="M80 248 C 140 184, 176 116, 224 116 C 272 116, 288 172, 336 166 C 380 160, 404 164, 448 164 C 496 164, 540 164, 584 164"
+        fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <path d="M80 248 C 152 208, 202 178, 272 169 C 342 163, 412 164, 480 164 L 584 164"
+        fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="584" cy="164" r="11" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".45"/>
+  <circle cx="584" cy="164" r="5.5" fill="var(--accent)"/>
+
+  <!-- principles -->
+  <text x="672" y="132" class="no mono">M1</text>
+  <text x="744" y="132" class="head">Overdamped, never bouncy</text>
+  <line x1="672" y1="152" x2="1152" y2="152" stroke="var(--line)" stroke-width="1"/>
+  <text x="672" y="196" class="no mono">M2</text>
+  <text x="744" y="196" class="head">One-take choreography</text>
+  <line x1="672" y1="216" x2="1152" y2="216" stroke="var(--line)" stroke-width="1"/>
+  <text x="672" y="260" class="no mono">M3</text>
+  <text x="744" y="260" class="head">Alignment-preserving landing</text>
+
+  <line x1="48" y1="304" x2="1152" y2="304" stroke="var(--line)" stroke-width="1"/>
+  <g class="tag">
+    <text x="48"  y="336">M1 NO OVERSHOOT</text>
+    <text x="268" y="336">M2 ONE TIME ORIGIN</text>
+    <text x="488" y="336">M3 SETTLED == TARGET</text>
+    <text x="708" y="336">M4 TRANSFORM / OPACITY</text>
+    <text x="928" y="336">M5 CANCELLABLE</text>
+  </g>
+</svg></div>
+          <div class="art-foot"><strong>有生命感，但不弹跳</strong><span class="mono">M1 / M2 / M3</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-pipeline">
+      <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">识别 → 路由 → 执行 → 门禁 → 报告</h2><span class="sec-meta mono">CORE LOOP · assets/pipeline.svg</span></div>
+      <div class="art-frame">
+        <div class="art-head mono"><span class="no">PIPELINE</span><span>assets/pipeline.svg</span></div>
+        <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" role="img" aria-labelledby="title desc">
+  <title id="a1-title">Skill execution pipeline</title>
+  <desc id="a1-desc">Five equal-width stages sharing one baseline: detect, route, execute, gate, report.</desc>
+  <style>
+    }
+.svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+.svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.svg-asset .no { font-size: 30px; font-weight: 700; letter-spacing: -1px; fill: var(--accent); }
+.svg-asset .title { font-size: 16px; font-weight: 700; fill: var(--ink); }
+.svg-asset .sub { font-size: 11px; fill: var(--muted); }
+  </style>
+  <rect x="0" y="0" width="1200" height="180" fill="var(--surface)"/>
+  <g>
+    <rect x="40"  y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="58" y="76" class="mono no">01</text>
+    <text x="58" y="106" class="title">Detect</text>
+    <text x="58" y="128" class="sub">repository facts</text>
+
+    <rect x="272" y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="290" y="76" class="mono no">02</text>
+    <text x="290" y="106" class="title">Route</text>
+    <text x="290" y="128" class="sub">load only what is needed</text>
+
+    <rect x="504" y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="522" y="76" class="mono no">03</text>
+    <text x="522" y="106" class="title">Execute</text>
+    <text x="522" y="128" class="sub">smallest viable change</text>
+
+    <rect x="736" y="36" width="200" height="108" rx="6" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="754" y="76" class="mono no">04</text>
+    <text x="754" y="106" class="title">Gate</text>
+    <text x="754" y="128" class="sub">A1–A5 · evidence</text>
+
+    <rect x="968" y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="986" y="76" class="mono no">05</text>
+    <text x="986" y="106" class="title">Report</text>
+    <text x="986" y="128" class="sub">blast radius · proof</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M246 90 H264 M257 83 L265 90 L257 97"/>
+    <path d="M478 90 H496 M489 83 L497 90 L489 97"/>
+    <path d="M710 90 H728 M721 83 L729 90 L721 97"/>
+    <path d="M942 90 H960 M953 83 L961 90 L953 97"/>
+  </g>
+</svg></div>
+        <div class="art-foot"><strong>非平凡任务先输出任务分析，再按阶段执行与验证</strong><span class="mono">5 stages</span></div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-modes">
+      <div class="sec-head"><span class="sec-no">07</span><h2 class="sec-title">同一轴线，两种表面</h2><span class="sec-meta mono">F FLAT / D LAYERED · §10.0</span></div>
+      <p class="sec-desc">先按信息密度与任务目标决定 F 或 D 模式，再选风格家族。切换只改表面变量，几何与字号不变。</p>
+      <div class="duo">
+        <div class="duo-card">
+          <div class="duo-head"><span>F · FLAT</span><span>文档 / 工具 / 数据密集</span></div>
+          <div class="duo-metric"><b>14,203</b><span>本周订单</span></div>
+          <div class="duo-metric"><b>+12.4%</b><span>较上周</span></div>
+          <div class="duo-metric"><b>0</b><span>装饰阴影 / 背景渐变</span></div>
+        </div>
+        <div class="duo-card layered">
+          <div class="duo-head"><span>D · LAYERED</span><span>Hero / 展台 / 品牌叙事</span></div>
+          <div class="duo-metric"><b>14,203</b><span>本周订单</span></div>
+          <div class="duo-metric"><b>+12.4%</b><span>较上周</span></div>
+          <div class="duo-metric"><b>1</b><span>每屏至多一种材质手段</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-families">
+      <div class="sec-head"><span class="sec-no">08</span><h2 class="sec-title">33 风格 · 六家族扁平索引</h2><span class="sec-meta mono">§10.2 · LOAD ONE AT A TIME</span></div>
+      <p class="sec-desc">先定 F/D 模式，再选家族；单次任务只打开一个家族文件，跨家族对比最多两个并须在任务分析中说明。</p>
+      <div class="families" id="families"></div>
+    </section>
+
+    <section class="sec reveal" id="s-craft">
+      <div class="sec-head"><span class="sec-no">09</span><h2 class="sec-title">质感精修前后对照</h2><span class="sec-meta mono">§3 / §4 / §9 / R5</span></div>
+      <div class="craft">
+        <div class="pair">
+          <div class="pair-head">SPACING &amp; NOISE</div>
+          <div class="pair-row"><div class="before">随手 26px / 14px 间距，宽度 412 / 456 / 414</div><div class="after">8pt 闭合间距，等分轨道等宽</div></div>
+          <div class="pair-row"><div class="before">发光卡片描边、彩色渐变底、框套框</div><div class="after">中性明度差分层，单主色 ≤5%</div></div>
+          <div class="pair-row"><div class="before">36px 胶囊大卡片，圆角与尺寸无关</div><div class="after">圆角随尺度递减，inner = outer − gap</div></div>
+        </div>
+        <div class="pair">
+          <div class="pair-head">SIGNS, CHARTS &amp; COPY</div>
+          <div class="pair-row"><div class="before">导航与指标塞满彩色表情字符</div><div class="after">同套系统一线性符号或几何圆点</div></div>
+          <div class="pair-row"><div class="before">高饱和粗柱、折角折线、满点标记</div><div class="after">细柱分段、单调平滑曲线、单点准星</div></div>
+          <div class="pair-row"><div class="before">「一站式智能赋能！！」与浮动数字</div><div class="after">真实业务名词与等宽对齐数值</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="s-install">
+      <div class="sec-head"><span class="sec-no">10</span><h2 class="sec-title">安装与文档入口</h2><span class="sec-meta mono">ZERO DEPENDENCIES</span></div>
+      <table>
+        <thead><tr><th>Agent</th><th>安装位置</th><th>权威指令</th></tr></thead>
+        <tbody>
+          <tr><td>Cursor</td><td><code>~/.cursor/skills/frontend-engineering/</code></td><td><code>SKILL.md</code></td></tr>
+          <tr><td>Claude Code</td><td><code>~/.claude/skills/frontend-engineering/</code></td><td><code>SKILL.md</code></td></tr>
+          <tr><td>Codex / Antigravity</td><td><code>~/.agents/skills/frontend-engineering/</code></td><td><code>SKILL.md</code></td></tr>
+          <tr><td>项目级</td><td><code>&lt;project&gt;/.agents/skills/frontend-engineering/</code></td><td><code>SKILL.md</code></td></tr>
+        </tbody>
+      </table>
+      <div class="links mono">
+        <a href="../README.md">README.md</a>
+        <a href="../SKILL.md">SKILL.md</a>
+        <a href="../design/alignment.md">alignment.md</a>
+        <a href="../design/design-styles.md">design-styles.md</a>
+        <a href="../design/charts.md">charts.md</a>
+        <a href="../design/motion.md">motion.md</a>
+        <a href="../ROADMAP.md">ROADMAP.md</a>
+      </div>
+    </section>
+
+    <div class="foot mono">
+      <span>FRONTEND ENGINEERING · MIT</span>
+      <span>A1–A5 / R1–R5 / M1–M3 / P0–P3 · F &amp; D MODES</span>
+    </div>
+  </main>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") !== "light";
+    root.setAttribute("data-theme", isDark ? "light" : "dark");
+    themeBtn.textContent = isDark ? "DARK" : "LIGHT";
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+  });
+  const modeBtn = document.getElementById("modeBtn");
+  modeBtn.addEventListener("click", () => {
+    const toD = root.getAttribute("data-mode") !== "D";
+    root.setAttribute("data-mode", toD ? "D" : "F");
+    modeBtn.textContent = toD ? "MODE D" : "MODE F";
+    modeBtn.setAttribute("aria-pressed", String(toD));
+  });
+  const axisBtn = document.getElementById("axisBtn");
+  axisBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("show-axis");
+    axisBtn.setAttribute("aria-pressed", String(on));
+  });
+
+  const labs = {
+    a1: {
+      title: "A1 · 共享边缘一致",
+      rule: "同一内容列只认一条左边界。切换「违规」观察探针是否偏离共享轴；几何容器本身不变。",
+      body: '<div class="sample-row"><span class="sample-bar"><i class="probe" style="width:72%"></i></span><span class="sample-num">0px</span></div>'
+    },
+    a2: {
+      title: "A2 · 状态零几何跳变",
+      rule: "hover / active / focus / disabled / loading 预先占位，邻近元素 bounding box 不变。",
+      body: '<div class="sample-row"><span class="sample-bar"><i class="probe" style="width:64%"></i></span><span class="sample-num">0 shift</span></div>'
+    },
+    a3: {
+      title: "A3 · 跨断点轴线一致",
+      rule: "1440 / 1024 / 768 / 390 / 320 共用同一左边界；断点只改变列数，不发明新边距。",
+      body: '<div class="sample-row"><span class="sample-bar"><i class="probe" style="width:80%"></i></span><span class="sample-num">1 axis</span></div>'
+    },
+    a4: {
+      title: "A4 · 基线与光学齐平",
+      rule: "图标与文字、标签与数值按光学基线对齐；数值列启用 tabular-nums 纵向逐位对齐。",
+      body: '<div class="sample-row num"><span class="sample-bar"><i class="probe" style="width:56%"></i></span><span class="sample-num">1,420.80</span></div>'
+    },
+    a5: {
+      title: "A5 · 动效落点保对齐",
+      rule: "过阻尼单调逼近，落点精确停在网格上；静止帧与动画稳定帧逐像素一致。",
+      body: '<div class="sample-row"><span class="sample-bar"><i class="probe" style="width:88%"></i></span><span class="sample-num">ζ ≥ 1</span></div>'
+    }
+  };
+  let bad = false;
+  const labView = document.getElementById("labView");
+  const labTitle = document.getElementById("labTitle");
+  const labRule = document.getElementById("labRule");
+  const labBody = document.getElementById("labBody");
+  function renderLab(key) {
+    const item = labs[key];
+    labTitle.textContent = item.title;
+    labRule.textContent = item.rule;
+    labBody.innerHTML = item.body + '<div style="margin-top:24px"><button class="btn" id="toggleBad" type="button" aria-pressed="false">演示违规</button></div>';
+    labView.classList.toggle("bad", bad);
+    labView.classList.remove("lab-a1","lab-a2","lab-a3","lab-a4","lab-a5");
+    if (bad) labView.classList.add("lab-" + key);
+    document.getElementById("toggleBad").addEventListener("click", () => {
+      bad = !bad;
+      renderLab(key);
+    });
+  }
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", "false"));
+      btn.setAttribute("aria-selected", "true");
+      bad = false;
+      renderLab(btn.dataset.lab);
+    });
+  });
+  renderLab("a1");
+
+  const families = [
+    { k: "A", name: "材质与深度 · 6", members: ["Claymorphism","Frutiger Aero","Y2K","Glassmorphism","Neumorphism","Skeuomorphism"], note: "受 §1 渐变白名单与 §2 每屏 1 种材质手段约束" },
+    { k: "B", name: "艺术与时代记忆 · 7", members: ["Art Deco","Bauhaus","Futurism","Maximalism","Memphis","Pixel Art","Wabi-sabi"], note: "风险：装饰压过信息层级" },
+    { k: "C", name: "字体与色彩秩序 · 8", members: ["Minimalism","Swiss Style","Dark UI","Editorial","Flat Design","High Contrast UI","Monochrome","Neo-Brutalism"], note: "高风险信息密度场景首选" },
+    { k: "D", name: "手工与叙事表达 · 3", members: ["Playful Illustration","Hand-drawn UI","Organic Design"], note: "长中文正文慎用手写体" },
+    { k: "E", name: "平台设计系统 · 4", members: ["Material Design","Fluent Design","Notion Style","Apple HIG"], note: "不可只抄圆角与阴影" },
+    { k: "F", name: "页面与业务范式 · 5", members: ["Bento Grid","SaaS Marketing Site","B2B Corporate Site","DTC E-commerce","Terminal Aesthetic"], note: "先定信息架构，再定皮肤" }
+  ];
+  const famWrap = document.getElementById("families");
+  const detail = document.createElement("div");
+  detail.className = "family-detail";
+  detail.hidden = true;
+  famWrap.appendChild(detail);
+  families.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "family";
+    b.type = "button";
+    b.setAttribute("aria-expanded", "false");
+    b.innerHTML = "<b>" + f.k + " · " + f.name + "</b><span>" + f.note + "</span>";
+    b.addEventListener("click", () => {
+      const open = detail.dataset.key === f.k && !detail.hidden;
+      famWrap.querySelectorAll(".family").forEach(x => x.setAttribute("aria-expanded", "false"));
+      if (open) { detail.hidden = true; return; }
+      b.setAttribute("aria-expanded", "true");
+      detail.dataset.key = f.k;
+      detail.hidden = false;
+      detail.innerHTML = "<h4>" + f.name + "</h4><p>" + f.note + "</p><div class='chips'>" +
+        f.members.map(m => "<span class='chip'>" + m + "</span>").join("") + "</div>";
+    });
+    famWrap.appendChild(b);
+  });
+
+  const track = document.getElementById("liveTrack");
+  const block = document.getElementById("liveBlock");
+  const readout = document.getElementById("liveReadout");
+  const overBtn = document.getElementById("playOver");
+  const bounceBtn = document.getElementById("playBounce");
+  let raf = 0;
+  function run(k, c, warn) {
+    cancelAnimationFrame(raf);
+    const dist = Math.max(64, track.clientWidth - 96);
+    block.classList.toggle("warn", warn);
+    overBtn.setAttribute("aria-pressed", String(!warn));
+    bounceBtn.setAttribute("aria-pressed", String(warn));
+    let x = 0, v = 0, max = 0, last = performance.now();
+    const dt = 1 / 120;
+    function frame(now) {
+      const elapsed = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const steps = Math.max(1, Math.round(elapsed / dt));
+      const h = elapsed / steps;
+      for (let i = 0; i < steps; i++) {
+        const a = -k * (x - 1) - c * v;
+        v += a * h;
+        x += v * h;
+        if (x > max) max = x;
+      }
+      block.style.transform = "translate3d(" + (x * dist).toFixed(2) + "px,0,0)";
+      block.textContent = (x * 100).toFixed(0) + "%";
+      const over = Math.max(0, max - 1) * 100;
+      const settled = Math.abs(x - 1) < 0.002 && Math.abs(v) < 0.02;
+      readout.innerHTML = "OVERSHOOT <b>" + over.toFixed(1) + "%</b> · " + (settled ? "SETTLED ON GRID" : "IN MOTION");
+      if (settled) {
+        block.style.transform = "translate3d(" + dist + "px,0,0)";
+        block.textContent = "100%";
+        return;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  overBtn.addEventListener("click", () => run(120, 24, false));
+  bounceBtn.addEventListener("click", () => run(180, 12, true));
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(raf);
+    block.style.transform = "translate3d(0,0,0)";
+    block.textContent = "0%";
+  });
+  run(120, 24, false);
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+</script>
+</body>
+</html>
