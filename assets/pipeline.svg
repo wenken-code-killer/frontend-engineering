@@ -1,62 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" role="img" aria-labelledby="title desc">
   <title id="title">Skill execution pipeline</title>
-  <desc id="desc">Five stages: repository facts, task classification, stage discipline, alignment and verification gates, verified completion.</desc>
+  <desc id="desc">Five equal-width stages sharing one baseline: detect, route, execute, gate, report.</desc>
   <style>
     :root {
-      --bg: #f8fafc;
-      --panel: #ffffff;
-      --line: #cbd5e1;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --teal: #0d9488;
+      --bg: #f8fafc; --panel: #ffffff; --line: #cbd5e1;
+      --ink: #0f172a; --muted: #64748b; --teal: #0d9488; --teal-soft: #ccfbf1;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f172a;
-        --panel: #111c30;
-        --line: #334155;
-        --ink: #f1f5f9;
-        --muted: #94a3b8;
-        --teal: #2dd4bf;
+        --bg: #0f172a; --panel: #142238; --line: #263751;
+        --ink: #f1f5f9; --muted: #8fa3bd; --teal: #2dd4bf; --teal-soft: #123c3a;
       }
     }
-    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .step { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; fill: var(--teal); }
-    .title { font-size: 13px; font-weight: 700; fill: var(--ink); }
-    .sub { font-size: 10px; fill: var(--muted); }
+    .no { font-size: 30px; font-weight: 700; letter-spacing: -1px; fill: var(--teal); }
+    .title { font-size: 16px; font-weight: 700; fill: var(--ink); }
+    .sub { font-size: 11px; fill: var(--muted); }
   </style>
-  <rect x="0.5" y="0.5" width="1199" height="143" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+  <rect x="0" y="0" width="1200" height="180" fill="var(--bg)"/>
   <g>
-    <rect x="48" y="32" width="192" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-    <text x="64" y="52" class="mono step">01 / DETECT</text>
-    <text x="64" y="76" class="title">Repository facts</text>
-    <text x="64" y="96" class="sub">deps · config · fingerprints</text>
+    <rect x="40"  y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="58" y="76" class="mono no">01</text>
+    <text x="58" y="106" class="title">Detect</text>
+    <text x="58" y="128" class="sub">repository facts</text>
 
-    <rect x="276" y="32" width="192" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-    <text x="292" y="52" class="mono step">02 / ROUTE</text>
-    <text x="292" y="76" class="title">Classify task</text>
-    <text x="292" y="96" class="sub">load only what is needed</text>
+    <rect x="272" y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="290" y="76" class="mono no">02</text>
+    <text x="290" y="106" class="title">Route</text>
+    <text x="290" y="128" class="sub">load only what is needed</text>
 
-    <rect x="504" y="32" width="192" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-    <text x="520" y="52" class="mono step">03 / EXECUTE</text>
-    <text x="520" y="76" class="title">Stage discipline</text>
-    <text x="520" y="96" class="sub">smallest viable change</text>
+    <rect x="504" y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="522" y="76" class="mono no">03</text>
+    <text x="522" y="106" class="title">Execute</text>
+    <text x="522" y="128" class="sub">smallest viable change</text>
 
-    <rect x="732" y="32" width="192" height="80" rx="6" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.5"/>
-    <text x="748" y="52" class="mono step">04 / GATE</text>
-    <text x="748" y="76" class="title">Alignment + verify</text>
-    <text x="748" y="96" class="sub">A1–A5 · R1 · evidence</text>
+    <rect x="736" y="36" width="200" height="108" rx="6" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="754" y="76" class="mono no">04</text>
+    <text x="754" y="106" class="title">Gate</text>
+    <text x="754" y="128" class="sub">A1–A5 · evidence</text>
 
-    <rect x="960" y="32" width="192" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-    <text x="976" y="52" class="mono step">05 / REPORT</text>
-    <text x="976" y="76" class="title">Verified completion</text>
-    <text x="976" y="96" class="sub">blast radius · proof</text>
+    <rect x="968" y="36" width="200" height="108" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="986" y="76" class="mono no">05</text>
+    <text x="986" y="106" class="title">Report</text>
+    <text x="986" y="128" class="sub">blast radius · proof</text>
   </g>
-  <g stroke="var(--teal)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M244 72 H268 M261 66 L268 72 L261 78"/>
-    <path d="M472 72 H496 M489 66 L496 72 L489 78"/>
-    <path d="M700 72 H724 M717 66 L724 72 L717 78"/>
-    <path d="M928 72 H952 M945 66 L952 72 L945 78"/>
+  <g stroke="var(--teal)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M246 90 H264 M257 83 L265 90 L257 97"/>
+    <path d="M478 90 H496 M489 83 L497 90 L489 97"/>
+    <path d="M710 90 H728 M721 83 L729 90 L721 97"/>
+    <path d="M942 90 H960 M953 83 L961 90 L953 97"/>
   </g>
 </svg>
