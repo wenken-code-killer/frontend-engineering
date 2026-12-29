@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}.mono{font-family:var(--mono);font-variant-
 .gpu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .app{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}
 .sidebar{background:var(--side);border-right:1px solid var(--line-soft);padding:24px 16px;display:flex;flex-direction:column;gap:34px}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--lime);color:#17200c;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 24px rgba(196,240,106,.16)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--lime);color:#17200c;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 24px rgba(196,240,106,.16)}.brand-logo{width:30px;height:30px;border-radius:9px;object-fit:cover;box-shadow:0 0 24px rgba(196,240,106,.16)}
 .brand-name{font-size:13px;font-weight:700;letter-spacing:.01em}.brand-sub{font:10px var(--mono);color:var(--muted);letter-spacing:.1em;margin-top:2px}
 .workspace{margin:0 8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;align-items:center;gap:10px}
 .workspace-icon{width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:700}
@@ -113,7 +113,7 @@ h1{font-size:26px;letter-spacing:-.045em;line-height:1.2;margin:9px 0 7px;font-w
 <body>
 <div class="app">
 <aside class="sidebar" aria-label="主导航">
-  <div class="brand"><div class="brand-mark">⌁</div><div><div class="brand-name">NORTHSTAR <span style="color:var(--lime)">/</span> OPS</div><div class="brand-sub">COMPUTE CONTROL</div></div></div>
+  <div class="brand"><img class="brand-logo" src="../assets/logo.jpg" alt="Frontend Engineering logo"><div><div class="brand-name">NORTHSTAR <span style="color:var(--lime)">/</span> OPS</div><div class="brand-sub">COMPUTE CONTROL</div></div></div>
   <div class="workspace"><div class="workspace-icon">N</div><div><div class="workspace-label">工作空间</div><div class="workspace-name">Northstar Research</div></div><span style="margin-left:auto;color:var(--dim)">⌄</span></div>
   <div><div class="nav-label">WORKSPACE</div><nav class="nav">
     <a class="active" href="#overview"><span class="nav-icon">◫</span>总览</a>

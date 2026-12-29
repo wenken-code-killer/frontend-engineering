@@ -3,6 +3,10 @@
 > **English** · [中文](#中文)
 
 <p align="center">
+  <img src="assets/logo.jpg" alt="Frontend Engineering logo — fox mascot" width="220">
+</p>
+
+<p align="center">
   <img src="assets/hero.svg" alt="Visual alignment gate: before and after" width="100%">
 </p>
 
@@ -353,6 +357,10 @@ production environment is a judgement only you can make.
 # 中文
 
 > [English](#frontend-engineering-skill) · **中文**
+
+<p align="center">
+  <img src="assets/logo.jpg" alt="Frontend Engineering logo — fox mascot" width="220">
+</p>
 
 <p align="center">
   <img src="assets/hero.svg" alt="视觉对齐门禁：前后对照" width="100%">

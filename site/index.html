@@ -69,6 +69,7 @@
 
   .top { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+  .brand img { display: block; width: 30px; height: 30px; border-radius: 7px; object-fit: cover; }
   .brand i { display: block; width: 8px; height: 8px; background: var(--accent); }
   .brand span { color: var(--muted); font-weight: 500; letter-spacing: .03em; }
   .tools { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -258,7 +259,7 @@
 <div class="shell">
   <div class="axis" aria-hidden="true"></div>
   <header class="top">
-    <div class="brand"><i></i>FRONTEND ENGINEERING <span data-i18n="brandSub">· visual alignment by default</span></div>
+    <div class="brand"><img src="../assets/logo.jpg" alt="Frontend Engineering logo">FRONTEND ENGINEERING <span data-i18n="brandSub">· visual alignment by default</span></div>
     <div class="tools">
       <button class="btn" id="themeBtn" type="button" aria-pressed="false">LIGHT</button>
       <button class="btn" id="modeBtn" type="button" aria-pressed="false">MODE F</button>
