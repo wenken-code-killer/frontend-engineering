@@ -22,6 +22,11 @@
 <h3 align="center">Engineering discipline first. Visual alignment by default.</h3>
 
 <p align="center">
+  <a href="https://wenken-code-killer.github.io/frontend-engineering/"><strong>🌐 Open the live showcase</strong></a> · <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><strong>Dashboard demo</strong></a><br>
+  在线展示页（中英双语 · 含算力调度仪表台演示）——无需克隆仓库，直接在浏览器体验对齐实验室与过阻尼动效。
+</p>
+
+<p align="center">
   A frontend engineering methodology for AI coding agents — enforcing how an agent
   detects a repository, changes code, verifies results, and aligns pixels.<br>
   <strong>No bundled framework knowledge</strong>: facts always come from the repository's
@@ -378,6 +383,11 @@ production environment is a judgement only you can make.
 </p>
 
 <h3 align="center">工程纪律先行，视觉对齐默认生效。</h3>
+
+<p align="center">
+  <a href="https://wenken-code-killer.github.io/frontend-engineering/"><strong>🌐 打开在线展示页</strong></a> · <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><strong>仪表台演示</strong></a><br>
+  Live showcase（bilingual · with compute-dispatch dashboard demo）— no clone needed; try the alignment lab and overdamped motion right in your browser.
+</p>
 
 <p align="center">
   <strong>给 AI 编码 Agent 的前端工程方法论。</strong> 约束 Agent 怎么识别仓库、怎么改代码、怎么验证结果、怎么把像素对齐。<br>
