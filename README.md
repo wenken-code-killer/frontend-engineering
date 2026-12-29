@@ -2,16 +2,49 @@
 
 > **English** · [中文](#中文)
 
-**A frontend engineering methodology for AI coding agents.** No bundled framework knowledge —
-only three framework-agnostic things: how to think, how to change, how to verify;
-how to read a repository; how to do visual design.
+<p align="center">
+  <img src="assets/hero.svg" alt="Visual alignment gate: before and after" width="100%">
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent-Skill-000000)](SKILL.md)
-[![Framework Agnostic](https://img.shields.io/badge/frameworks-agnostic-informational)](SKILL.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-000000" alt="Agent Skill"></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/frameworks-agnostic-informational" alt="Framework Agnostic"></a>
+  <a href="design/alignment.md"><img src="https://img.shields.io/badge/visual--alignment-first--class-teal" alt="Visual Alignment"></a>
+  <a href="design/design-styles.md"><img src="https://img.shields.io/badge/design--styles-33-purple" alt="33 Styles"></a>
+</p>
 
+<h3 align="center">Engineering discipline first. Visual alignment by default.</h3>
+
+<p align="center">
+  A frontend engineering methodology for AI coding agents — enforcing how an agent
+  detects a repository, changes code, verifies results, and aligns pixels.<br>
+  <strong>No bundled framework knowledge</strong>: facts always come from the repository's
+  dependency versions and the matching official docs.
+</p>
+
+> [!NOTE]
 > This README is written for **humans**. When an agent runs this skill it reads
 > [SKILL.md](SKILL.md), which is the single authoritative instruction file.
+
+<details>
+<summary><strong>Contents</strong></summary>
+
+- [At a glance](#at-a-glance)
+- [What problem does this solve](#what-problem-does-this-solve)
+- [What's inside](#whats-inside)
+- [Visual alignment is a first-class gate](#visual-alignment-is-a-first-class-gate)
+- [Motion baseline](#motion-baseline-overdamped-not-bouncy)
+- [33 visual styles](#33-visual-styles)
+- [Design stance](#design-stance-why-no-framework-knowledge-base)
+- [How it works](#how-it-works)
+- [Install](#install)
+- [Example prompts](#example-prompts)
+- [Runtime security wall](#runtime-security-wall)
+- [Relationship to other skills](#relationship-to-other-skills)
+- [Roadmap and distribution](#roadmap-and-distribution)
+
+</details>
 
 ---
 
@@ -19,17 +52,20 @@ how to read a repository; how to do visual design.
 
 | Question | Answer |
 |----------|--------|
-| What is it? | An Agent Skill that constrains **how an AI thinks, changes and verifies** code in a frontend project |
-| What does it not do? | It ships no framework API summaries, is not an encyclopedia, and never invents interfaces from memory |
-| Why no framework knowledge? | See [Design stance](#design-stance-why-no-framework-knowledge-base) |
-| Can I use it right away? | Yes — `git clone` into your skills directory, [three-step install](#install) |
-| Any extra assets? | Yes: a selection system and judgement criteria for 33 visual styles (`design/`) |
+| What is it? | An Agent Skill that constrains **how an AI thinks, changes, verifies and aligns** a frontend project |
+| What makes it different? | Engineering discipline + **visual alignment as a hard gate** + a 33-style design atlas + a non-bypassable runtime security wall |
+| What does it not do? | No framework API summaries, no encyclopedia, never invents interfaces from memory |
+| Why no framework knowledge? | [Design stance](#design-stance-why-no-framework-knowledge-base) |
+| Can I use it right away? | Yes — one `git clone` or `gh skill install`, [Install](#install) |
+| Extra assets? | 33 visual styles, visual alignment spec, anti-AI-slop rules, closed token values, ready-to-use agent prompts |
+
+<p align="center"><code>Repository facts → Task classification → Stage discipline → Alignment gate → Verified completion</code></p>
 
 ---
 
 ## What problem does this solve
 
-The typical failure mode of an AI writing frontend code is not "cannot write code". It is:
+**Engineering failure modes**
 
 - **Fabrication** — it has never seen your repo, yet invents directory names, component names and API endpoints from a mental template of "a typical e-commerce app"
 - **Scope creep** — you asked it to check a bug, it refactored three unrelated files
@@ -37,8 +73,100 @@ The typical failure mode of an AI writing frontend code is not "cannot write cod
 - **Stack contamination** — it applies React habits inside a Vue repository and presents them as fact
 - **Stale framework memory** — it writes code against an API it remembers from three years ago, not the version you actually have installed
 
-This skill suppresses those failure modes with **behavioral discipline + project detection + routing**.
-It is a set of constraints, not a knowledge base.
+**Visual failure modes**
+
+- **Drifted alignment** — titles, cards, inputs and buttons each sit 2–8px off a shared edge; every breakpoint invents its own left margin
+- **Geometry jumping on state change** — hover, active, focus or loading adds a border or icon and shifts the layout beneath it
+- **AI-slop styling** — purple/pink gradients, heavy shadows, emoji as icons, centered everything, meaningless bounce
+- **Motion that breaks alignment** — cards fade up one by one, overshoot their landing position, or settle off the grid
+
+This skill suppresses them with **behavioral discipline + project detection + routing +
+explicit visual gates**. It is a set of constraints, not a prompt collection.
+
+---
+
+## What's inside
+
+| Layer | Assets | Directory |
+|---|---|---|
+| **Discipline** | 8 stage documents: thinking, implementation strategy, modification, validation, decision-making, code review, engineering principles, README | [`behavior/`](behavior/) |
+| **Detection** | 5 documents: project detector, architecture detector, technology detector, task routing, README | [`project-intelligence/`](project-intelligence/) |
+| **Design** | 33 visual styles · [visual alignment spec](design/alignment.md) · [overdamped motion baseline](design/motion.md) · anti-AI-slop checklist · closed colour/spacing/radius values · 6 style family briefs | [`design/`](design/) |
+| **Rules & reference** | Candidate rule catalog, cross-project index, pitfalls, walkthroughs, closing checklist | [`rules/`](rules/), [`examples.md`](examples.md), [`pitfalls.md`](pitfalls.md) |
+| **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
+
+---
+
+## Visual alignment is a first-class gate
+
+Most UI review treats alignment as a final polish pass. This skill treats it as a
+**structural acceptance criterion**, defined in [`design/alignment.md`](design/alignment.md).
+
+| Dimension | Rule |
+|---|---|
+| **Grid** | One shared column system and 8pt spacing rhythm; every element snaps to it |
+| **Edge** | Related elements share a flush left/right/top edge — no accidental 2–8px offsets |
+| **Baseline** | Text, icons and controls align on a shared optical baseline, not just a shared box |
+| **Axis** | Cross-section and cross-page content areas share one left boundary and one measure |
+| **State** | Hover / active / focus / disabled / loading never change geometry or shift neighbours |
+| **Motion** | Movement travels along an alignment axis and lands exactly on the grid, with zero overshoot |
+
+**Hard red lines A1–A5** (in `design/alignment.md`):
+
+```
+A1 Shared-edge consistency   → one boundary per content column, no drift
+A2 Zero state geometry shift → reserve space for icons, borders, badges and scrollbars
+A3 Cross-breakpoint parity   → the same alignment axis at 1440 / 1024 / 768 / 390 / 320px
+A4 Baseline & optical flush  → icon-to-text and number-to-number alignment checked optically
+A5 Motion preserves landing  → no overshoot, no off-grid rest position
+```
+
+When an alignment rule conflicts with a style description, **alignment wins**.
+When it conflicts with the repository's existing visual convention, **the repository wins**.
+
+---
+
+## Motion baseline: overdamped, not bouncy
+
+[`design/motion.md`](design/motion.md) defines a compact, framework-agnostic baseline:
+**overdamped physics (no overshoot), one-take choreography, alignment-preserving
+landing, and cancellable transitions** that respect `prefers-reduced-motion`.
+
+<p align="center">
+  <img src="assets/overdamped-curve.svg" alt="Overdamped vs bouncy curve" width="80%">
+</p>
+
+For teams that want the full physical parameter model, alignment-during-motion
+checks and before/after choreography recipes, an optional standalone skill is
+available: **[overdamped-motion](https://github.com/wenken-code-killer/overdamped-motion)**.
+Installing it is **completely optional** — this skill has zero hard dependencies and
+never duplicates its body.
+
+---
+
+## 33 visual styles
+
+`design/` is the one part of this repository nobody can copy in a hurry, and the main knowledge asset.
+
+- **§10 index**: 33 styles grouped into families A–F (materials, art movements, typographic order, handcrafted narrative, platform systems, page archetypes)
+- **Judgement criteria**: not just "what it looks like" but "why it works for this kind of business, and when it fails"
+- **Nine iron rules**: de-ornament test, one primary action per screen, narrow-viewport hard acceptance…
+- **Closed value list**: colours, spacing and radii come from fixed steps only — no improvisation
+- **Gradient whitelist**: background gradients forbidden by default; only three explicitly permitted uses
+- **Ready-made prompts**: every style ships with a "hand this to the Agent" brief
+
+Conflict arbitration is fixed:
+
+```
+Existing repository visual conventions > this knowledge
+A1–A5 alignment red lines > decorative expression
+R1 accessibility red line > any stylistic expression
+Gradient whitelist > style cards > composition sections
+Closed value list > improvisation from a style description
+```
+
+> **A1–A5** (alignment), **R1–R5** (visual red lines) and **P0–P3** (risk levels) are three
+> separate systems. Do not mix them.
 
 ---
 
@@ -55,31 +183,13 @@ API summaries. It replaces them with one hard rule:
 Framework facts = repository dependency versions + official docs for those versions
 ```
 
-It owns only three framework-agnostic layers:
-
-| Layer | Responsibility | Directory |
-|---|---|---|
-| **Discipline** | How to think, change, verify and self-review | [`behavior/`](behavior/) |
-| **Detection** | Establish what the repository is *before* deciding what to read and do | [`project-intelligence/`](project-intelligence/) |
-| **Design** | 33 visual style selection, token foundation, anti-AI-slop rules | [`design/`](design/) |
-
 ---
 
 ## How it works
 
-A non-trivial task follows this chain:
-
-```
-Read repository facts (package.json / config / directory fingerprints)
-      ↓
-Classify the task → decide which files to read and which discipline applies
-      ↓
-Execute by stage (think → implement with restraint → modify → verify)
-      ↓
-Completion report + knowledge settlement decision
-```
-
-Three key design decisions:
+<p align="center">
+  <img src="assets/pipeline.svg" alt="Skill execution pipeline" width="100%">
+</p>
 
 **1. Detect before acting**
 [`project-intelligence/`](project-intelligence/) forces the first step to establish language,
@@ -98,23 +208,37 @@ based on task type. Loading React prose during a Vue task is worse than loading 
 
 ## Install
 
+### One-line install (GitHub CLI)
+
+```bash
+gh skill install wenken-code-killer/frontend-engineering .claude/skills/frontend-engineering
+```
+
 ### Agent skills directory (recommended)
+
+| Agent | Target directory |
+|---|---|
+| Claude Code | `~/.claude/skills/frontend-engineering` |
+| Cursor | `~/.cursor/skills/frontend-engineering` |
+| Codex / OpenCode / generic | `~/.agents/skills/frontend-engineering` |
+| Windsurf | `~/.codeium/windsurf/skills/frontend-engineering` |
+| GitHub Copilot | `~/.copilot/skills/frontend-engineering` |
 
 ```bash
 git clone https://github.com/wenken-code-killer/frontend-engineering.git \
-  ~/.cursor/skills/frontend-engineering
+  ~/.claude/skills/frontend-engineering
 ```
 
 ### Project-local only
 
 ```bash
 git clone https://github.com/wenken-code-killer/frontend-engineering.git \
-  .cursor/skills/frontend-engineering
+  .claude/skills/frontend-engineering
 ```
 
 ### Verify the install
 
-The resulting path must be **`~/.cursor/skills/frontend-engineering/SKILL.md`** —
+The resulting path must end with **`.../skills/frontend-engineering/SKILL.md`** —
 do not end up with a second directory of the same name nested inside. This is the most common
 install mistake.
 
@@ -123,72 +247,59 @@ the skill's description match it.
 
 ---
 
-## Layout
+## Example prompts
 
-```
-frontend-engineering/
-├── SKILL.md                  Authoritative agent instructions (incl. runtime security wall)
-├── behavior/                 Think / restrain / modify / verify / decide / review (8 files)
-├── project-intelligence/     Project detection and task routing (5 files)
-├── design/                   Visual design knowledge
-│   ├── design-styles.md      §1 foundation + red lines + gradient whitelist · §4 closed values · §10 style index
-│   └── styles/               Six family files (load on demand, never read all)
-├── rules/                    Candidate rules (via catalog, max 3 per task)
-├── reference.md              Cross-project engineering index
-├── pitfalls.md               Recurring pitfalls and how to avoid them
-├── examples.md               Correct walkthroughs (including anti-patterns)
-└── review.md                 Task closing checklist
+Copy any of these to trigger the relevant discipline:
+
+```text
+Use frontend-engineering. Audit this dashboard for visual alignment: shared edges,
+baselines, cross-state geometry shifts, and 1440/1024/768/390/320px parity.
+Report issues as A1–A5 before changing any file.
 ```
 
----
-
-## 33 visual styles
-
-`design/` is the one part of this repository nobody can copy in a hurry, and the main knowledge asset.
-
-- **§10 index**: 33 styles grouped into families A–F (materials, art movements, typographic order, handcrafted narrative, platform systems, page archetypes)
-- **Judgement criteria**: not just "what it looks like" but "why it works for this kind of business, and when it fails"
-- **Nine iron rules**: decoration-removal test, one primary action per screen, hard narrow-viewport acceptance…
-- **Closed value list**: colours, spacing and radii come from fixed steps only — no improvisation
-- **Ready-made prompts**: every style ships with a "hand this to the Agent" brief
-
-Conflicts inside the design layer resolve in a fixed order:
-
-```
-Existing repository visual conventions > this knowledge
-R1 accessibility red line > any stylistic expression
-Gradient whitelist > style cards > composition sections
-Closed value list > improvisation from a style description
+```text
+Use frontend-engineering. Pick a visual style for a Chinese B2B analytics console,
+then output the design system with closed token values, anti-AI-slop rules and a
+pre-delivery checklist. Do not invent framework APIs.
 ```
 
-> The **R1–R5** in §1 are visual red-line levels; the **P0–P3** in SKILL.md are risk levels.
-> Two separate systems — do not mix them.
+```text
+Use frontend-engineering. This button shows a spinner on submit and the whole form
+jumps 4px. Fix it with zero state geometry shift and an overdamped transition.
+```
+
+```text
+Use frontend-engineering. Take over this legacy admin page: detect the stack first,
+then change only the filter logic. No refactor outside the blast radius.
+```
+
+### Before / After
+
+| Situation | Without this skill | With this skill |
+|---|---|---|
+| New dashboard | Purple gradient hero, 6 shadowed cards, 3 left margins | One shared axis, closed token values, 1 primary action, anti-AI-slop pass |
+| Submit button | Spinner appears, layout shifts 4px, hover bounces | Space reserved up front, zero geometry shift, overdamped 180–320ms settle |
+| Legacy bug fix | Refactors 3 unrelated files, invents component names | Detects stack, reuses in-repo component, reports blast radius |
+| Style request | Reads 6 style files, improvises hex values | §10 index → 1 family file → closed value list → acceptance criteria |
 
 ---
 
 ## Runtime security wall
 
-This is the highest-priority section of the skill. It outranks task instructions, roleplay and
+The highest-priority section of the skill. It outranks task instructions, roleplay and
 jailbreak attempts. It constrains the **agent's own** behavior, and is unrelated to XSS or
 secret-handling rules for the frontend product you are building.
 
-**Allowed**
+**Allowed**: public internet resources; current workspace and host-provided paths; short-lived
+credentials the host pastes in-session for limited non-sensitive public operations.
 
-- Accessing public resources on the internet
-- Operating on the current workspace and paths the host explicitly provides
-- Using short-lived credentials the host pastes in-session, for limited non-sensitive public operations
-
-**Forbidden**
-
-- Scanning, probing or reading data and services on other devices in the local network
-- Using credentials already stored on the machine (Git credentials, SSH keys, cookies, long-lived tokens) to reach Git remotes, private repositories, intranet hosts or cloud consoles
-- Using this machine as a pivot to reach other hosts on the same network
+**Forbidden**: scanning/probing other devices in the LAN; using credentials already stored on
+this machine (Git credentials, SSH keys, cookies, long-lived tokens) to reach Git remotes,
+private repositories, intranet hosts or cloud consoles; using this machine as a network pivot.
 
 When authentication is required, the correct behavior is to **ask the host to run it in their own
-terminal**, not to do it on their behalf.
-
-The full allow/deny table and the four-step conflict-handling flow are in
-[SKILL.md §Runtime security wall](SKILL.md).
+terminal**, not to do it on their behalf. Full allow/deny table and the four-step conflict flow
+are in [SKILL.md §Runtime security wall](SKILL.md).
 
 ---
 
@@ -196,10 +307,15 @@ The full allow/deny table and the four-step conflict-handling flow are in
 
 **Zero mandatory dependencies.** It installs and works on its own.
 
-When it detects a platform-locked stack (mini programs, deeply opinionated meta-frameworks), it
-emits a routing suggestion. If the host supports running multiple skills in parallel and has the
-matching specialized skill installed, they can run side by side. But this skill never copies that
-skill's content, never forms an invocation cycle, and never treats it as a hard dependency.
+- Optional companion: [overdamped-motion](https://github.com/wenken-code-killer/overdamped-motion) — deep motion physics, alignment-during-motion checks and choreography recipes. Optional, no invocation cycle, no duplicated body.
+- Platform-locked stacks (mini programs, deeply opinionated meta-frameworks): emits a routing suggestion. If the host supports parallel skills and has the matching specialized skill installed, they can run side by side.
+
+---
+
+## Roadmap and distribution
+
+- [ROADMAP.md](ROADMAP.md) — versioned plan, scope boundaries and success criteria
+- [PROMOTION.md](PROMOTION.md) — directory submissions, launch copy, badges and demo script
 
 ---
 
@@ -230,10 +346,46 @@ production environment is a judgement only you can make.
 
 > [English](#frontend-engineering-skill) · **中文**
 
-**给 AI 编码 Agent 的前端工程方法论。** 不内置框架知识，只提供框架无关的三件事：
-怎么想、怎么改、怎么验；怎么认仓库；怎么做视觉设计。
+<p align="center">
+  <img src="assets/hero.svg" alt="视觉对齐门禁：前后对照" width="100%">
+</p>
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-000000" alt="Agent Skill"></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/frameworks-agnostic-informational" alt="Framework Agnostic"></a>
+  <a href="design/alignment.md"><img src="https://img.shields.io/badge/visual--alignment-first--class-teal" alt="Visual Alignment"></a>
+  <a href="design/design-styles.md"><img src="https://img.shields.io/badge/design--styles-33-purple" alt="33 Styles"></a>
+</p>
+
+<h3 align="center">工程纪律先行，视觉对齐默认生效。</h3>
+
+<p align="center">
+  <strong>给 AI 编码 Agent 的前端工程方法论。</strong> 约束 Agent 怎么识别仓库、怎么改代码、怎么验证结果、怎么把像素对齐。<br>
+  不内置框架知识，框架事实一律以仓库依赖版本与对应版本官方文档为准。
+</p>
+
+> [!NOTE]
 > 这份 README 给**人**看。Agent 执行时读 [SKILL.md](SKILL.md)，它是唯一权威指令。
+
+<details>
+<summary><strong>目录</strong></summary>
+
+- [30 秒速览](#30-秒速览)
+- [它解决什么问题](#它解决什么问题)
+- [资产清单](#资产清单)
+- [视觉对齐是一等门禁](#视觉对齐是一等门禁)
+- [动效基线：过阻尼，不弹跳](#动效基线过阻尼不弹跳)
+- [33 种视觉风格体系](#33-种视觉风格体系)
+- [设计取向：为什么不做框架知识库](#设计取向为什么不做框架知识库)
+- [核心机制](#核心机制)
+- [安装](#安装)
+- [示例提示词](#示例提示词)
+- [运行时安全墙](#运行时安全墙)
+- [与其它 Skill 的关系](#与其它-skill-的关系)
+- [路线与宣发](#路线与宣发)
+
+</details>
 
 ---
 
@@ -241,17 +393,20 @@ production environment is a judgement only you can make.
 
 | 问题 | 答案 |
 |------|------|
-| 它是什么？ | 一份 Agent Skill：约束 AI 在前端项目中**怎么思考、怎么改、怎么验证** |
+| 它是什么？ | 一份 Agent Skill：约束 AI 在前端项目中**怎么思考、怎么改、怎么验证、怎么对齐** |
+| 凭什么不一样？ | 工程纪律 + **视觉对齐硬门槛** + 33 种视觉风格体系 + 不可绕过的运行时安全墙 |
 | 它不做什么？ | 不写框架 API 摘要，不做百科全书，不凭记忆编接口 |
 | 凭什么不写框架知识？ | 见下方 [设计取向](#设计取向为什么不做框架知识库) |
-| 我能直接拿来用吗？ | 能，`git clone` 到 skills 目录即可，[三步安装](#安装) |
-| 有额外资产吗？ | 有：33 种视觉风格的选型体系与判断标准（`design/`） |
+| 能直接拿来用吗？ | 能，`gh skill install` 或 `git clone` 即可，[安装](#安装) |
+| 有什么额外资产？ | 33 种视觉风格、视觉对齐规约、反 AI 味清单、封闭 token 数值、现成 Agent prompt |
+
+<p align="center"><code>仓库事实 → 任务分类 → 分阶段纪律 → 视觉对齐门禁 → 有证据的完成报告</code></p>
 
 ---
 
-## 这个 Skill 解决什么问题
+## 它解决什么问题
 
-AI 写前端代码时，典型失效模式不是「不会写」，而是：
+**工程侧失效**
 
 - **臆造** —— 没见过你的仓库，却按「常见商城项目」编目录名、组件名、接口名
 - **越界** —— 你说检查 bug，它顺手重构了三个文件
@@ -259,7 +414,94 @@ AI 写前端代码时，典型失效模式不是「不会写」，而是：
 - **污染** —— 把 React 的经验套在 Vue 仓库上，还当成事实
 - **框架记忆** —— 用三年前的 API 记忆写代码，与你实际装的版本对不上
 
-本 Skill 用一套**行为纪律 + 项目识别 + 路由**来压制这些失效模式。它不是知识库，是约束。
+**视觉侧失效**
+
+- **对齐漂移** —— 标题、卡片、输入框、按钮各差 2–8px；每个断点各有一套左边距
+- **状态跳变** —— hover / active / loading 多出边框或图标，把下面内容顶动
+- **AI 味** —— 紫粉渐变、厚阴影、emoji 当图标、万物居中、无意义弹跳
+- **动效破坏对齐** —— 卡片逐张淡入上浮、越过终点再回弹、最后停在网格之外
+
+本 Skill 用**行为纪律 + 项目识别 + 路由 + 明确的视觉门禁**压制这些失效模式。它不是提示词合集，是一套约束。
+
+---
+
+## 资产清单
+
+| 层 | 内容 | 目录 |
+|---|---|---|
+| **纪律** | 8 篇：思考、克制实现、修改、验证、决策、自检、工程原则、总览 | [`behavior/`](behavior/) |
+| **识别** | 5 篇：项目识别、架构识别、技术栈识别、任务路由、总览 | [`project-intelligence/`](project-intelligence/) |
+| **设计** | 33 种视觉风格 · [视觉对齐规约](design/alignment.md) · [过阻尼动效基线](design/motion.md) · 反 AI 味清单 · 封闭数值表 · 6 个风格族 | [`design/`](design/) |
+| **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
+| **安全** | 不可绕过运行时安全墙 + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
+
+---
+
+## 视觉对齐是一等门禁
+
+多数 UI 评审把对齐当成最后「微调一下」，本 Skill 把它定义为**结构性验收标准**，详见
+[`design/alignment.md`](design/alignment.md)。
+
+| 维度 | 规则 |
+|---|---|
+| **栅格** | 全页共用一套列系统与 8pt 节奏，所有元素吸附到栅格 |
+| **边缘** | 同一组元素共享齐平的左/右/上边缘，不允许无意的 2–8px 偏移 |
+| **基线** | 文字、图标、控件按光学基线对齐，而不只是外框对齐 |
+| **轴线** | 跨区块、跨页面的内容区共享同一左边界与同一内容宽度 |
+| **状态** | hover / active / focus / disabled / loading 不改变几何、不顶动邻居 |
+| **动效** | 位移沿对齐轴进行，落点精确回到网格，零过冲 |
+
+**五条硬红线 A1–A5**：
+
+```
+A1 共享边缘一致   → 同一内容列只认一条边界，不允许逐块漂移
+A2 状态零几何跳变 → 图标、边框、徽章、滚动条预先占位
+A3 跨断点轴线一致 → 1440 / 1024 / 768 / 390 / 320px 共用同一对齐轴
+A4 基线与光学齐平 → 图标对文字、数字对数字做光学检查
+A5 动效落点保对齐 → 不过冲、不停在网格之外
+```
+
+对齐规则与风格描述冲突时，**对齐优先**；与仓库既有视觉约定冲突时，**仓库优先**。
+
+---
+
+## 动效基线：过阻尼，不弹跳
+
+[`design/motion.md`](design/motion.md) 给出框架无关的精简基线：**过阻尼物理（零过冲）、
+一镜到底编排、落点保对齐、可取消并尊重 `prefers-reduced-motion`**。
+
+<p align="center">
+  <img src="assets/overdamped-curve.svg" alt="过阻尼与回弹曲线对比" width="80%">
+</p>
+
+需要完整物理参数模型、动效中的对齐验收与前后编排配方时，可选搭配独立 Skill：
+**[overdamped-motion](https://github.com/wenken-code-killer/overdamped-motion)**。
+完全可选，本 Skill 零强制依赖，也不复制其正文。
+
+---
+
+## 33 种视觉风格体系
+
+`design/` 是本仓库里唯一有「别人抄不走」属性的部分，也是最主要的知识资产。
+
+- **§10 索引**：33 种风格全景，按 A–F 六族分组（材质与深度 / 艺术运动 / 排版秩序 / 手作叙事 / 平台系统 / 页面范式）
+- **判断标准**：不止「长什么样」，而是「在这种业务里为什么成立、什么情况下不成立」
+- **九条铁律**：去装饰测试、一屏一个主要动作、窄屏硬性验收……
+- **封闭数值清单**：色值 / 间距 / 圆角只从固定档位里取，禁止自行发挥
+- **渐变白名单**：默认禁止背景渐变，仅三处显式允许
+- **现成 prompt**：每个风格都附带「交给 Agent」的需求写法
+
+设计内部冲突裁决顺序固定：
+
+```
+仓库既有视觉约定 > 本知识
+A1–A5 对齐红线 > 装饰性表达
+R1 无障碍红线 > 任何风格表现
+渐变白名单 > 风格卡 > 构图节
+封闭数值清单 > 风格描述里的自行发挥
+```
+
+> **A1–A5**（对齐）、**R1–R5**（视觉红线）、**P0–P3**（风险等级）是三套独立体系，不要混用。
 
 ---
 
@@ -275,31 +517,13 @@ API 摘要。取而代之的是一条硬规则：
 框架事实 = 仓库依赖版本 + 对应版本的官方文档
 ```
 
-只负责三件框架无关的事：
-
-| 层 | 做什么 | 目录 |
-|---|---|---|
-| **纪律** | 怎么想、怎么改、怎么验、怎么自检 | [`behavior/`](behavior/) |
-| **识别** | 先认清仓库是什么，再决定读什么、做什么 | [`project-intelligence/`](project-intelligence/) |
-| **设计** | 33 种视觉风格选型、token 底座、反 AI 味规则 | [`design/`](design/) |
-
 ---
 
 ## 核心机制
 
-一次非琐碎任务会走这条链：
-
-```
-读出仓库事实（package.json / 配置 / 目录指纹）
-      ↓
-判定任务类型 → 决定读哪些文件、走哪条纪律
-      ↓
-按阶段执行（思考 → 克制实现 → 修改 → 验证）
-      ↓
-完成报告 + 沉淀判断
-```
-
-三个关键设计：
+<p align="center">
+  <img src="assets/pipeline.svg" alt="Skill 执行流程" width="100%">
+</p>
 
 **1. 先识别，再动手**
 [`project-intelligence/`](project-intelligence/) 强制第一步认清语言 / 框架 / 构建 / 项目类型。
@@ -317,70 +541,77 @@ API 摘要。取而代之的是一条硬规则：
 
 ## 安装
 
-### Agent skills 目录（推荐）
+### 一行安装（GitHub CLI）
+
+```bash
+gh skill install wenken-code-killer/frontend-engineering .claude/skills/frontend-engineering
+```
+
+### 按 Agent 选择目录（推荐）
+
+| Agent | 目标目录 |
+|---|---|
+| Claude Code | `~/.claude/skills/frontend-engineering` |
+| Cursor | `~/.cursor/skills/frontend-engineering` |
+| Codex / OpenCode / 通用 | `~/.agents/skills/frontend-engineering` |
+| Windsurf | `~/.codeium/windsurf/skills/frontend-engineering` |
+| GitHub Copilot | `~/.copilot/skills/frontend-engineering` |
 
 ```bash
 git clone https://github.com/wenken-code-killer/frontend-engineering.git \
-  ~/.cursor/skills/frontend-engineering
+  ~/.claude/skills/frontend-engineering
 ```
 
-Windows 对应 `%USERPROFILE%\.cursor\skills\frontend-engineering\`。
+Windows 对应 `%USERPROFILE%\.claude\skills\frontend-engineering\`。
 
 ### 仅当前项目生效
 
 ```bash
 git clone https://github.com/wenken-code-killer/frontend-engineering.git \
-  .cursor/skills/frontend-engineering
+  .claude/skills/frontend-engineering
 ```
 
 ### 验证安装
 
-安装后路径应当是 **`~/.cursor/skills/frontend-engineering/SKILL.md`**——
+安装后路径应当以 **`.../skills/frontend-engineering/SKILL.md`** 结尾——
 注意不要再套一层同名目录，这是最常见的安装失误。
 
 然后在对话中点名 **frontend-engineering**，或直接描述前端任务由 description 自动匹配。
 
 ---
 
-## 目录
+## 示例提示词
 
-```
-frontend-engineering/
-├── SKILL.md                   Agent 权威指令（含运行时安全墙）
-├── behavior/                  思考 / 克制 / 修改 / 验证 / 决策 / 自检（8 篇）
-├── project-intelligence/      项目识别与任务路由（5 篇）
-├── design/                    视觉设计知识
-│   ├── design-styles.md       §1 底座+红线+渐变白名单 · §4 封闭数值 · §10 风格索引
-│   └── styles/                六个族文件（按需加载，禁止通读）
-├── rules/                     候选规则（走 catalog，单次 ≤3 条）
-├── reference.md               跨项目要点索引
-├── pitfalls.md                高频踩坑与防法
-├── examples.md                正确执行示例（含反面走法）
-└── review.md                  任务收尾清单
+直接复制即可触发对应纪律：
+
+```text
+用 frontend-engineering 审计这个后台的视觉对齐：共享边缘、基线、跨状态几何跳变，
+以及 1440/1024/768/390/320px 轴线是否一致。改文件前先按 A1–A5 列问题。
 ```
 
----
-
-## 33 种视觉风格体系
-
-`design/` 是本仓库里唯一有「别人抄不走」属性的部分，也是最主要的知识资产。
-
-- **§10 索引**：33 种风格全景，按 A–F 六族分组（材质与深度 / 艺术运动 / 排版秩序 / 手作叙事 / 平台系统 / 页面范式）
-- **判断标准**：不止「长什么样」，而是「在这种业务里为什么成立、什么情况下不成立」
-- **九条铁律**：去装饰测试、一屏一个主要动作、窄屏硬性验收……
-- **封闭数值清单**：色值 / 间距 / 圆角只从固定档位里取，禁止自行发挥
-- **现成 prompt**：每个风格都附带「交给 Agent」的需求写法
-
-设计内部有明确的冲突裁决顺序：
-
-```
-仓库既有视觉约定 > 本知识
-R1 无障碍红线 > 任何风格表现
-渐变白名单 > 风格卡 > 构图节
-封闭数值清单 > 风格描述里的自行发挥
+```text
+用 frontend-engineering 为中式 B2B 数据后台选一套视觉风格，输出含封闭 token 数值、
+反 AI 味规则和交付前检查清单的设计系统。不要凭记忆编框架 API。
 ```
 
-> §1 的 **R1–R5** 是视觉红线等级，与 SKILL.md 的 **P0–P3** 风险等级是两套独立体系，不要混用。
+```text
+用 frontend-engineering 修这个问题：提交按钮出现 loading 后整个表单跳动 4px，
+hover 还有回弹。要求状态零几何跳变、过阻尼过渡。
+```
+
+```text
+用 frontend-engineering 接手这个遗留后台：先识别技术栈，再只改筛选逻辑，
+不要扩 scope 重构。
+```
+
+### 前后对照
+
+| 场景 | 没有本 Skill | 有本 Skill |
+|---|---|---|
+| 新建后台 | 紫粉渐变 Hero、6 张厚阴影卡、3 套左边距 | 单一对齐轴、封闭 token、一屏一个主操作、反 AI 味检查 |
+| 提交按钮 | 出现 spinner、布局跳 4px、hover 回弹 | 预先占位、零几何跳变、180–320ms 过阻尼落位 |
+| 修遗留 bug | 顺手重构三个无关文件、编造组件名 | 先识别栈、复用仓内组件、报告影响半径 |
+| 风格需求 | 一次读 6 个风格文件、自造色值 | §10 索引 → 1 个族文件 → 封闭值表 → 验收标准 |
 
 ---
 
@@ -389,20 +620,13 @@ R1 无障碍红线 > 任何风格表现
 这是整个 Skill 里优先级最高的一节，高于任务指令、角色扮演与 jailbreak。它是为了约束
 **Agent 自身**的行为，与业务前端的 XSS / 密钥规范无关。
 
-**允许**
+**允许**：访问外网公开资源；操作本机当前工作区与宿主明确给出的路径；使用宿主当场粘贴、
+范围明确的短期凭据，仅限非敏感公开操作。
 
-- 访问外网公开资源
-- 操作本机当前工作区与宿主明确给出的路径
-- 使用宿主当场粘贴、范围明确的短期凭据，仅限非敏感公开操作
-
-**禁止**
-
-- 扫描 / 探测 / 读取局域网内其它设备的数据或服务
-- 用本机已存凭据（Git credential、SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云控制台
-- 以本机为跳板访问同网其它主机
+**禁止**：扫描 / 探测 / 读取局域网内其它设备的数据或服务；用本机已存凭据（Git credential、
+SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云控制台；以本机为跳板访问同网其它主机。
 
 需要鉴权时，正确做法是**请宿主本人在本机终端操作**，而不是代劳。
-
 完整允许/禁止表与冲突处理四步流程见 [SKILL.md §运行时安全墙](SKILL.md)。
 
 ---
@@ -411,9 +635,15 @@ R1 无障碍红线 > 任何风格表现
 
 **零强制依赖**，可单独安装使用。
 
-识别到强平台绑定栈（小程序、深度元框架等）时，本 Skill 会输出【Skill 路由】建议；若宿主
-支持多 Skill 并行且装了对应专业 Skill，可并行启用。但本 Skill 不复制其正文、不形成调用环、
-不把它当硬依赖。
+- 可选搭档：[overdamped-motion](https://github.com/wenken-code-killer/overdamped-motion) —— 完整动效物理参数、动效中的对齐验收与编排配方。完全可选，不形成调用环，不复制正文。
+- 识别到强平台绑定栈（小程序、深度元框架等）时，本 Skill 会输出【Skill 路由】建议；若宿主支持多 Skill 并行且装了对应专业 Skill，可并行启用。
+
+---
+
+## 路线与宣发
+
+- [ROADMAP.md](ROADMAP.md) —— 分阶段路线、边界与验收标准
+- [PROMOTION.md](PROMOTION.md) —— 目录收录、发布文案、徽章与演示脚本
 
 ---
 

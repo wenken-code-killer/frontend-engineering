@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+  <title id="title">Overdamped vs bouncy curve</title>
+  <desc id="desc">The overdamped curve approaches the grid target monotonically without crossing it; the bouncy curve overshoots and oscillates.</desc>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --line: #cbd5e1;
+      --grid: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --teal: #0d9488;
+      --warn: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --panel: #111c30;
+        --line: #334155;
+        --grid: #1e293b;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --teal: #2dd4bf;
+        --warn: #fbbf24;
+      }
+    }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .cap { font-size: 11px; fill: var(--muted); }
+    .lead { font-size: 12px; font-weight: 700; fill: var(--ink); }
+  </style>
+  <rect x="0.5" y="0.5" width="639" height="259" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+  <text x="28" y="30" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="var(--muted)">MOTION / ζ ≥ 1 · NO OVERSHOOT</text>
+
+  <rect x="28" y="44" width="584" height="168" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+  <g stroke="var(--grid)" stroke-width="1">
+    <line x1="60" y1="76" x2="596" y2="76"/>
+    <line x1="60" y1="108" x2="596" y2="108"/>
+    <line x1="60" y1="140" x2="596" y2="140"/>
+    <line x1="60" y1="172" x2="596" y2="172"/>
+  </g>
+  <!-- target grid axis -->
+  <line x1="60" y1="92" x2="596" y2="92" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="500" y="85" class="mono" font-size="10" fill="var(--teal)">target = grid axis</text>
+  <!-- baseline -->
+  <line x1="60" y1="196" x2="596" y2="196" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- bouncy: overshoots past target -->
+  <path d="M60 196 C 118 128, 146 62, 190 62 C 232 62, 240 112, 286 106 C 328 100, 344 84, 390 90 C 434 96, 470 92, 596 92"
+        fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- overdamped: monotonic approach -->
+  <path d="M60 196 C 122 152, 164 118, 226 104 C 288 95, 348 92, 420 92 L 596 92"
+        fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="596" cy="92" r="4" fill="var(--teal)"/>
+
+  <g>
+    <line x1="28" y1="230" x2="56" y2="230" stroke="var(--teal)" stroke-width="2.8"/>
+    <text x="64" y="234" class="lead">Overdamped (ζ ≥ 1)</text>
+    <text x="232" y="234" class="cap">monotonic, lands on grid</text>
+    <line x1="420" y1="230" x2="448" y2="230" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="456" y="234" class="lead" fill="var(--warn)">Bouncy</text>
+    <text x="516" y="234" class="cap">overshoots</text>
+  </g>
+</svg>

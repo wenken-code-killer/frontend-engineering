@@ -38,3 +38,19 @@ This skill **runs independently** and does not hard-depend on any specialized sk
 7. Output four items: why this choice / visual rules / explicit prohibitions / acceptance criteria (1440·720·390·320px)
 
 **Wrong approach**: opening 6 family files at once, inventing color values from the style description, treating the P1 accessibility rule in §10 as "optional".
+
+## Example 4: Visual alignment audit (A1–A5 before editing)
+
+**User request**: "The dashboard looks off — fix the alignment and the jump when submitting."
+
+1. Read `behavior/README.md` → `project-detector` → confirm stack and existing layout conventions
+2. `task-routing` → visual alignment → read `design/alignment.md` + `design/design-styles.md` §1–§9 (2 files, no `styles/` family file)
+3. Emit findings **before** editing, by rule number:
+   - A1: card titles start 8px/12px/16px from their card edges across a 3-card row
+   - A2: submit button swaps label for a spinner, shrinking by 18px and shifting the footer
+   - A3: 390px breakpoint uses a 20px margin while 1440px uses 32px
+   - A5: panel entrance overshoots the shared axis by 6px before settling
+4. Fix only the alignment causes: unify card padding token, reserve button width, set one axis variable, replace entrance curve with the [`design/motion.md`](design/motion.md) overdamped baseline
+5. Verify: vertical guide along the shared edge; bounding-box diff across hover/active/loading; 1440 / 1024 / 768 / 390 / 320px parity; settled animation frame equals static target
+
+**Wrong approach**: tweaking individual margins until it "looks right", adding CSS without reporting A-rule findings, or rewriting the whole layout.

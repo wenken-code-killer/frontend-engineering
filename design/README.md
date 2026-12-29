@@ -13,25 +13,34 @@ The only built-in domain knowledge layer of this Skill. Framework-agnostic, it a
 | `design-styles.md` §5–§7 | Landing page conversion skeleton · poster composition decision tree · UI polish command vocabulary |
 | `design-styles.md` §8–§9 | Style entry field skeleton · anti-pattern quick reference |
 | `design-styles.md` §10 | Panoramic index of 33 styles (nine iron rules · six-family matrix · easily-confused groups · Agent prompt formula) |
+| `alignment.md` | Visual alignment specification: six dimensions, hard red lines A1–A5, closed geometry values, pre-delivery checklist |
+| `motion.md` | Overdamped motion baseline: M1–M3 principles, closed duration/curve table, prohibited patterns |
 | `styles/*.md` | Six family files: selection criteria / common misuse / ready-made prompts for the Agent |
 
 ## Loading discipline (mandatory)
 
-1. **Read the `design-styles.md` §10 index first** to locate the matching slug and family file.
-2. **Open only the one** `styles/` family file that matches; cross-family comparison is limited to 2 files at most, and must be explained in **Task Analysis**.
-3. A single task may use at most 2 design files (`design-styles.md` + 1 family file). Do not read all six.
-4. When the task only involves UI polish / tokens / anti-AI-slop, reading §1–§9 is enough; do not open family files.
+Route by task type; **a single task may open at most 2 design files**. Never read all six family files.
+
+| Task involves | Read |
+|---|---|
+| UI polish / tokens / anti-AI-slop / colour and type | `design-styles.md` §1–§9 only |
+| Visual alignment / flush edges / baseline / state geometry | `alignment.md` + `design-styles.md` §1–§9 |
+| Motion / transitions / one-take choreography | `motion.md` + `design-styles.md` §1–§9 |
+| Naming / selecting / comparing / writing a style brief | `design-styles.md` §10 → **one** matching `styles/` family file |
+
+Cross-family comparison allows at most 2 family files and must be explained in **Task Analysis**.
 
 ## Conflict arbitration
 
 ```
 Existing repository visual conventions  >  this knowledge
+A1–A5 alignment red lines      >  decorative expression in style descriptions
 §1 R1 accessibility red lines  >  any style expression
 §1 gradient whitelist          >  §2 style cards / §5 composition section
 §4 closed value list           >  free improvisation inside style descriptions
 ```
 
-> Note: **R1–R5 in §1 are visual red line levels**, which is a separate system from the **P0–P3 risk levels** in `SKILL.md`.
+> Note: **A1–A5** (alignment), **R1–R5** (visual red lines) and **P0–P3** (risk levels) are three separate systems. Do not mix them.
 
 ## Sources
 

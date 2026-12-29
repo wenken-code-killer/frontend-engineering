@@ -12,7 +12,7 @@ The greatest common denominator cross-verified across open-source UI libraries (
 3. **Border radius**: components 2–8px, cards up to 12px; large radii only for marketing/Hero contexts.
 4. **Typography**: system font stack; body 12–14px (admin) / 16px (consumer), line height 1.4–1.6; KPI big numbers 20–30px with tabular numerals; headings may use negative letter-spacing.
 5. **Spacing**: 4px/8pt grid, control height 32px, density medium to compact.
-6. **Micro-interaction**: 150–500ms ease-out; hover changes background color / slight offset; press scale(0.97); skeleton screens instead of spinners.
+6. **Micro-interaction**: 150–500ms ease-out; hover changes background color / slight offset; press scale(0.97); skeleton screens instead of spinners. See [`alignment.md`](alignment.md) for A1–A5 alignment gates and [`motion.md`](motion.md) for the overdamped baseline.
 
 ### Red lines R1–R5 (R1 wins on conflict, arbitrate upward)
 
