@@ -6,7 +6,7 @@ Thank you for improving the **Frontend Engineering Skill**.
 
 1. **Independent**: do not introduce hard dependencies or submodules on other named skill repositories, and do not mirror framework documentation in this repository.
 2. **Restraint**: prefer improving the clarity of documents and rules over expanding the body without evidence.
-3. **Confirmation-based**: changes involving `design/` visual rules, the runtime security wall, or the P0–P3 risk levels must state their impact explicitly in the PR.
+3. **Confirmation-based**: changes involving `design/` visual rules, the runtime security policy, or the P0–P3 risk levels must state their impact explicitly in the PR.
 4. **Traceable**: for architecture-level changes, describe the scope of impact in the PR.
 
 ## Suggested workflow

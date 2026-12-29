@@ -16,7 +16,7 @@
 
 - **33** visual styles with judgement criteria, nine iron rules and ready-made agent prompts
 - **A1–A5** visual alignment red lines — flush edges, optical baselines, zero state geometry shift
-- **P0–P3** risk levels + **R1–R5** visual red lines + a non-bypassable runtime security wall
+- **P0–P3** risk levels + **R1–R5** visual red lines + a highest-priority runtime security policy backed by host controls
 - **0** bundled framework API summaries — facts always come from the repo's versions and official docs
 - **0** hard dependencies — works alone in Claude Code, Cursor, Codex, OpenCode, Windsurf and Copilot
 
@@ -88,7 +88,7 @@ Link-only index entry (bilingual):
 3. 回弹与 AI 味：紫粉渐变 + 厚阴影 + 无意义弹跳
 
 把「视觉对齐」做成硬门禁 A1–A5，配套 33 种视觉风格、封闭 token 数值、反 AI 味清单，
-还有一条不可绕过的运行时安全墙（不扫局域网、不复用本机已存凭据）。
+还有一条最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障）（不扫局域网、不复用本机已存凭据）。
 
 不内置框架知识：框架事实一律来自仓库依赖版本 + 对应官方文档。
 零依赖，Claude / Cursor / Codex / Copilot 都能装。
@@ -110,7 +110,7 @@ An Agent Skill for the three things AI-generated UIs keep getting wrong:
 3. Bouncy AI-slop motion and purple gradients
 
 Visual alignment is a hard gate (A1–A5), backed by 33 curated styles, closed token values,
-an anti-AI-slop checklist and a non-bypassable runtime security wall.
+an anti-AI-slop checklist and a highest-priority runtime security policy backed by host controls.
 
 No bundled framework APIs: facts come from your repo's dependency versions + official docs.
 Zero hard dependencies.
@@ -133,7 +133,7 @@ Outline:
 2. 为什么刻意不内置框架知识（半衰期 + 摘要会污染 Agent 查文档的习惯）
 3. 视觉对齐 A1–A5：共享边缘 / 状态零几何跳变 / 跨断点轴线 / 光学基线 / 动效落点
 4. 33 风格体系与封闭数值清单：为什么「范围收敛」比「194 条规则」更可用
-5. 运行时安全墙：约束 Agent 自己，不扫局域网、不复用已存凭据
+5. 运行时安全策略：约束 Agent 自己，不扫局域网、不复用已存凭据
 6. 前后对照截图 + 三条可复制 prompt
 7. 安装方式与与 `overdamped-motion` 的关系
 

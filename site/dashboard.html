@@ -1,408 +1,219 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark" data-mode="F">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ops · 算力调度仪表台 — frontend-engineering 样板</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="算力资源控制中心：集群健康、GPU 利用率、任务队列与调度事件的交互式演示。">
+<title>Compute Control · 算力资源控制中心</title>
 <style>
-  :root {
-    --page: #0a0e14;
-    --surface: #0e1420;
-    --panel: #121a28;
-    --line: #24304a;
-    --grid: #182234;
-    --ink: #f1f5f9;
-    --muted: #8fa0b8;
-    --accent: #2dd4bf;
-    --accent-soft: #103a36;
-    --warn: #fbbf24;
-    --warn-soft: #3a2d10;
-    --danger: #f87171;
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --axis-x: 32px;
-  }
-  html[data-theme="light"] {
-    --page: #f0f3f7;
-    --surface: #ffffff;
-    --panel: #f6f8fb;
-    --line: #d3dbe5;
-    --grid: #e4e9f0;
-    --ink: #0f172a;
-    --muted: #5d6d84;
-    --accent: #0d9488;
-    --accent-soft: #d9f2ee;
-    --warn: #b45309;
-    --warn-soft: #fdeeca;
-    --danger: #b91c1c;
-  }
-  html[data-mode="D"] {
-    --surface: color-mix(in srgb, currentColor 4%, var(--surface));
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--page);
-    color: var(--ink);
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 13px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 240ms var(--ease), color 240ms var(--ease);
-  }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-  button { font: inherit; color: inherit; }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .shell { max-width: 1280px; margin: 0 auto; padding: 0 var(--axis-x); position: relative; }
-  .axis {
-    position: absolute; left: var(--axis-x); top: 0; bottom: 0; width: 2px;
-    background: var(--accent); opacity: 0; transform: scaleY(0); transform-origin: top;
-    transition: opacity 240ms var(--ease), transform 480ms var(--ease);
-    pointer-events: none; z-index: 9;
-  }
-  body.show-axis .axis { opacity: 1; transform: scaleY(1); }
-
-  .top { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; }
-  .brand i { width: 8px; height: 8px; background: var(--accent); }
-  .brand span { color: var(--muted); font-weight: 500; letter-spacing: .03em; }
-  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn {
-    height: 28px; padding: 0 12px; min-width: 60px;
-    border: 1px solid var(--line); border-radius: 4px; background: transparent;
-    color: var(--muted); cursor: pointer;
-    font: 600 11px/26px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    letter-spacing: .05em;
-    transition: color 240ms var(--ease), border-color 240ms var(--ease), background-color 240ms var(--ease);
-  }
-  .btn:hover { color: var(--ink); border-color: var(--accent); }
-  .btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-
-  .head { padding: 24px 0 28px; border-top: 1px solid var(--line); }
-  .kicker { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); letter-spacing: .16em; }
-  h1 { margin: 12px 0 8px; font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
-  .head p { margin: 0; max-width: 640px; color: var(--muted); }
-
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding-bottom: 56px; }
-  .card {
-    grid-column: span 12;
-    border: 1px solid var(--line); background: var(--surface);
-    padding: 20px 24px; position: relative; overflow: hidden;
-  }
-  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c8 { grid-column: span 8; }
-  @media (max-width: 1024px) { .c3 { grid-column: span 6; } .c4 { grid-column: span 6; } .c8, .c6 { grid-column: span 12; } }
-  @media (max-width: 640px) { .c3, .c4 { grid-column: span 12; } }
-
-  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .card-head b { font-size: 14px; font-weight: 600; }
-  .card-head .tag { font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); letter-spacing: .08em; }
-  .metric { font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
-  .metric small { font-size: 13px; font-weight: 600; margin-left: 6px; color: var(--muted); }
-  .delta { margin-top: 4px; font-size: 12px; color: var(--muted); }
-  .delta b.up { color: var(--accent); font-weight: 600; }
-  .delta b.down { color: var(--danger); font-weight: 600; }
-
-  .bar-row { display: grid; grid-template-columns: 92px 1fr 64px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--grid); font-size: 12px; }
-  .bar-row:first-of-type { border-top: 0; }
-  .bar-row .lbl { color: var(--muted); }
-  .bar-track { height: 6px; background: var(--grid); position: relative; }
-  .bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); transition: width 480ms var(--ease); }
-  .bar-fill.seg2 { background: color-mix(in srgb, var(--accent) 55%, var(--panel)); }
-  .bar-fill.seg3 { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); }
-  .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-
-  .spark { width: 100%; height: 120px; display: block; }
-  .legend { display: flex; gap: 18px; margin-top: 10px; font-size: 11px; color: var(--muted); }
-  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: -1px; }
-  .legend .l2 i { background: color-mix(in srgb, var(--accent) 45%, var(--panel)); }
-  .legend .l3 i { background: color-mix(in srgb, var(--accent) 22%, var(--panel)); }
-
-  .heat { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
-  .heat i { aspect-ratio: 1; background: var(--grid); transition: background-color 240ms var(--ease); }
-  .h1 { background: color-mix(in srgb, var(--accent) 18%, var(--grid)); }
-  .h2 { background: color-mix(in srgb, var(--accent) 38%, var(--grid)); }
-  .h3 { background: color-mix(in srgb, var(--accent) 62%, var(--grid)); }
-  .h4 { background: var(--accent); }
-  .heat-axis { display: flex; justify-content: space-between; margin-top: 8px; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
-
-  .list { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .list th { text-align: left; padding: 6px 8px; font: 600 10px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--line); }
-  .list td { padding: 9px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
-  .list tr:last-child td { border-bottom: 0; }
-  .list .r { text-align: right; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border: 1px solid var(--line); font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  .pill.w { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
-  .pill.w i { background: var(--warn); }
-  .pill.d { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
-  .pill.d i { background: var(--danger); }
-
-  .foot { padding: 20px 0 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: var(--muted); }
-  @media (prefers-reduced-motion: reduce) {
-    .bar-fill, .axis, .btn, body, .heat i { transition: none !important; }
-  }
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#0b0e12;--side:#0e1218;--panel:#121821;--panel-2:#171f2a;--panel-3:#1c2632;
+ --line:#26313d;--line-soft:#1d2732;--text:#edf2f5;--muted:#8d9aa7;--dim:#64717e;
+ --lime:#c4f06a;--lime-soft:rgba(196,240,106,.12);--blue:#77a9ff;--blue-soft:rgba(119,169,255,.12);
+ --amber:#f2bd68;--amber-soft:rgba(242,189,104,.12);--red:#ff7777;--red-soft:rgba(255,119,119,.12);
+ --radius:12px;--mono:'DM Mono',ui-monospace,monospace;--sans:'DM Sans','Noto Sans SC',sans-serif;
+ --shadow:0 18px 50px rgba(0,0,0,.18);
+}
+[data-theme="light"]{
+ --bg:#f2f4f1;--side:#e9ede8;--panel:#fff;--panel-2:#f6f8f5;--panel-3:#edf1eb;
+ --line:#dce3da;--line-soft:#e7ece5;--text:#18211b;--muted:#657268;--dim:#87938a;
+ --lime:#668e1d;--lime-soft:rgba(102,142,29,.11);--blue:#326dcb;--blue-soft:rgba(50,109,203,.1);
+ --amber:#a66b12;--amber-soft:rgba(166,107,18,.1);--red:#c44949;--red-soft:rgba(196,73,73,.1);
+ --shadow:0 16px 40px rgba(30,50,30,.07);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+a{color:inherit;text-decoration:none}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lang-btn{height:33px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--lime);font:11px var(--mono);font-weight:600;cursor:pointer;letter-spacing:.05em}.lang-btn:hover{border-color:var(--lime)}
+.insight-strip{display:grid;grid-template-columns:1.05fr repeat(3,1fr);gap:0;margin:0 0 15px;border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(110deg,var(--panel-2),var(--panel));overflow:hidden}
+.insight-lead,.insight-item{padding:15px 17px;min-width:0}.insight-lead{display:flex;flex-direction:column;justify-content:center;gap:5px;border-right:1px solid var(--line-soft)}.insight-kicker,.insight-index{font:9px var(--mono);letter-spacing:.12em;color:var(--lime)}.insight-lead strong{font-size:14px}.insight-lead>span:last-child{font-size:10px;color:var(--muted)}.insight-item{border-right:1px solid var(--line-soft)}.insight-item:last-child{border:0}.insight-item strong{display:block;font-size:11px;margin:7px 0 4px}.insight-item p{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+.gpu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}
+.sidebar{background:var(--side);border-right:1px solid var(--line-soft);padding:24px 16px;display:flex;flex-direction:column;gap:34px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--lime);color:#17200c;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 24px rgba(196,240,106,.16)}
+.brand-name{font-size:13px;font-weight:700;letter-spacing:.01em}.brand-sub{font:10px var(--mono);color:var(--muted);letter-spacing:.1em;margin-top:2px}
+.workspace{margin:0 8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;align-items:center;gap:10px}
+.workspace-icon{width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:700}
+.workspace-label{font-size:11px;color:var(--muted)}.workspace-name{font-size:12px;font-weight:600;margin-top:1px}
+.nav-label{padding:0 12px;color:var(--dim);font:10px var(--mono);letter-spacing:.14em;margin-bottom:9px}
+.nav{display:grid;gap:4px}.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);font-size:12px;transition:.2s}
+.nav a:hover{background:var(--panel-2);color:var(--text)}.nav a.active{background:var(--lime-soft);color:var(--lime);font-weight:600}
+.nav-icon{width:17px;text-align:center;font-size:15px}.nav-count{margin-left:auto;font:10px var(--mono);color:var(--dim)}
+.sidebar-bottom{margin-top:auto}.cluster-mini{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.cluster-mini-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600}.online-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+.mini-sub{font:10px var(--mono);color:var(--muted);margin-top:6px}.mini-meter{height:4px;background:var(--line);border-radius:5px;margin-top:13px;overflow:hidden}.mini-meter i{display:block;width:76%;height:100%;background:var(--lime);border-radius:5px}
+.main{min-width:0;padding:0 34px 36px;max-width:1680px;width:100%;margin:0 auto}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-soft);gap:16px}
+.breadcrumb{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.breadcrumb strong{color:var(--text);font-weight:600}.slash{color:var(--dim)}
+.top-actions{display:flex;align-items:center;gap:9px}.env{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font:10px var(--mono);letter-spacing:.05em}
+.env i{width:6px;height:6px;border-radius:50%;background:var(--lime)}.icon-btn{width:33px;height:33px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.icon-btn:hover{color:var(--text);border-color:var(--dim)}.avatar{width:30px;height:30px;border-radius:50%;background:#293b34;color:#d8f6a2;display:grid;place-items:center;font-size:10px;font-weight:700}
+.page-head{padding:30px 0 23px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--lime);text-transform:uppercase}
+h1{font-size:26px;letter-spacing:-.045em;line-height:1.2;margin:9px 0 7px;font-weight:600}
+.page-desc{color:var(--muted);font-size:12px;margin:0}
+.range{display:flex;gap:3px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.range button{border:0;background:transparent;color:var(--muted);font:10px var(--mono);padding:7px 11px;border-radius:6px;cursor:pointer}
+.range button.active{background:var(--panel-3);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);min-width:0;box-shadow:var(--shadow)}
+.metric-card{grid-column:span 3;padding:17px 18px 16px;position:relative;overflow:hidden}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.metric-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:var(--panel-3);color:var(--muted);font-size:13px}
+.metric-value{font:500 29px/1.2 var(--mono);letter-spacing:-.06em;margin:16px 0 9px}
+.metric-foot{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}
+.change{font:10px var(--mono);padding:3px 6px;border-radius:5px;color:var(--lime);background:var(--lime-soft)}
+.change.warn{color:var(--amber);background:var(--amber-soft)}.change.bad{color:var(--red);background:var(--red-soft)}
+.metric-spark{position:absolute;right:15px;bottom:14px;width:74px;height:25px;opacity:.8}
+.wide{grid-column:span 8}.narrow{grid-column:span 4}.half{grid-column:span 6}.full{grid-column:span 12}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px 0}
+.panel-title{font-size:12px;font-weight:600;letter-spacing:-.01em}.panel-meta{font:9px var(--mono);color:var(--dim);letter-spacing:.09em}
+.panel-body{padding:16px 19px 18px}
+.chart-summary{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+.chart-big{font:500 22px var(--mono);letter-spacing:-.05em}.chart-note{font-size:10px;color:var(--muted)}
+.chart-wrap{height:190px;position:relative}
+.chart-wrap svg{width:100%;height:100%;overflow:visible}
+.chart-grid line{stroke:var(--line-soft);stroke-width:1;stroke-dasharray:3 5}
+.chart-labels{display:flex;justify-content:space-between;color:var(--dim);font:9px var(--mono);padding:5px 1px 0}
+.chart-legend{display:flex;gap:16px;margin-top:11px;color:var(--muted);font-size:10px}
+.legend-key{display:inline-flex;align-items:center;gap:6px}.legend-key i{width:7px;height:7px;border-radius:50%;background:var(--lime)}.legend-key.blue i{background:var(--blue)}
+.chart-tooltip{position:absolute;top:9px;right:9px;background:var(--panel-3);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:10px var(--mono);color:var(--text);pointer-events:none}
+.resource-list{display:grid;gap:15px}.resource-row{display:grid;grid-template-columns:65px 1fr 38px;gap:10px;align-items:center;font-size:10px}
+.resource-label{color:var(--muted)}.resource-value{text-align:right;font:10px var(--mono)}
+.track{height:7px;border-radius:8px;background:var(--panel-3);overflow:hidden;display:flex}.track span{height:100%;border-radius:8px;background:var(--lime)}.track span.secondary{background:var(--blue);opacity:.8}
+.gpu-panel{grid-column:span 7}.queue-panel{grid-column:span 5}
+.gpu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gpu{padding:12px;border:1px solid var(--line-soft);background:var(--panel-2);border-radius:9px;min-width:0}
+.gpu-top{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:var(--muted)}
+.gpu-state{width:6px;height:6px;border-radius:50%;background:var(--lime)}.gpu-state.warn{background:var(--amber)}
+.gpu-number{font:500 19px var(--mono);margin:12px 0 2px;letter-spacing:-.05em}.gpu-caption{font-size:9px;color:var(--dim)}
+.gpu-bar{height:4px;border-radius:4px;background:var(--line);margin-top:11px;overflow:hidden}.gpu-bar i{height:100%;display:block;background:var(--lime);border-radius:4px}
+.queue-head{display:grid;grid-template-columns:minmax(0,1fr) 52px 55px 58px;gap:8px;padding:0 0 9px;border-bottom:1px solid var(--line);color:var(--dim);font:9px var(--mono);letter-spacing:.04em}
+.queue-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 55px 58px;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:10px}
+.queue-row:last-child{border-bottom:0;padding-bottom:1px}.job-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.job-sub{font:9px var(--mono);color:var(--dim);margin-top:3px}
+.priority{font:9px var(--mono);color:var(--muted)}.gpu-hours{text-align:right;font:9px var(--mono);color:var(--muted)}
+.status{justify-self:end;font:9px var(--mono);padding:4px 6px;border-radius:5px;background:var(--lime-soft);color:var(--lime)}
+.status.wait{background:var(--amber-soft);color:var(--amber)}.status.retry{background:var(--red-soft);color:var(--red)}
+.activity-panel{grid-column:span 7}.activity-list{display:grid;gap:0}
+.activity{display:grid;grid-template-columns:27px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.activity:last-child{border:0;padding-bottom:0}.activity-icon{width:25px;height:25px;border-radius:7px;background:var(--panel-3);display:grid;place-items:center;color:var(--muted);font-size:11px}
+.activity-main{font-size:10px;color:var(--muted)}.activity-main strong{color:var(--text);font-weight:500}.activity-time{font:9px var(--mono);color:var(--dim);white-space:nowrap}
+.capacity-panel{grid-column:span 5}.capacity-number{font:500 23px var(--mono);letter-spacing:-.05em}.capacity-caption{font-size:10px;color:var(--muted);margin-top:3px}
+.capacity-bar{display:flex;height:9px;border-radius:8px;overflow:hidden;background:var(--panel-3);margin:18px 0 13px}.capacity-bar span:nth-child(1){width:61%;background:var(--lime)}.capacity-bar span:nth-child(2){width:23%;background:var(--blue)}.capacity-bar span:nth-child(3){width:10%;background:var(--amber)}.capacity-bar span:nth-child(4){width:6%;background:var(--line)}
+.capacity-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cap-item{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:9px}.cap-item i{width:6px;height:6px;border-radius:2px;background:var(--lime)}.cap-item:nth-child(2) i{background:var(--blue)}.cap-item:nth-child(3) i{background:var(--amber)}.cap-item:nth-child(4) i{background:var(--dim)}
+.footer{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font:9px var(--mono);padding:22px 2px 0}
+.toast{position:fixed;bottom:22px;right:24px;background:var(--panel-3);border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:var(--text);font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1150px){.insight-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-lead{border-bottom:1px solid var(--line-soft)}.insight-item:nth-child(3){border-right:0}.insight-item:nth-child(4){border-top:1px solid var(--line-soft)}.app{grid-template-columns:190px minmax(0,1fr)}.main{padding:0 22px 30px}.metric-card{grid-column:span 6}.wide,.gpu-panel,.activity-panel{grid-column:span 12}.narrow,.queue-panel,.capacity-panel{grid-column:span 6}}
+@media(max-width:760px){.insight-strip{grid-template-columns:1fr}.insight-lead,.insight-item{border-right:0;border-bottom:1px solid var(--line-soft)}.insight-item:last-child{border-bottom:0}.app{display:block}.sidebar{display:none}.main{padding:0 16px 28px}.topbar{height:58px}.page-head{align-items:flex-start;flex-direction:column;padding:23px 0 18px}.metric-card{grid-column:span 6;padding:14px}.metric-value{font-size:24px}.narrow,.queue-panel,.capacity-panel,.half{grid-column:span 12}.gpu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{flex-direction:column}.env{display:none}}
+@media(max-width:420px){.metric-card{grid-column:span 12}.gpu-grid{grid-template-columns:1fr 1fr}.metric-spark{width:60px}.panel-body{padding:14px}.panel-head{padding:15px 14px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="axis" aria-hidden="true"></div>
-  <header class="top">
-    <div class="brand"><i></i>OPS · 算力调度 <span>COMPUTE DISPATCH</span></div>
-    <div class="tools">
-      <button class="btn" id="themeBtn" type="button" aria-pressed="false">LIGHT</button>
-      <button class="btn" id="modeBtn" type="button" aria-pressed="false">MODE F</button>
-      <button class="btn" id="axisBtn" type="button" aria-pressed="false">对齐轴</button>
-      <button class="btn" id="liveBtn" type="button" aria-pressed="true">LIVE</button>
-      <a class="btn" href="skill-showcase.html" style="text-decoration:none;display:inline-flex;align-items:center">← 展示页</a>
-    </div>
-  </header>
+<div class="app">
+<aside class="sidebar" aria-label="主导航">
+  <div class="brand"><div class="brand-mark">⌁</div><div><div class="brand-name">NORTHSTAR <span style="color:var(--lime)">/</span> OPS</div><div class="brand-sub">COMPUTE CONTROL</div></div></div>
+  <div class="workspace"><div class="workspace-icon">N</div><div><div class="workspace-label">工作空间</div><div class="workspace-name">Northstar Research</div></div><span style="margin-left:auto;color:var(--dim)">⌄</span></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <a class="active" href="#overview"><span class="nav-icon">◫</span>总览</a>
+    <a href="#capacity"><span class="nav-icon">▦</span>资源池<span class="nav-count">04</span></a>
+    <a href="#queue"><span class="nav-icon">≡</span>任务队列<span class="nav-count">317</span></a>
+    <a href="#activity"><span class="nav-icon">◷</span>调度事件</a>
+  </nav></div>
+  <div><div class="nav-label">SYSTEM</div><nav class="nav">
+    <a href="#gpu"><span class="nav-icon">⌘</span>节点管理</a>
+    <a href="#capacity"><span class="nav-icon">◌</span>配额与用量</a>
+  </nav></div>
+  <div class="sidebar-bottom"><div class="cluster-mini"><div class="cluster-mini-head"><span>集群健康</span><span class="online-dot"></span></div><div class="mini-sub">ALL SYSTEMS OPERATIONAL</div><div class="mini-meter"><i></i></div><div class="mini-sub" style="display:flex;justify-content:space-between"><span>资源利用率</span><span style="color:var(--text)">76.4%</span></div></div></div>
+</aside>
+<main class="main" id="overview">
+<header class="topbar">
+  <div class="breadcrumb"><span>Northstar Research</span><span class="slash">/</span><strong>控制中心</strong></div>
+  <div class="top-actions"><div class="env"><i></i> DEMO ENVIRONMENT</div><button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><button class="icon-btn" id="themeBtn" aria-label="切换明暗主题" title="切换主题">◐</button><button class="icon-btn" id="refreshBtn" aria-label="刷新演示数据" title="刷新数据">↻</button><div class="avatar" aria-label="用户">NS</div></div>
+</header>
+<section class="page-head">
+  <div><div class="eyebrow">INFRASTRUCTURE / OVERVIEW</div><h1>算力资源控制中心</h1><p class="page-desc">集群状态、资源效率与任务调度，一屏掌握。</p></div>
+  <div class="range" role="group" aria-label="时间范围"><button class="active" data-range="24H">24H</button><button data-range="7D">7D</button><button data-range="30D">30D</button></div>
+</section>
+<section class="insight-strip" aria-label="运营洞察">
+  <div class="insight-lead"><span class="insight-kicker">OPS INTELLIGENCE</span><strong data-zh="运行洞察" data-en="Operational insights">运行洞察</strong><span data-zh="从资源、队列与健康状态提取的实时提示" data-en="Signals distilled from capacity, queue and cluster health">从资源、队列与健康状态提取的实时提示</span></div>
+  <div class="insight-item"><span class="insight-index">01 / CAPACITY</span><strong data-zh="A100 资源池接近高水位" data-en="A100 pool approaching its headroom limit">A100 资源池接近高水位</strong><p data-zh="利用率 85.4%，建议将低优先级评估任务分流至 L40S Pool C。" data-en="Utilization is 85.4%. Consider routing low-priority evaluation jobs to L40S Pool C.">利用率 85.4%，建议将低优先级评估任务分流至 L40S Pool C。</p></div>
+  <div class="insight-item"><span class="insight-index">02 / SCHEDULING</span><strong data-zh="队列等待时间略有上升" data-en="Queue wait time is trending upward">队列等待时间略有上升</strong><p data-zh="P1 任务平均等待 6.8 分钟，仍处于 10 分钟服务目标内。" data-en="P1 jobs average 6.8 minutes in queue, within the 10-minute service target.">P1 任务平均等待 6.8 分钟，仍处于 10 分钟服务目标内。</p></div>
+  <div class="insight-item"><span class="insight-index">03 / RELIABILITY</span><strong data-zh="集群整体运行稳定" data-en="Cluster health remains stable">集群整体运行稳定</strong><p data-zh="近 30 天调度可用性 99.97%；1 个节点处于温度观察状态。" data-en="Scheduler availability is 99.97% over 30 days; one node is under thermal watch.">近 30 天调度可用性 99.97%；1 个节点处于温度观察状态。</p></div>
+</section>
+<section class="grid" aria-label="集群运行概览">
+  <article class="panel metric-card"><div class="metric-top"><span>在线计算节点</span><span class="metric-icon">⌘</span></div><div class="metric-value" id="nodes">1,284</div><div class="metric-foot"><span class="change">↑ 2.4%</span><span>较昨日同期</span></div><svg class="metric-spark" viewBox="0 0 80 28" aria-hidden="true"><path d="M1 22 L10 18 18 20 27 12 36 15 45 8 54 13 63 5 79 8" fill="none" stroke="var(--lime)" stroke-width="1.8"/></svg></article>
+  <article class="panel metric-card"><div class="metric-top"><span>GPU 平均利用率</span><span class="metric-icon">◉</span></div><div class="metric-value"><span id="util">76.4</span><small style="font-size:13px;color:var(--muted)">%</small></div><div class="metric-foot"><span class="change">↑ 4.8%</span><span>目标区间 70–85%</span></div><svg class="metric-spark" viewBox="0 0 80 28" aria-hidden="true"><path d="M1 20 L10 17 18 19 27 10 36 14 45 8 54 12 63 4 79 7" fill="none" stroke="var(--blue)" stroke-width="1.8"/></svg></article>
+  <article class="panel metric-card"><div class="metric-top"><span>等待中任务</span><span class="metric-icon">≋</span></div><div class="metric-value" id="queued">317</div><div class="metric-foot"><span class="change warn">↑ 42</span><span>过去 5 分钟</span></div><svg class="metric-spark" viewBox="0 0 80 28" aria-hidden="true"><path d="M1 7 L10 10 18 8 27 14 36 11 45 17 54 14 63 21 79 18" fill="none" stroke="var(--amber)" stroke-width="1.8"/></svg></article>
+  <article class="panel metric-card"><div class="metric-top"><span>异常节点</span><span class="metric-icon">⚠</span></div><div class="metric-value" id="faults">09</div><div class="metric-foot"><span class="change bad">需关注</span><span>3 个待处理事件</span></div><svg class="metric-spark" viewBox="0 0 80 28" aria-hidden="true"><path d="M1 22 L10 21 18 12 27 20 36 8 45 18 54 15 63 22 79 13" fill="none" stroke="var(--red)" stroke-width="1.8"/></svg></article>
 
-  <section class="head">
-    <div class="kicker mono">F MODE · DATA-DENSE · TABULAR-NUMS EVERYWHERE</div>
-    <h1>算力调度仪表台</h1>
-    <p>信息密度优先的 F 模式样板：单主色明度阶梯、共享左轴、tabular-nums 数值列、过阻尼动效。切 LIGHT / MODE D / 对齐轴 / LIVE 体验。</p>
-  </section>
+  <article class="panel wide"><div class="panel-head"><div><div class="panel-title">集群 GPU 利用率</div><div class="chart-summary"><span class="chart-big" id="chartCurrent">76.4%</span><span class="change">+4.8%</span><span class="chart-note">较前一周期</span></div></div><span class="panel-meta">UTILIZATION · LAST 24 HOURS</span></div>
+    <div class="panel-body"><div class="chart-wrap"><svg viewBox="0 0 720 190" preserveAspectRatio="none" role="img" aria-label="过去 24 小时 GPU 利用率趋势图"><defs><linearGradient id="fillA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c4f06a" stop-opacity=".22"/><stop offset="1" stop-color="#c4f06a" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><line x1="0" y1="12" x2="720" y2="12"/><line x1="0" y1="52" x2="720" y2="52"/><line x1="0" y1="92" x2="720" y2="92"/><line x1="0" y1="132" x2="720" y2="132"/><line x1="0" y1="172" x2="720" y2="172"/></g><g fill="var(--dim)" font-family="DM Mono" font-size="9"><text x="0" y="9">100%</text><text x="0" y="49">80%</text><text x="0" y="89">60%</text><text x="0" y="129">40%</text><text x="0" y="169">20%</text></g><path id="area" d="" fill="url(#fillA)"/><path id="line" d="" fill="none" stroke="#c4f06a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path id="line2" d="" fill="none" stroke="#77a9ff" stroke-width="1.7" stroke-dasharray="4 5" opacity=".85"/><line id="cross" x1="0" y1="12" x2="0" y2="172" stroke="var(--muted)" stroke-dasharray="3 4" opacity="0"/><circle id="point" cx="0" cy="0" r="4" fill="#c4f06a" stroke="var(--panel)" stroke-width="2" opacity="0"/><rect id="chartHit" x="54" y="0" width="666" height="180" fill="transparent" tabindex="0" role="slider" aria-label="查看每小时 GPU 利用率" aria-valuemin="0" aria-valuemax="23" aria-valuenow="23"/></svg><div class="chart-tooltip" id="tooltip">NOW&nbsp;&nbsp; 76.4%</div></div><div class="chart-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>NOW</span></div><div class="chart-legend"><span class="legend-key"><i></i>GPU 利用率</span><span class="legend-key blue"><i></i>显存利用率</span></div></div>
+  </article>
+  <article class="panel narrow" id="capacity"><div class="panel-head"><span class="panel-title">资源池分布</span><span class="panel-meta">CAPACITY</span></div><div class="panel-body"><div class="capacity-number">18,420 <span style="font-size:11px;color:var(--muted)">GPU·h</span></div><div class="capacity-caption">当前周期已分配算力时长</div><div class="capacity-bar"><span></span><span></span><span></span><span></span></div><div class="capacity-legend"><span class="cap-item"><i></i>训练&nbsp; 61%</span><span class="cap-item"><i></i>推理&nbsp; 23%</span><span class="cap-item"><i></i>渲染&nbsp; 10%</span><span class="cap-item"><i></i>空闲&nbsp; 6%</span></div><div style="border-top:1px solid var(--line-soft);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between"><span style="font-size:10px;color:var(--muted)">可用配额</span><strong class="mono" style="font-size:11px">2,840 GPU·h</strong></div></div></article>
 
-  <main class="grid">
-    <div class="card c3">
-      <div class="card-head"><b>在线节点</b><span class="tag">NODES UP</span></div>
-      <div class="metric" id="mNodes">1,284</div>
-      <div class="delta">共 <b class="mono num" id="mTotal">1,320</b> · <b class="up">98.2%</b> 在线率</div>
-    </div>
-    <div class="card c3">
-      <div class="card-head"><b>集群利用率</b><span class="tag">UTIL %</span></div>
-      <div class="metric" id="mUtil">76.4<small>%</small></div>
-      <div class="delta">24h 均值 <b class="mono">72.1%</b></div>
-    </div>
-    <div class="card c3">
-      <div class="card-head"><b>排队任务</b><span class="tag">QUEUE</span></div>
-      <div class="metric" id="mQueue">317</div>
-      <div class="delta"><b class="down">+42</b> 较 5min 前</div>
-    </div>
-    <div class="card c3">
-      <div class="card-head"><b>故障节点</b><span class="tag">FAULTS</span></div>
-      <div class="metric" id="mFault">9</div>
-      <div class="delta"><b class="down">+3</b> 今日累计</div>
-    </div>
-    <div class="card c8">
-      <div class="card-head"><b>集群负载 · 24h</b><span class="tag">LOAD / 24H · SVG LINE</span></div>
-      <svg class="spark" viewBox="0 0 560 120" preserveAspectRatio="none" role="img" aria-label="24 小时集群负载曲线">
-        <g class="mono" font-size="9" fill="var(--muted)">
-          <text x="4" y="12">100%</text><text x="4" y="44">75%</text><text x="4" y="76">50%</text><text x="4" y="108">25%</text>
-        </g>
-        <g stroke="var(--grid)" stroke-width="1">
-          <line x1="36" y1="8" x2="556" y2="8"/><line x1="36" y1="40" x2="556" y2="40"/>
-          <line x1="36" y1="72" x2="556" y2="72"/><line x1="36" y1="104" x2="556" y2="104"/>
-        </g>
-        <line x1="36" y1="40" x2="556" y2="40" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
-        <path id="lineA" d="" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path id="lineB" d="" fill="none" stroke="color-mix(in srgb, var(--accent) 45%, var(--panel))" stroke-width="1.6" stroke-dasharray="3 4"/>
-        <circle id="dotA" r="4" fill="var(--accent)"/>
-        <line id="xhair" x1="0" y1="8" x2="0" y2="112" stroke="var(--line)" stroke-width="1"/>
-        <g class="mono" font-size="10" font-weight="700" fill="var(--accent)">
-          <text id="tipT" x="0" y="0">--</text>
-        </g>
-        <rect id="hit" x="36" y="0" width="520" height="120" fill="transparent"/>
-      </svg>
-      <div class="legend mono"><span><i></i>GPU 池 A</span><span class="l2"><i></i>GPU 池 B</span><span>悬浮查看数值 · 单点准星</span></div>
-    </div>
-    <div class="card c4">
-      <div class="card-head"><b>资源占比</b><span class="tag">MIX · STACKED BAR</span></div>
-      <div id="mixWrap">
-        <div class="bar-row"><span class="lbl">训练</span><span class="bar-track"><i class="bar-fill" style="width:58%"></i><i class="bar-fill seg2" style="width:12%"></i></span><span class="val">70%</span></div>
-        <div class="bar-row"><span class="lbl">推理</span><span class="bar-track"><i class="bar-fill" style="width:46%"></i><i class="bar-fill seg2" style="width:10%"></i><i class="bar-fill seg3" style="width:6%"></i></span><span class="val">62%</span></div>
-        <div class="bar-row"><span class="lbl">渲染</span><span class="bar-track"><i class="bar-fill" style="width:30%"></i><i class="bar-fill seg2" style="width:8%"></i></span><span class="val">38%</span></div>
-        <div class="bar-row"><span class="lbl">批处理</span><span class="bar-track"><i class="bar-fill" style="width:22%"></i><i class="bar-fill seg2" style="width:9%"></i></span><span class="val">31%</span></div>
-      </div>
-      <div class="legend mono"><span><i></i>高峰段</span><span class="l2"><i></i>平峰段</span><span class="l3"><i></i>低谷段</span></div>
-    </div>
-    <div class="card c4">
-      <div class="card-head"><b>负载热力 · 按小时</b><span class="tag">HEAT 00–24</span></div>
-      <div class="heat" id="heat"></div>
-      <div class="heat-axis mono"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-      <div class="legend mono"><span class="l1" style="display:inline-flex;align-items:center;gap:6px"><i style="background:color-mix(in srgb, var(--accent) 18%, var(--grid));border-radius:0"></i>低</span><span style="display:inline-flex;align-items:center;gap:6px"><i style="background:var(--accent);border-radius:0"></i>高</span><span>单色 4 档明度阶梯</span></div>
-    </div>
-    <div class="card c4">
-      <div class="card-head"><b>任务队列 TOP</b><span class="tag">QUEUE TOP · TABLE</span></div>
-      <table class="list">
-        <thead><tr><th>任务</th><th class="r">优先级</th><th class="r">GPU·h</th><th>状态</th></tr></thead>
-        <tbody>
-          <tr><td>llm-pretrain-07</td><td class="r">P0</td><td class="r">1,842.5</td><td><span class="pill"><i></i>运行</span></td></tr>
-          <tr><td>vl-eval-batch</td><td class="r">P1</td><td class="r">640.0</td><td><span class="pill w"><i></i>排队</span></td></tr>
-          <tr><td>rlhf-align-12</td><td class="r">P0</td><td class="r">412.8</td><td><span class="pill"><i></i>运行</span></td></tr>
-          <tr><td>tts-distill-03</td><td class="r">P2</td><td class="r">96.2</td><td><span class="pill d"><i></i>重试</span></td></tr>
-          <tr><td>cv-aug-night</td><td class="r">P3</td><td class="r">51.7</td><td><span class="pill w"><i></i>排队</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="card c12">
-      <div class="card-head"><b>调度流水 · 过阻尼动效演示</b><span class="tag">M1–M3 · SPRING k=120 c=24</span></div>
-      <div style="height:56px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden" id="track">
-        <div id="block" style="position:absolute;left:0;top:8px;width:56px;height:38px;background:var(--accent);color:var(--page);display:flex;align-items:center;justify-content:center;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;will-change:transform">0%</div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:11px;color:var(--muted)" class="mono">
-        <span>OVERSHOOT <b id="over" style="color:var(--ink)">0.0%</b></span>
-        <span id="state">READY</span>
-        <span>落点 = 网格 · 静止帧 == 稳定帧</span>
-        <button class="btn" id="replayBtn" type="button" aria-pressed="false">REPLAY</button>
-      </div>
-    </div>
-  </main>
+  <article class="panel gpu-panel" id="gpu"><div class="panel-head"><span class="panel-title">GPU 节点状态</span><span class="panel-meta">NODE POOLS · 4 POOLS</span></div><div class="panel-body"><div class="gpu-grid">
+    <div class="gpu"><div class="gpu-top"><span>A100 · POOL A</span><i class="gpu-state"></i></div><div class="gpu-number">82<span style="font-size:10px;color:var(--muted)"> / 96</span></div><div class="gpu-caption">85.4% 利用率 · 训练集群</div><div class="gpu-bar"><i style="width:85.4%"></i></div></div>
+    <div class="gpu"><div class="gpu-top"><span>H100 · POOL B</span><i class="gpu-state"></i></div><div class="gpu-number">64<span style="font-size:10px;color:var(--muted)"> / 80</span></div><div class="gpu-caption">80.0% 利用率 · 大模型</div><div class="gpu-bar"><i style="width:80%"></i></div></div>
+    <div class="gpu"><div class="gpu-top"><span>L40S · POOL C</span><i class="gpu-state warn"></i></div><div class="gpu-number">41<span style="font-size:10px;color:var(--muted)"> / 64</span></div><div class="gpu-caption">64.1% 利用率 · 推理服务</div><div class="gpu-bar"><i style="width:64.1%"></i></div></div>
+    <div class="gpu"><div class="gpu-top"><span>L4 · POOL D</span><i class="gpu-state"></i></div><div class="gpu-number">32<span style="font-size:10px;color:var(--muted)"> / 48</span></div><div class="gpu-caption" data-zh="66.7% 利用率 · 轻量推理" data-en="66.7% utilization · lightweight inference">66.7% 利用率 · 轻量推理</div><div class="gpu-bar"><i style="width:66.7%"></i></div></div>
+  </div></div></article>
+  <article class="panel queue-panel" id="queue"><div class="panel-head"><span class="panel-title">任务队列</span><span class="panel-meta">PRIORITY QUEUE · TOP 4</span></div><div class="panel-body"><div class="queue-head"><span>任务名称</span><span>优先级</span><span style="text-align:right">GPU·h</span><span style="text-align:right">状态</span></div>
+    <div class="queue-row"><div><div class="job-name">llm-pretrain-07</div><div class="job-sub">JOB-20481 · 训练</div></div><span class="priority">P0</span><span class="gpu-hours">1,842</span><span class="status">运行中</span></div>
+    <div class="queue-row"><div><div class="job-name">vl-eval-batch</div><div class="job-sub">JOB-20479 · 评估</div></div><span class="priority">P1</span><span class="gpu-hours">640</span><span class="status wait">排队中</span></div>
+    <div class="queue-row"><div><div class="job-name">rlhf-align-12</div><div class="job-sub">JOB-20472 · 对齐</div></div><span class="priority">P0</span><span class="gpu-hours">412</span><span class="status">运行中</span></div>
+    <div class="queue-row"><div><div class="job-name">tts-distill-03</div><div class="job-sub">JOB-20468 · 蒸馏</div></div><span class="priority">P2</span><span class="gpu-hours">096</span><span class="status retry">重试中</span></div>
+  </div></article>
 
-  <div class="foot mono">
-    <span>OPS DEMO · FRONTEND-ENGINEERING 样板 · F MODE / DATA-DENSE</span>
-    <span>A1–A5 · M1–M3 · 单主色 ≤5% 面积 · tabular-nums</span>
-  </div>
+  <article class="panel activity-panel" id="activity"><div class="panel-head"><span class="panel-title">最近调度事件</span><span class="panel-meta">ACTIVITY LOG</span></div><div class="panel-body"><div class="activity-list">
+    <div class="activity"><div class="activity-icon">↗</div><div class="activity-main"><strong>llm-pretrain-07</strong> 已分配至 A100 Pool A，资源调度完成</div><span class="activity-time">刚刚</span></div>
+    <div class="activity"><div class="activity-icon">!</div><div class="activity-main"><strong>node-c-041</strong> 温度阈值告警，已自动迁移 2 个任务</div><span class="activity-time">4 分钟前</span></div>
+    <div class="activity"><div class="activity-icon">＋</div><div class="activity-main"><strong>vl-eval-batch</strong> 进入等待队列，优先级 P1</div><span class="activity-time">12 分钟前</span></div>
+  </div></div></article>
+  <article class="panel capacity-panel"><div class="panel-head"><span class="panel-title">调度效率</span><span class="panel-meta">SCHEDULER HEALTH</span></div><div class="panel-body"><div style="display:flex;justify-content:space-between;align-items:end"><div><div class="capacity-number">99.97<span style="font-size:12px;color:var(--muted)">%</span></div><div class="capacity-caption">调度服务可用性 · 近 30 天</div></div><span class="change">稳定</span></div><div style="display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin-top:18px" id="uptime" aria-label="近 30 天调度服务可用性"><!-- generated --></div><div style="display:flex;justify-content:space-between;color:var(--dim);font:9px var(--mono);margin-top:8px"><span>30 DAYS AGO</span><span>TODAY</span></div></div></article>
+</section>
+<footer class="footer"><span>NORTHSTAR OPS · COMPUTE CONTROL CENTER</span><span>DEMO DATA · NOT CONNECTED TO A LIVE CLUSTER</span></footer>
+</main>
 </div>
-
+<div class="toast" id="toast" role="status" aria-live="polite">演示数据已刷新</div>
 <script>
-  const root = document.documentElement;
-  const $ = id => document.getElementById(id);
-  const themeBtn = $("themeBtn"), modeBtn = $("modeBtn"), axisBtn = $("axisBtn"), liveBtn = $("liveBtn");
-  themeBtn.addEventListener("click", () => {
-    const toLight = root.getAttribute("data-theme") !== "light";
-    root.setAttribute("data-theme", toLight ? "light" : "dark");
-    themeBtn.textContent = toLight ? "DARK" : "LIGHT";
-    themeBtn.setAttribute("aria-pressed", String(toLight));
-  });
-  modeBtn.addEventListener("click", () => {
-    const toD = root.getAttribute("data-mode") !== "D";
-    root.setAttribute("data-mode", toD ? "D" : "F");
-    modeBtn.textContent = toD ? "MODE D" : "MODE F";
-    modeBtn.setAttribute("aria-pressed", String(toD));
-  });
-  axisBtn.addEventListener("click", () => {
-    const on = document.body.classList.toggle("show-axis");
-    axisBtn.setAttribute("aria-pressed", String(on));
-  });
-
-  // ---- heat cells ----
-  const heat = $("heat");
-  const cells = [];
-  for (let i = 0; i < 24; i++) {
-    const d = document.createElement("i");
-    heat.appendChild(d);
-    cells.push(d);
+(() => {
+ const $ = id => document.getElementById(id);
+ const root = document.documentElement;
+ const toast = $('toast');
+ let toastTimer;
+ function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800)}
+ const dictionaries={
+  zh:{'Workspace':'WORKSPACE'},
+  en:{
+   '主导航':'Main navigation','工作空间':'Workspace','总览':'Overview','资源池':'Resource pools','任务队列':'Job queue','调度事件':'Scheduling events','节点管理':'Node management','配额与用量':'Quota & usage','集群健康':'Cluster health','资源利用率':'Resource utilization','控制中心':'Control center','算力资源控制中心':'Compute control center','集群状态、资源效率与任务调度，一屏掌握。':'Cluster status, resource efficiency and workload scheduling at a glance.',
+   '在线计算节点':'Online compute nodes','较昨日同期':'vs. same time yesterday','GPU 平均利用率':'Avg. GPU utilization','目标区间 70–85%':'Target range 70–85%','等待中任务':'Queued jobs','过去 5 分钟':'Last 5 minutes','异常节点':'Degraded nodes','需关注':'Needs attention','3 个待处理事件':'3 events need attention','集群 GPU 利用率':'Cluster GPU utilization','较前一周期':'vs. previous period','GPU 利用率':'GPU utilization','显存利用率':'Memory utilization','资源池分布':'Capacity allocation','当前周期已分配算力时长':'Allocated compute hours this period','训练':'Training','推理':'Inference','渲染':'Rendering','空闲':'Idle','可用配额':'Available quota','GPU 节点状态':'GPU node status','85.4% 利用率 · 训练集群':'85.4% utilization · training cluster','80.0% 利用率 · 大模型':'80.0% utilization · foundation models','64.1% 利用率 · 推理服务':'64.1% utilization · inference services','任务名称':'Job name','优先级':'Priority','状态':'Status','运行中':'Running','排队中':'Queued','重试中':'Retrying','评估':'Evaluation','对齐':'Alignment','蒸馏':'Distillation','最近调度事件':'Recent scheduling events','已分配至 A100 Pool A，资源调度完成':'allocated to A100 Pool A; scheduling completed','温度阈值告警，已自动迁移 2 个任务':'thermal threshold alert; 2 jobs migrated automatically','进入等待队列，优先级 P1':'entered the queue at priority P1','刚刚':'Just now','4 分钟前':'4 min ago','12 分钟前':'12 min ago','调度效率':'Scheduler efficiency','调度服务可用性 · 近 30 天':'Scheduler availability · last 30 days','稳定':'Stable','演示数据已刷新':'Demo data refreshed','已切换浅色主题':'Light theme enabled','已切换深色主题':'Dark theme enabled','切换明暗主题':'Toggle color theme','切换主题':'Toggle theme','刷新演示数据':'Refresh demo data','刷新数据':'Refresh data','查看每小时 GPU 利用率':'Inspect hourly GPU utilization','近 30 天调度服务可用性':'Scheduler availability over the last 30 days','30 DAYS AGO':'30 DAYS AGO','TODAY':'TODAY','演示数据 · 未连接真实集群':'DEMO DATA · NOT CONNECTED TO A LIVE CLUSTER','需关注':'Needs attention','资源池':'Resource pools','算力资源控制中心':'Compute control center','集群运行概览':'Cluster overview','训练集群':'training cluster','大模型':'foundation models','推理服务':'inference services','轻量推理':'lightweight inference','资源调度完成':'scheduling completed','温度阈值告警':'thermal threshold alert','异常节点':'Degraded nodes','集群健康':'Cluster health','资源利用率':'Resource utilization','控制中心':'Control center','演示数据 · 未连接真实集群':'DEMO DATA · NOT CONNECTED TO A LIVE CLUSTER','任务队列':'Job queue','调度事件':'Scheduling events','节点管理':'Node management','配额与用量':'Quota & usage','集群 GPU 利用率':'Cluster GPU utilization','GPU 节点状态':'GPU node status','资源池分布':'Capacity allocation','最近调度事件':'Recent scheduling events','调度效率':'Scheduler efficiency'
   }
-  function heatLevel(h) { const base = h >= 10 && h <= 18 ? 3 : h >= 7 && h < 10 || h > 18 && h <= 21 ? 2 : 1; return Math.min(4, base + (Math.random() < 0.2 ? 1 : 0)); }
-  function paintHeat() {
-    cells.forEach((d, i) => {
-      d.className = "";
-      const lv = heatLevel(i);
-      if (lv > 1) d.classList.add("h" + lv);
-    });
-  }
-  paintHeat();
-
-  // ---- line chart: generated data + pointer crosshair ----
-  const W = 560, H = 120, L = 36, R = 556, T = 8, B = 112;
-  function genSeries(n, base, amp) {
-    const pts = [];
-    let v = base;
-    for (let i = 0; i < n; i++) {
-      v += (Math.random() - 0.48) * amp;
-      v = Math.max(0.15, Math.min(0.95, v));
-      pts.push(v);
-    }
-    return pts;
-  }
-  const seriesA = genSeries(24, 0.6, 0.12), seriesB = genSeries(24, 0.45, 0.1);
-  // fill paths
-  function buildPath(pts) {
-    const n = pts.length;
-    const px = i => L + (R - L) * i / (n - 1);
-    const py = v => B - (B - T) * v;
-    let d = "M" + px(0).toFixed(1) + " " + py(pts[0]).toFixed(1);
-    for (let i = 1; i < n; i++) {
-      const x0 = px(i-1), y0 = py(pts[i-1]), x1 = px(i), y1 = py(pts[i]);
-      const mx = (x0 + x1) / 2;
-      d += " C" + mx.toFixed(1) + " " + y0.toFixed(1) + " " + mx.toFixed(1) + " " + y1.toFixed(1) + " " + x1.toFixed(1) + " " + y1.toFixed(1);
-    }
-    return d;
-  }
-  $("lineA").setAttribute("d", buildPath(seriesA));
-  $("lineB").setAttribute("d", buildPath(seriesB));
-
-  // crosshair interaction
-  const hit = $("hit"), dot = $("dotA"), xhair = $("xhair"), tipT = $("tipT");
-  function onMove(ev) {
-    const rect = hit.getBoundingClientRect();
-    const rel = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
-    const idx = Math.round(rel * (seriesA.length - 1));
-    const px = L + (R - L) * idx / (seriesA.length - 1);
-    const py = B - (B - T) * seriesA[idx];
-    dot.setAttribute("cx", px); dot.setAttribute("cy", py);
-    xhair.setAttribute("x1", px); xhair.setAttribute("x2", px);
-    tipT.setAttribute("x", Math.min(px + 8, R - 64)); tipT.setAttribute("y", Math.max(py - 10, 16));
-    tipT.textContent = String(idx).padStart(2, "0") + ":00 · " + Math.round(seriesA[idx] * 100) + "%";
-  }
-  hit.addEventListener("pointermove", onMove);
-  hit.addEventListener("pointerleave", () => {
-    dot.setAttribute("r", "0"); xhair.setAttribute("y1", 8); xhair.setAttribute("y2", 112); tipT.textContent = "";
-  });
-  hit.addEventListener("pointerenter", () => dot.setAttribute("r", "4"));
-
-  // ---- live metrics (overdamped-ish drift, no layout shift) ----
-  let live = true, liveTimer = 0;
-  const fmt = n => n.toLocaleString("en-US");
-  function tick() {
-    if (!live) return;
-    const nodes = 1284 + Math.floor(Math.random() * 5 - 2);
-    const util = (74 + Math.random() * 5).toFixed(1);
-    const queue = 300 + Math.floor(Math.random() * 40);
-    const fault = 8 + Math.floor(Math.random() * 3);
-    $("mNodes").textContent = fmt(nodes);
-    $("mUtil").innerHTML = util + "<small>%</small>";
-    $("mQueue").textContent = fmt(queue);
-    $("mFault").textContent = fault;
-  }
-  function startLive() { live = true; liveTimer = setInterval(tick, 2400); }
-  function stopLive() { live = false; clearInterval(liveTimer); }
-  liveBtn.addEventListener("click", () => {
-    live = !live;
-    liveBtn.setAttribute("aria-pressed", String(live));
-    if (live) startLive(); else stopLive();
-  });
-  startLive();
-
-  // ---- overdamped spring ----
-  let raf = 0;
-  function spring() {
-    cancelAnimationFrame(raf);
-    const track = $("track"), block = $("block");
-    const dist = Math.max(64, track.clientWidth - 80);
-    let x = 0, v = 0, max = 0, last = performance.now();
-    const k = 120, c = 24, dt = 1/120;
-    function frame(now) {
-      const el = Math.min(0.05, (now - last)/1000); last = now;
-      const steps = Math.max(1, Math.round(el/dt)); const h = el/steps;
-      for (let i = 0; i < steps; i++) {
-        const a = -k*(x-1) - c*v;
-        v += a*h; x += v*h;
-        if (x > max) max = x;
-      }
-      block.style.transform = "translate3d(" + (x*dist).toFixed(2) + "px,0,0)";
-      block.textContent = (x*100).toFixed(0) + "%";
-      $("over").textContent = (Math.max(0, max-1)*100).toFixed(1) + "%";
-      const settled = Math.abs(x-1) < 0.002 && Math.abs(v) < 0.02;
-      $("state").textContent = settled ? "SETTLED ON GRID · ζ≈1.10" : "IN MOTION";
-      if (settled) {
-        block.style.transform = "translate3d(" + dist + "px,0,0)";
-        block.textContent = "100%";
-        return;
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    raf = requestAnimationFrame(frame);
-  }
-  $("replayBtn").addEventListener("click", spring);
-  window.addEventListener("resize", () => {
-    cancelAnimationFrame(raf);
-    const block = $("block");
-    block.style.transform = "translate3d(0,0,0)";
-    block.textContent = "0%";
-  });
-  spring();
+ };
+ let language='zh';
+ function applyLanguage(next){language=next;root.lang=next==='zh'?'zh-CN':'en';document.documentElement.dataset.lang=next;document.querySelectorAll('[data-zh][data-en]').forEach(el=>{el.textContent=el.dataset[next]});
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const raw=node.nodeValue,trim=raw.trim();if(dictionaries.en[trim])node.nodeValue=raw.replace(trim,dictionaries.en[trim]);else if(next==='zh'){const reverse=Object.entries(dictionaries.en).find(([,v])=>v===trim);if(reverse)node.nodeValue=raw.replace(trim,reverse[0]);}}
+  document.querySelectorAll('[aria-label],[title]').forEach(el=>{for(const attr of ['aria-label','title']){const v=el.getAttribute(attr);if(!v)continue;if(next==='en'&&dictionaries.en[v])el.setAttribute(attr,dictionaries.en[v]);else if(next==='zh'){const pair=Object.entries(dictionaries.en).find(([,en])=>en===v);if(pair)el.setAttribute(attr,pair[0])}}});
+  $('langBtn').textContent=next==='zh'?'EN':'中文';$('langBtn').setAttribute('aria-label',next==='zh'?'Switch language':'切换语言');document.title=next==='zh'?'Compute Control · 算力资源控制中心':'Compute Control · Compute Control Center';
+ }
+ $('langBtn').addEventListener('click',()=>{applyLanguage(language==='zh'?'en':'zh');notify(language==='zh'?'已切换至简体中文':'Language switched to English')});
+ $('themeBtn').addEventListener('click',()=>{const light=root.dataset.theme!=='light';root.dataset.theme=light?'light':'dark';notify(language==='zh'?(light?'已切换浅色主题':'已切换深色主题'):(light?'Light theme enabled':'Dark theme enabled'))});
+ $('refreshBtn').addEventListener('click',()=>{const n=1282+Math.floor(Math.random()*7);$('nodes').textContent=n.toLocaleString('en-US');$('util').textContent=(74+Math.random()*5).toFixed(1);$('queued').textContent=300+Math.floor(Math.random()*40);$('faults').textContent=String(7+Math.floor(Math.random()*4)).padStart(2,'0');$('chartCurrent').textContent=$('util').textContent+'%';notify(language==='zh'?'演示数据已刷新':'Demo data refreshed')});
+ document.querySelectorAll('[data-range]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-range]').forEach(b=>b.classList.toggle('active',b===btn));notify(language==='zh'?'时间范围：'+btn.dataset.range+'（演示视图）':'Range: '+btn.dataset.range+' (demo view)')}));
+ const a=[62,58,56,54,59,64,68,72,75,71,69,73,78,82,79,76,81,85,83,79,75,73,77,76];
+ const b=[49,48,52,51,54,57,61,64,67,65,63,66,69,72,70,68,72,74,73,70,68,66,69,68];
+ const x=i=>54+(666*i/23), y=v=>172-(v/100)*160;
+ function path(data){return data.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ')}
+ $('line').setAttribute('d',path(a));$('line2').setAttribute('d',path(b));$('area').setAttribute('d',path(a)+' L '+x(23)+' 172 L '+x(0)+' 172 Z');
+ const hit=$('chartHit'),point=$('point'),cross=$('cross'),tip=$('tooltip');
+ function showPoint(i){i=Math.max(0,Math.min(23,i));point.setAttribute('cx',x(i));point.setAttribute('cy',y(a[i]));point.setAttribute('opacity','1');cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('opacity','.7');tip.textContent=String(i).padStart(2,'0')+':00   '+a[i]+'.0%';hit.setAttribute('aria-valuenow',i);hit.setAttribute('aria-valuetext',i+':00, '+a[i]+' percent')}
+ hit.addEventListener('pointermove',e=>{const r=hit.getBoundingClientRect();showPoint(Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*23))});
+ hit.addEventListener('pointerleave',()=>{point.setAttribute('opacity','0');cross.setAttribute('opacity','0');tip.textContent=language==='zh'?'NOW   76.4%':'NOW   76.4%'});
+ hit.addEventListener('keydown',e=>{let i=Number(hit.getAttribute('aria-valuenow'));if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();showPoint(i+1)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();showPoint(i-1)}if(e.key==='Home'){e.preventDefault();showPoint(0)}if(e.key==='End'){e.preventDefault();showPoint(23)}});
+ const uptime=$('uptime');for(let i=0;i<30;i++){const el=document.createElement('i');el.style.cssText='display:block;height:24px;border-radius:3px;background:'+(i===11?'var(--amber)':'var(--lime)');el.style.opacity=i===11?'.65':String(.35+Math.random()*.55);el.title='Day '+(i+1)+(i===11?' · maintenance':' · operational');uptime.appendChild(el)}
+ applyLanguage('zh');
+ showPoint(23);
+})();
 </script>
-</body>
-</html>
+</body></html>

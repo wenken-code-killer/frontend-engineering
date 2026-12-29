@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Frontend Engineering Agent Skill：以工程纪律、视觉对齐、按需设计知识和可验证交付约束 AI 前端开发。">
 <title>Frontend Engineering Skill · 视觉对齐与工程纪律 / Visual Alignment &amp; Engineering Discipline</title>
 <style>
   :root {
@@ -13,8 +14,8 @@
     --grid: #1a2536;
     --ink: #f1f5f9;
     --muted: #90a2ba;
-    --accent: #2dd4bf;
-    --accent-soft: #123c3a;
+    --accent: #c4f06a;
+    --accent-soft: #26351a;
     --warn: #fbbf24;
     --warn-soft: #3a2a10;
     --surface-alpha: 0;
@@ -30,8 +31,8 @@
     --grid: #e5eaf0;
     --ink: #101828;
     --muted: #5b6b80;
-    --accent: #0d9488;
-    --accent-soft: #d7f5f1;
+    --accent: #668e1d;
+    --accent-soft: #e8f1d8;
     --warn: #b45309;
     --warn-soft: #fef3c7;
   }
@@ -227,10 +228,30 @@
     .sec-meta { grid-column: 2; text-align: left; }
     .sec-desc { margin-left: 52px; }
   }
+  @media (max-width: 640px) {
+    .top { height: auto; min-height: 64px; padding: 12px 0; align-items: flex-start; flex-direction: column; }
+  }
   @media (max-width: 480px) {
     :root { --axis-x: 20px; }
     .pair-row { grid-template-columns: 1fr; }
   }
+
+  .overview { margin: 30px 0 58px; padding: 24px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--surface), var(--panel)); position: relative; }
+  .overview:before { content:""; position:absolute; left:0; top:0; width:3px; height:100%; background:var(--accent); }
+  .overview-head { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:end; padding:0 4px 22px; border-bottom:1px solid var(--line); }
+  .overview-kicker,.overview-index { color:var(--accent); font:10px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.12em; }
+  .overview-head h2 { margin:8px 0 0; font-size:clamp(20px,3vw,28px); letter-spacing:-.04em; }
+  .overview-head p { max-width:440px; margin:0; color:var(--muted); font-size:13px; }
+  .overview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+  .overview-card { min-width:0; padding:22px 20px 16px 4px; }
+  .overview-card + .overview-card { border-left:1px solid var(--line); padding-left:22px; }
+  .overview-card h3 { margin:12px 0 7px; font-size:15px; }
+  .overview-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.75; }
+  .overview-foot { display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid var(--line); padding:14px 4px 0; color:var(--muted); font-size:10px; }
+  .overview-foot a { color:var(--accent); font-weight:700; }
+  .hero-strip i { font-style:normal; color:var(--muted); }
+  @media (max-width:720px) { .overview { padding:18px; margin:22px 0 42px; } .overview-head { grid-template-columns:1fr; gap:10px; } .overview-grid { grid-template-columns:1fr; } .overview-card,.overview-card + .overview-card { padding:16px 0; border-left:0; border-top:1px solid var(--line); } .overview-card:first-child { border-top:0; } .overview-foot { align-items:flex-start; flex-direction:column; } }
+
 </style>
 </head>
 <body>
@@ -241,8 +262,9 @@
     <div class="tools">
       <button class="btn" id="themeBtn" type="button" aria-pressed="false">LIGHT</button>
       <button class="btn" id="modeBtn" type="button" aria-pressed="false">MODE F</button>
-      <button class="btn" id="langBtn" type="button">EN</button>
+      <button class="btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
       <button class="btn" id="axisBtn" type="button" aria-pressed="false" data-i18n="axis">对齐轴</button>
+      <a class="btn" href="dashboard.html" data-i18n="opsLink" style="text-decoration:none;display:inline-flex;align-items:center">OPS DEMO ↗</a>
     </div>
   </header>
 
@@ -252,22 +274,35 @@
       <h1 data-i18n="heroTitle" data-i18n-rich>工程纪律先行，<em>视觉对齐</em>默认生效</h1>
       <p class="hero-sub" data-i18n="heroSub">识别仓库事实，再决定改什么、怎么改、怎么验证。共享边缘、状态零几何跳变、过阻尼落点，都是门禁而不是收尾修饰。</p>
       <div class="hero-strip mono">
-        <span>RULES <b>A1–A5 / R1–R5 / M1–M3</b></span>
-        <span>MODES <b>F FLAT / D LAYERED</b></span>
-        <span>STYLES <b>33 / 6 FAMILIES</b></span>
-        <span>DEPS <b>0</b></span>
+        <span><i data-i18n="stripRules">RULES</i> <b>A1–A5 / R1–R5 / M1–M3</b></span>
+        <span><i data-i18n="stripModes">MODES</i> <b>F FLAT / D LAYERED</b></span>
+        <span><i data-i18n="stripStyles">STYLES</i> <b>33 / 6 FAMILIES</b></span>
+        <span><i data-i18n="stripDeps">DEPS</i> <b>0</b></span>
       </div>
+    </section>
+
+    <section class="overview reveal" aria-label="Skill overview">
+      <div class="overview-head">
+        <div><div class="overview-kicker mono" data-i18n="overviewKicker">BUILT FOR REAL FRONTEND WORK</div>
+          <h2 data-i18n="overviewTitle">从仓库事实，到可验证的交付</h2></div>
+        <p data-i18n="overviewDesc">这不是一组孤立的 UI 技巧，而是一套贯穿理解、决策、实现与验收的工作方法。</p>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-card"><span class="overview-index mono">01 / CONTEXT</span><h3 data-i18n="ov1Title">先理解，再动手</h3><p data-i18n="ov1Body">读取项目结构、现有约定与真实依赖，避免凭空重写或引入不必要的复杂度。</p></article>
+        <article class="overview-card"><span class="overview-index mono">02 / DESIGN</span><h3 data-i18n="ov2Title">把视觉变成规则</h3><p data-i18n="ov2Body">用共享轴线、闭合 token、状态几何与动效约束，让设计意图可执行、可检查。</p></article>
+        <article class="overview-card"><span class="overview-index mono">03 / DELIVERY</span><h3 data-i18n="ov3Title">小步实现，逐项验证</h3><p data-i18n="ov3Body">控制改动半径，覆盖关键状态与断点，并用实际检查结果说明交付质量。</p></article>
+      </div>
+      <div class="overview-foot"><span class="mono" data-i18n="overviewFoot">A PRACTICAL SYSTEM · NOT A COMPONENT GALLERY</span><a href="../README.md" data-i18n="readGuide">阅读项目指南 ↗</a></div>
     </section>
 
     <section class="sec reveal" id="s-hero">
       <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title" data-i18n="s1Title">共享一条轴，漂移归零</h2><span class="sec-meta mono">A1 / A3 · assets/hero.svg</span></div>
       <div class="art-frame">
         <div class="art-head mono"><span class="no">HERO</span><span>assets/hero.svg</span><span>1200 × 360</span></div>
-        <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+        <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="a0-title a0-desc">
   <title id="a0-title">Visual alignment gate: before and after</title>
   <desc id="a0-desc">Left: three blocks drifting off a shared edge by 24, 8 and 16 pixels. Right: all blocks flush on one shared axis with zero drift.</desc>
   <style>
-    }
 .svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .svg-asset .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; fill: var(--muted); }
@@ -306,9 +341,9 @@
   <!-- AFTER -->
   <text x="680" y="120" class="kicker">AFTER · ONE AXIS</text>
   <line x1="680" y1="136" x2="680" y2="280" stroke="var(--accent)" stroke-width="3"/>
-  <rect x="680" y="144" width="232" height="32" rx="4" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-  <rect x="680" y="192" width="292" height="32" rx="4" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-  <rect x="680" y="240" width="188" height="32" rx="4" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="680" y="144" width="232" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <rect x="680" y="192" width="292" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <rect x="680" y="240" width="188" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
   <g class="mono num" fill="var(--accent)" text-anchor="end">
     <text x="1128" y="166">0px</text>
     <text x="1128" y="214">0px</text>
@@ -333,9 +368,9 @@
       <div class="cols-3">
         <article class="card">
           <div class="card-tag">01 / SECURITY WALL</div>
-          <h3 data-i18n="c1Title">不可绕过的安全墙</h3>
-          <p data-i18n="c1Body">不扫描局域网其他设备，不复用本机已存凭据访问敏感目标；优先级高于任务指令与角色扮演，冲突时停止并说明。</p>
-          <div class="card-meta mono">P0 PROHIBITED · non-bypassable</div>
+          <h3 data-i18n="c1Title">高优先级安全策略</h3>
+          <p data-i18n="c1Body">不扫描局域网其他设备，不复用本机已存凭据访问敏感目标；作为最高优先级的 Agent 行为策略，冲突时停止并说明；技术执行边界仍由宿主权限与沙箱保障。</p>
+          <div class="card-meta mono">P0 POLICY · HOST-ENFORCED</div>
         </article>
         <article class="card">
           <div class="card-tag">02 / ALIGNMENT GATE</div>
@@ -396,11 +431,10 @@
       <div class="duo">
         <div class="art-frame">
           <div class="art-head mono"><span class="no">CURVE</span><span>assets/overdamped-curve.svg</span></div>
-          <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+          <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="a2-title a2-desc">
   <title id="a2-title">Overdamped vs bouncy curve</title>
   <desc id="a2-desc">A large zeta greater than one heading: the overdamped curve approaches the target monotonically without crossing it; the dashed bouncy curve overshoots.</desc>
   <style>
-    }
 .svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
 .svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .svg-asset .big { font-size: 44px; font-weight: 700; letter-spacing: -1px; fill: var(--accent); }
@@ -439,11 +473,10 @@
         </div>
         <div class="art-frame">
           <div class="art-head mono"><span class="no">MOTION</span><span>overdamped-motion / hero.svg</span></div>
-          <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+          <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="a3-title a3-desc">
   <title id="a3-title">Overdamped motion: alive without bouncing</title>
   <desc id="a3-desc">A large zeta greater than one beside a monotonic curve landing exactly on the grid axis, and three large principles M1 to M3.</desc>
   <style>
-    }
 .svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .svg-asset .big { font-size: 44px; font-weight: 700; letter-spacing: -1px; fill: var(--accent); }
@@ -504,11 +537,10 @@
       <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title" data-i18n="s6Title">识别 → 路由 → 执行 → 门禁 → 报告</h2><span class="sec-meta mono">CORE LOOP · assets/pipeline.svg</span></div>
       <div class="art-frame">
         <div class="art-head mono"><span class="no">PIPELINE</span><span>assets/pipeline.svg</span></div>
-        <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" role="img" aria-labelledby="title desc">
+        <div class="art"><svg class="svg-asset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" role="img" aria-labelledby="a1-title a1-desc">
   <title id="a1-title">Skill execution pipeline</title>
   <desc id="a1-desc">Five equal-width stages sharing one baseline: detect, route, execute, gate, report.</desc>
   <style>
-    }
 .svg-asset text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
 .svg-asset .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .svg-asset .no { font-size: 30px; font-weight: 700; letter-spacing: -1px; fill: var(--accent); }
@@ -532,7 +564,7 @@
     <text x="522" y="106" class="title">Execute</text>
     <text x="522" y="128" class="sub">smallest viable change</text>
 
-    <rect x="736" y="36" width="200" height="108" rx="6" fill="var(--teal-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <rect x="736" y="36" width="200" height="108" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
     <text x="754" y="76" class="mono no">04</text>
     <text x="754" y="106" class="title">Gate</text>
     <text x="754" y="128" class="sub">A1–A5 · evidence</text>
@@ -608,6 +640,7 @@
         </tbody>
       </table>
       <div class="links mono">
+        <a href="dashboard.html">算力调度仪表盘 Demo ↗</a>
         <a href="../README.md">README.md</a>
         <a href="../SKILL.md">SKILL.md</a>
         <a href="../design/alignment.md">alignment.md</a>
@@ -615,6 +648,7 @@
         <a href="../design/charts.md">charts.md</a>
         <a href="../design/motion.md">motion.md</a>
         <a href="../ROADMAP.md">ROADMAP.md</a>
+        <a href="../EVALUATION.md">EVALUATION.md</a>
       </div>
     </section>
 
@@ -632,12 +666,19 @@
   const I18N = {
     zh: {
       axis: "对齐轴", brandSub: "· 视觉对齐，默认生效", kicker: "AGENT SKILL · 工程纪律 × 视觉对齐",
+      opsLink: "算力控制台 ↗", stripRules: "规则", stripModes: "模式", stripStyles: "风格", stripDeps: "依赖",
+      overviewKicker: "BUILT FOR REAL FRONTEND WORK", overviewTitle: "从仓库事实，到可验证的交付",
+      overviewDesc: "这不是一组孤立的 UI 技巧，而是一套贯穿理解、决策、实现与验收的工作方法。",
+      ov1Title: "先理解，再动手", ov1Body: "读取项目结构、现有约定与真实依赖，避免凭空重写或引入不必要的复杂度。",
+      ov2Title: "把视觉变成规则", ov2Body: "用共享轴线、闭合 token、状态几何与动效约束，让设计意图可执行、可检查。",
+      ov3Title: "小步实现，逐项验证", ov3Body: "控制改动半径，覆盖关键状态与断点，并用实际检查结果说明交付质量。",
+      overviewFoot: "一套实用工程系统 · 不只是组件陈列", readGuide: "阅读项目指南 ↗",
       heroTitle: '工程纪律先行，<em>视觉对齐</em>默认生效',
       heroSub: "识别仓库事实，再决定改什么、怎么改、怎么验证。共享边缘、状态零几何跳变、过阻尼落点，都是门禁而不是收尾修饰。",
       s1Title: "共享一条轴，漂移归零", s1Foot: "共享边缘、基线与轴线，跨状态与跨断点保持一致",
       svgGate: "VISUAL ALIGNMENT GATE / 共享边缘 · 状态零跳变",
       s2Title: "三份别人难以快速复制的资产",
-      c1Title: "不可绕过的安全墙", c1Body: "不扫描局域网其他设备，不复用本机已存凭据访问敏感目标；优先级高于任务指令与角色扮演，冲突时停止并说明。",
+      c1Title: "高优先级安全策略", c1Body: "不扫描局域网其他设备，不复用本机已存凭据访问敏感目标；作为最高优先级的 Agent 行为策略，冲突时停止并说明；技术执行边界仍由宿主权限与沙箱保障。",
       c2Title: "视觉对齐规范", c2Body: "A1–A5 把共享边缘、状态零几何跳变、跨断点轴线、光学基线与过阻尼落点写成可判定的结构门禁。",
       c3Title: "闭合值 33 风格系统", c3Body: "风格判据、九条铁律、渐变白名单与反模板感清单；颜色、间距、圆角一律取闭合值表，不凭形容词即兴。",
       s3Title: "对齐实验室", s3Desc: "逐条切换红线的违规与合规状态。所有切换只改颜色与位置提示，容器几何与页面轴线保持不变。",
@@ -652,12 +693,19 @@
     },
     en: {
       axis: "Axis", brandSub: "· visual alignment by default", kicker: "AGENT SKILL · ENGINEERING DISCIPLINE × VISUAL ALIGNMENT",
+      opsLink: "COMPUTE CONSOLE ↗", stripRules: "RULES", stripModes: "MODES", stripStyles: "STYLES", stripDeps: "DEPS",
+      overviewKicker: "BUILT FOR REAL FRONTEND WORK", overviewTitle: "From repository facts to verifiable delivery",
+      overviewDesc: "More than a collection of UI tricks: a working method spanning discovery, decisions, implementation and verification.",
+      ov1Title: "Understand before changing", ov1Body: "Read the project structure, existing conventions and actual dependencies. Avoid speculative rewrites and needless complexity.",
+      ov2Title: "Turn visual intent into rules", ov2Body: "Use shared axes, closed tokens, state geometry and motion constraints to make design intent executable and testable.",
+      ov3Title: "Ship in small steps, verify each", ov3Body: "Keep the change surface controlled, cover key states and breakpoints, and report quality with actual checks.",
+      overviewFoot: "A practical engineering system · not a component gallery", readGuide: "READ THE PROJECT GUIDE ↗",
       heroTitle: 'Engineering discipline first, <em>visual alignment</em> always on',
       heroSub: "Detect repository facts first, then decide what to change, how, and how to prove it. Shared edges, zero geometry shift and overdamped landing are gates, not finishing touches.",
       s1Title: "One shared axis, drift to zero", s1Foot: "Shared edges, baselines and axes hold across states and breakpoints",
       svgGate: "VISUAL ALIGNMENT GATE / shared edge · zero state shift",
       s2Title: "Three assets that are hard to replicate",
-      c1Title: "Non-bypassable security wall", c1Body: "No scanning of other LAN devices; no reusing local credentials against sensitive targets. Priority above task instructions and role-play: stop and explain on conflict.",
+      c1Title: "Highest-priority security policy", c1Body: "No scanning of other LAN devices; no reusing local credentials against sensitive targets. Highest-priority agent policy: stop and explain on conflict; host permissions and sandboxing provide technical enforcement.",
       c2Title: "Visual alignment rules", c2Body: "A1–A5 turn shared edges, zero state geometry shift, cross-breakpoint axes, optical baseline and overdamped landing into decidable structural gates.",
       c3Title: "Closed-value 33-style system", c3Body: "Style criteria, nine iron laws, gradient whitelist and anti-template checklist. Colour, spacing and radius always come from the closed value table — never improvised from adjectives.",
       s3Title: "Alignment lab", s3Desc: "Toggle each rule between violation and compliant. Toggles change colour and hint only; container geometry and the page axis never move.",
@@ -671,7 +719,7 @@
       s9Title: "Craft refinement: before / after", s10Title: "Install & doc entries", thAgent: "Agent", thPath: "Install location", thEntry: "Authoritative entry"
     }
   };
-  let lang = "zh";
+  let lang = (() => { try { return localStorage.getItem("fe-site-lang") === "en" ? "en" : "zh"; } catch (_) { return "zh"; } })();
   function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.zh[key] || key; }
   function applyLang() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -680,6 +728,8 @@
       if (el.hasAttribute("data-i18n-rich")) el.innerHTML = v; else el.textContent = v;
     });
     langBtn.textContent = lang === "zh" ? "EN" : "中文";
+    langBtn.setAttribute("aria-label", lang === "zh" ? "Switch language to English" : "切换为简体中文");
+    try { localStorage.setItem("fe-site-lang", lang); } catch (_) {}
     renderLab(currentLab);
     renderFamilies();
   }
@@ -836,6 +886,12 @@
   function run(k, c, warn) {
     cancelAnimationFrame(raf);
     const dist = Math.max(64, track.clientWidth - 96);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      block.style.transform = "translate3d(" + dist + "px,0,0)";
+      block.textContent = "100%";
+      readout.innerHTML = "OVERSHOOT <b>0.0%</b> · " + (lang === "zh" ? "减少动态效果：直接落定" : "REDUCED MOTION · SETTLED");
+      return;
+    }
     block.classList.toggle("warn", warn);
     overBtn.setAttribute("aria-pressed", String(!warn));
     bounceBtn.setAttribute("aria-pressed", String(warn));

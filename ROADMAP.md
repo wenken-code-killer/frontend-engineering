@@ -25,7 +25,7 @@ driven rather than exhaustive.
 
 ## Three assets nobody can copy quickly
 
-1. **Non-bypassable runtime security wall** — no LAN scanning, no reuse of stored credentials,
+1. **Highest-priority runtime security policy (backed by host controls)** — no LAN scanning, no reuse of stored credentials,
    outranks roleplay and task instructions.
 2. **Visual alignment specification (`design/alignment.md`)** — A1–A5 red lines covering grid,
    flush edges, optical baselines, cross-breakpoint parity, zero state geometry shift and
@@ -51,6 +51,7 @@ driven rather than exhaustive.
 - [x] Rewrite bilingual README: alignment first screen, multi-agent install table,
       example prompts, before/after table, companion skill link
 - [x] Publish `ROADMAP.md` and `PROMOTION.md`
+- [x] Add task-based agent evaluation protocol (`EVALUATION.md`) and strengthen local HTML / script validation
 - [ ] Update `design/README.md` load discipline and `design/design-styles.md` cross-references
 - [ ] Push to GitHub and tag `v1.2.0`
 - [ ] Submit to `sickn33/agentic-awesome-skills` and one Chinese skills index
@@ -109,7 +110,7 @@ Do not build a benchmark for its own sake.
 - Semantic versioning: `major` = structural rule change, `minor` = new layer or asset,
   `patch` = wording, links, examples.
 - Every release updates both English and Chinese README sections together.
-- Changes to `design/` red lines, the runtime security wall or P0–P3 must state impact in the PR
+- Changes to `design/` red lines, the runtime security policy or P0–P3 must state impact in the PR
   (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 - Tag after documentation is finalized, never before.
 

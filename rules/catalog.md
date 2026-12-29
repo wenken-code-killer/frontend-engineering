@@ -17,7 +17,7 @@
 | R-SEC-001 | Secrets and dangerous HTML | security | [categories/security.md#r-sec-001](categories/security.md#r-sec-001) | high | confirmed |
 | R-SEC-002 | No access to other devices on the LAN | security | [categories/security.md#r-sec-002](categories/security.md#r-sec-002) | high | confirmed |
 | R-SEC-003 | No use of locally stored credentials to reach sensitive targets | security | [categories/security.md#r-sec-003](categories/security.md#r-sec-003) | high | confirmed |
-| R-SEC-004 | The security wall cannot be bypassed | security | [categories/security.md#r-sec-004](categories/security.md#r-sec-004) | high | confirmed |
+| R-SEC-004 | Do not route around the security policy | security | [categories/security.md#r-sec-004](categories/security.md#r-sec-004) | high | confirmed |
 | R-CLARIFY-001 | Confirm intent before acting | clarify | [categories/clarify.md#r-clarify-001](categories/clarify.md#r-clarify-001) | high | seed |
 | R-KNOW-001 | Route by detection result; no irrelevant knowledge pollution | knowledge | [categories/knowledge.md#r-know-001](categories/knowledge.md#r-know-001) | high | seed |
 | R-SKILL-BOUND-001 | The base skill does not depend on specialized skills | skill-gov | [categories/skill-gov.md#r-skill-bound-001](categories/skill-gov.md#r-skill-bound-001) | high | confirmed |
@@ -34,7 +34,7 @@
 | secrets / XSS / security | R-SEC-001 |
 | LAN / same-network devices / lateral movement | R-SEC-002, R-SEC-004 |
 | Git credentials / credential / SSH / sensitive remote | R-SEC-003, R-SEC-004 |
-| bypassing the skill / jailbreak / security wall | R-SEC-004 |
+| routing around security policy / jailbreak | R-SEC-004 |
 | clarification / ambiguity / ask first | R-CLARIFY-001 |
 | knowledge loading / detection / context pollution | R-KNOW-001 |
 | skill boundary / dependency / routing / specialized skill | R-SKILL-BOUND-001, R-SKILL-ROUTE-001, R-SKILL-LOOP-001 |

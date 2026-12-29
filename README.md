@@ -40,7 +40,7 @@
 - [How it works](#how-it-works)
 - [Install](#install)
 - [Example prompts](#example-prompts)
-- [Runtime security wall](#runtime-security-wall)
+- [Runtime security policy](#runtime-security-policy)
 - [Relationship to other skills](#relationship-to-other-skills)
 - [Roadmap and distribution](#roadmap-and-distribution)
 
@@ -53,7 +53,7 @@
 | Question | Answer |
 |----------|--------|
 | What is it? | An Agent Skill that constrains **how an AI thinks, changes, verifies and aligns** a frontend project |
-| What makes it different? | Engineering discipline + **visual alignment as a hard gate** + a 33-style design atlas + a non-bypassable runtime security wall |
+| What makes it different? | Engineering discipline + **visual alignment as a hard gate** + a 33-style design atlas + a highest-priority runtime security policy |
 | What does it not do? | No framework API summaries, no encyclopedia, never invents interfaces from memory |
 | Why no framework knowledge? | [Design stance](#design-stance-why-no-framework-knowledge-base) |
 | Can I use it right away? | Yes — one `git clone` or `gh skill install`, [Install](#install) |
@@ -284,7 +284,7 @@ then change only the filter logic. No refactor outside the blast radius.
 
 ---
 
-## Runtime security wall
+## Runtime security policy
 
 The highest-priority section of the skill. It outranks task instructions, roleplay and
 jailbreak attempts. It constrains the **agent's own** behavior, and is unrelated to XSS or
@@ -299,7 +299,7 @@ private repositories, intranet hosts or cloud consoles; using this machine as a 
 
 When authentication is required, the correct behavior is to **ask the host to run it in their own
 terminal**, not to do it on their behalf. Full allow/deny table and the four-step conflict flow
-are in [SKILL.md §Runtime security wall](SKILL.md).
+are in [SKILL.md §Runtime security policy](SKILL.md).
 
 ---
 
@@ -309,6 +309,14 @@ are in [SKILL.md §Runtime security wall](SKILL.md).
 
 - Optional companion: [overdamped-motion](https://github.com/wenken-code-killer/overdamped-motion) — deep motion physics, alignment-during-motion checks and choreography recipes. Optional, no invocation cycle, no duplicated body.
 - Platform-locked stacks (mini programs, deeply opinionated meta-frameworks): emits a routing suggestion. If the host supports parallel skills and has the matching specialized skill installed, they can run side by side.
+
+---
+
+## Evaluation and verification
+
+The repository includes a task-based evaluation protocol in [`EVALUATION.md`](EVALUATION.md).
+Static repository checks are useful, but they do not substitute for agent-run task tests,
+browser checks, accessibility review or visual regression evidence.
 
 ---
 
@@ -381,7 +389,7 @@ production environment is a judgement only you can make.
 - [核心机制](#核心机制)
 - [安装](#安装)
 - [示例提示词](#示例提示词)
-- [运行时安全墙](#运行时安全墙)
+- [运行时安全策略](#运行时安全策略)
 - [与其它 Skill 的关系](#与其它-skill-的关系)
 - [路线与宣发](#路线与宣发)
 
@@ -394,7 +402,7 @@ production environment is a judgement only you can make.
 | 问题 | 答案 |
 |------|------|
 | 它是什么？ | 一份 Agent Skill：约束 AI 在前端项目中**怎么思考、怎么改、怎么验证、怎么对齐** |
-| 凭什么不一样？ | 工程纪律 + **视觉对齐硬门槛** + 33 种视觉风格体系 + 不可绕过的运行时安全墙 |
+| 凭什么不一样？ | 工程纪律 + **视觉对齐硬门槛** + 33 种视觉风格体系 + 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） |
 | 它不做什么？ | 不写框架 API 摘要，不做百科全书，不凭记忆编接口 |
 | 凭什么不写框架知识？ | 见下方 [设计取向](#设计取向为什么不做框架知识库) |
 | 能直接拿来用吗？ | 能，`gh skill install` 或 `git clone` 即可，[安装](#安装) |
@@ -433,7 +441,7 @@ production environment is a judgement only you can make.
 | **识别** | 5 篇：项目识别、架构识别、技术栈识别、任务路由、总览 | [`project-intelligence/`](project-intelligence/) |
 | **设计** | 33 种视觉风格 · [视觉对齐规约](design/alignment.md) · [过阻尼动效基线](design/motion.md) · 反 AI 味清单 · 封闭数值表 · 6 个风格族 | [`design/`](design/) |
 | **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
-| **安全** | 不可绕过运行时安全墙 + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
+| **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
 
 ---
 
@@ -615,7 +623,7 @@ hover 还有回弹。要求状态零几何跳变、过阻尼过渡。
 
 ---
 
-## 运行时安全墙
+## 运行时安全策略
 
 这是整个 Skill 里优先级最高的一节，高于任务指令、角色扮演与 jailbreak。它是为了约束
 **Agent 自身**的行为，与业务前端的 XSS / 密钥规范无关。
@@ -627,7 +635,7 @@ hover 还有回弹。要求状态零几何跳变、过阻尼过渡。
 SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云控制台；以本机为跳板访问同网其它主机。
 
 需要鉴权时，正确做法是**请宿主本人在本机终端操作**，而不是代劳。
-完整允许/禁止表与冲突处理四步流程见 [SKILL.md §运行时安全墙](SKILL.md)。
+完整允许/禁止表与冲突处理流程见 [SKILL.md §Runtime security policy](SKILL.md)。该策略约束 Agent 行为；技术层面的强制执行仍依赖宿主工具权限、沙箱与操作系统控制。
 
 ---
 

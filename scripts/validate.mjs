@@ -4,6 +4,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const root = path.resolve(process.argv[2] || ".");
 const files = [];
@@ -45,6 +46,33 @@ for (const f of files) {
     if (!s.includes("tabular-nums")) errs.push(`${rel}: missing tabular numerals`);
     if (/box-shadow\s*:\s*(?!inset)[^;]*\d+px\s+\d+px\s+\d+px/.test(s)) errs.push(`${rel}: blur shadow present`);
     if (/\b(linear|radial)-gradient\s*\(/.test(s)) errs.push(`${rel}: gradient present`);
+
+    // Check local navigation targets in HTML (Markdown links are checked below).
+    const htmlIds = new Set([...s.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+    const attrRe = /\b(?:href|src)=["']([^"']+)["']/g;
+    let attr;
+    while ((attr = attrRe.exec(s))) {
+      const target = attr[1];
+      if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(target)) continue;
+      if (target.startsWith("#")) {
+        if (!htmlIds.has(target.slice(1))) errs.push(`${rel}: missing HTML anchor ${target}`);
+        continue;
+      }
+      const pathname = target.split(/[?#]/)[0];
+      if (!pathname) continue;
+      if (!fs.existsSync(path.resolve(path.dirname(f), pathname))) errs.push(`${rel}: broken local HTML target ${target}`);
+    }
+    for (const match of s.matchAll(/\baria-labelledby="([^"]+)"/g)) {
+      for (const id of match[1].split(/\s+/)) {
+        if (id && !htmlIds.has(id)) errs.push(`${rel}: aria-labelledby target missing ${id}`);
+      }
+    }
+
+    // Parse inline scripts without executing browser code.
+    for (const match of s.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+      try { new vm.Script(match[1], { filename: `${rel}:inline-script` }); }
+      catch (error) { errs.push(`${rel}: inline script syntax: ${error.message}`); }
+    }
   }
 
   if (f.endsWith(".md")) {

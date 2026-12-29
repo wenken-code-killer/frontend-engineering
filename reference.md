@@ -9,7 +9,7 @@ An index of short articles that are stable and verified across multiple projects
 - Frontend security baseline → `SKILL.md` §Hard Constraints 6 · `rules/categories/security.md#r-sec-001`
 - Task detection and routing → `project-intelligence/task-routing.md`
 - Selecting among 33 design styles and their judgment criteria → `design/design-styles.md` §10 + the matching family file in `design/styles/`
-- Runtime security wall → `SKILL.md` §Runtime Security Wall · `rules/categories/security.md#r-sec-002`
+- Runtime security policy → `SKILL.md` §Runtime security policy · `rules/categories/security.md#r-sec-002`
 - Skill boundaries and routing → `SKILL.md` §Core Operating Model · §Tech Stack Stance
 
 New entries must be verified and confirmed; never write a single act of reasoning directly into this section.  
