@@ -97,6 +97,7 @@ explicit visual gates**. It is a set of constraints, not a prompt collection.
 | **Detection** | 5 documents: project detector, architecture detector, technology detector, task routing, README | [`project-intelligence/`](project-intelligence/) |
 | **Design** | 33 visual styles · [visual alignment spec](design/alignment.md) · [overdamped motion baseline](design/motion.md) · anti-AI-slop checklist · closed colour/spacing/radius values · 6 style family briefs | [`design/`](design/) |
 | **Rules & reference** | Candidate rule catalog, cross-project index, pitfalls, walkthroughs, closing checklist | [`rules/`](rules/), [`examples.md`](examples.md), [`pitfalls.md`](pitfalls.md) |
+| **Showcase & demo** | Bilingual (zh/en) showcase page: alignment lab, overdamped physics bench, F/D mode demos, 33-style family index · standalone compute-dispatch dashboard demo | [`site/`](site/) |
 | **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
 
 ---
@@ -449,6 +450,7 @@ production environment is a judgement only you can make.
 | **识别** | 5 篇：项目识别、架构识别、技术栈识别、任务路由、总览 | [`project-intelligence/`](project-intelligence/) |
 | **设计** | 33 种视觉风格 · [视觉对齐规约](design/alignment.md) · [过阻尼动效基线](design/motion.md) · 反 AI 味清单 · 封闭数值表 · 6 个风格族 | [`design/`](design/) |
 | **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
+| **展示与演示** | 中英双语展示页：对齐实验室、过阻尼物理实验台、F/D 模式演示、33 风格族索引 · 独立算力调度仪表台演示 | [`site/`](site/) |
 | **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
 
 ---
