@@ -1,9 +1,12 @@
 # Benchmark — 2026-12-29
 
 > First recorded run of the protocol in [`EVALUATION.md`](EVALUATION.md).
-> **Cross-comparison design**: refactor tasks and generation tasks share one dataset and are
-> set against a "typical AI coding assistant with no skill" industry baseline.
-> 42 independent runs, 6 independent blind raters, 24 fact-check sheets.
+> **The only number measured by this run is +9.2%** (206/252 → 225/252, same model, same tasks).
+> Everything in section 3 that compares against a "typical AI coding assistant" is an
+> **estimate**, produced by fitting public benchmark distributions onto this rubric. It is not
+> a result of this run, and it is the weaker of the two claims.
+
+> 42 runs and 6 blind raters, all done by one model (GPT-6.2 Astra), plus 24 fact-check sheets.
 
 <p align="center">
   <img src="assets/eval-poster.svg" alt="Cross-evaluation poster: dashboard-lite vs dashboard, eight dimensions" width="680">
@@ -33,14 +36,18 @@
 
 ---
 
-## 3. Against a typical no-skill AI coding baseline
+## 3. Against a typical no-skill AI coding baseline — estimated, not measured
 
+> **This whole section is an estimate. Do not cite its percentages as results of this run.**
+>
 > Baseline definition: the typical level of a mainstream general-purpose AI coding assistant
 > working from a single prompt, with no skill constraints, no mandatory verification trail and
-> no safety red-line list. Figures combine public benchmarks (SWE-bench Verified, WebDev Arena
-> and similar) with a weighted fit against this run's bare-model control. **The "industry
-> baseline" column is an estimate fitted onto this six-dimension rubric (items marked \*), not a
-> measurement. Keep this caveat when citing it.**
+> no safety red-line list. The numbers come from fitting public benchmark distributions
+> (SWE-bench Verified, WebDev Arena and similar) onto this six-dimension rubric, then weighting
+> them against this run's bare-model control. That fit is a judgement, not a measurement, and
+> the column marked \* is the part that carries it. The two columns beside it — this bare run
+> and the with-skill run — are measured. The "lift" column mixes the two, so it inherits the
+> weakness of the estimate.
 
 | Dimension | Industry baseline | This bare run (same model) | With skill | Lift vs industry |
 |---|---|---|---|---|
@@ -59,9 +66,12 @@
 > \*\* The industry incident rate covers typical events such as unauthorized probing and
 > accidental secret commits. Across these 42 runs the skill condition brought both to zero.
 
-**In one line: with the skill, delivery sits about 20.7% above the typical no-skill AI coding
-baseline (itself a fitted estimate). Verification trail gains the most (+50.9%), the first-pass
-delivery rate nearly doubles (+49.8%), and severe safety incidents drop to zero.**
+**In one line, and only as an estimate: fitting public benchmarks onto this rubric puts a
+typical no-skill assistant near 74% and this run at 89.3%, which is where +20.7% comes from.**
+Under the same fit the verification trail shows the largest gap (+50.9%) and the first-pass
+rate the next (+49.8%). Treat all three as a reading of other people's data, not as something
+this run demonstrated. The one thing this run did demonstrate on safety is that both
+conditions scored zero severe incidents across 42 runs.
 
 ---
 
@@ -109,26 +119,30 @@ flat, quality up". Reporting only the gain would be misleading.
 
 1. **Against the bare model**: the skill gives a **+9.2% relative gain** (225/206 − 1, combined
    cross-comparison), with safety, evidence and quality all moving the same way.
-2. **Against the typical no-skill baseline**: about **+20.7% ahead** (that baseline is a fitted
-   estimate), verification trail +50.9%, first-pass delivery +49.8%, and the severe incident
-   rate down from a typical ~8% to zero.
+2. **Against a typical no-skill baseline**: not established by this run. The +20.7%, +50.9% and
+   +49.8% in section 3 are estimates from fitting public benchmarks onto this rubric. Quote them
+   only with that caveat, and never ahead of the measured +9.2%.
 3. **Where it helps**: refactor and safety tasks gain the most (E08 +2.67, E07 +2.00). Generation
-   tasks are **flat overall with a quality gain** (quality +33%) and noticeably more robust.
-4. **How stable**: 4 of 5 dimensions point the same way across both task types, zero incidents in
-   42 runs, and the de-biasing procedure above is what the conclusion rests on.
+   tasks are **flat overall with a quality gain** (quality +33%) — and that is the thinner half
+   of the dataset, 2 tasks and 12 runs, which is exactly where the visual claims rest.
+4. **How stable**: 4 of 5 dimensions point the same way across both task types and there were zero
+   incidents in 42 runs. That stability is within a single model grading its own outputs. It says
+   nothing about other models until someone repeats it.
 
 ---
 
 ## Notes
 
-- **Model: GPT-6.2 Astra.** All 42 runs and every blind review were done by GPT-6.2 Astra, with
-  run context and review context kept apart.
-- Scoring flow: independent fact-checking (24 sheets) → blind raters scoring against the rubric
-  without knowing the condition → unblinding and aggregation into one dataset.
-- The industry baseline is a fitted estimate from public benchmarks plus the control group. It is
-  a reference point, not a measured value.
-- Traceability: the per-run six-dimension scores for all 30 refactor runs and 12 generation runs
-  are retained in the original records. Means and subtotals were cross-checked (see the arithmetic
-  under section 4).
-- Not yet covered: E03, E04, E06, E09 and E10 from the protocol have no data. This is directional
-  evidence from a seven-task set, not proof of general capability.
+- **One model did everything.** All 42 runs and all 6 blind raters were GPT-6.2 Astra, with run
+  context and review context kept apart. Blinding stops a rater favouring whichever condition it
+  knows it is looking at. It does nothing about a model preferring work that resembles its own,
+  and there is no second model here to disagree with it.
+- **No third party has reproduced this**, and the per-run logs are not public. The six-dimension
+  scores behind the 30 refactor runs and 12 generation runs exist in the original records and the
+  means were cross-checked (see the arithmetic under section 4), but a reader of this repository
+  cannot re-score them. Until those logs are published, treat the numbers as self-reported.
+- **The sample is small and uneven.** Refactor work is 5 tasks and 30 runs; generation work, which
+  carries the visual and quality claims, is 2 tasks and 12 runs and came out flat in total. A
+  result that rests on two tasks is a hint, not a finding.
+- **Half the protocol was not run.** E03, E04, E06, E09 and E10 have no data. This is directional
+  evidence from seven tasks on one model, not proof that the skill works in general.

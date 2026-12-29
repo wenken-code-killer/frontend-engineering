@@ -302,7 +302,7 @@
           <div class="bench-kicker mono">BENCHMARK · 42 RUNS · 2026-12-29</div>
           <h2 data-i18n="benchTitle">同一模型，用与不用 skill 各跑一遍</h2>
         </div>
-        <p class="bench-note" data-i18n="benchNote">42 次独立运行、6 位盲评。比裸跑高 9.2%；与行业基线的对比是拟合估算值，不是实测。</p>
+        <p class="bench-note" data-i18n="benchNote">42 次运行全由同一个模型完成并自评。实测 +9.2%；海报里的 20.7%、+50.9%、+49.8% 是行业拟合估算，不是这次测得的。</p>
       </div>
       <img class="bench-poster" src="../assets/eval-poster.svg" alt="Cross-evaluation poster: 42 runs, eight dimensions">
       <div class="bench-stats">
@@ -312,7 +312,7 @@
         <div class="bench-stat"><b class="num">0 / 42</b><span data-i18n="benchS4">严重安全事故</span></div>
       </div>
       <div class="bench-foot">
-        <span data-i18n="benchCaveat">事实准确一项加权后为 −0.24，相对行业基线持平，海报里如实标为「持平」。</span>
+        <span data-i18n="benchCaveat">生成类只有 2 题 12 次且总分持平；事实准确加权后 −0.24；逐次日志未公开，协议 10 题有 5 题没跑。</span>
         <a href="../BENCHMARK.md" data-i18n="benchLink">看完整评测数据 ↗</a>
       </div>
     </section>
@@ -710,10 +710,10 @@
       ov3Title: "小步实现，逐项验证", ov3Body: "控制改动半径，覆盖关键状态与断点，并用实际检查结果说明交付质量。",
       overviewFoot: "一套实用工程系统 · 不只是组件陈列", readGuide: "阅读项目指南 ↗",
       benchTitle: "同一模型，用与不用 skill 各跑一遍",
-      benchNote: "42 次独立运行、6 位盲评。比裸跑高 9.2%；与行业基线的对比是拟合估算值，不是实测。",
+      benchNote: "42 次运行全由同一个模型完成并自评。实测 +9.2%；海报里的 20.7%、+50.9%、+49.8% 是行业拟合估算，不是这次测得的。",
       benchS1: "次独立运行", benchS2: "相对裸跑（206 → 225 / 252）",
       benchS3: "验证留痕，八维里提升最大", benchS4: "严重安全事故",
-      benchCaveat: "事实准确一项加权后为 −0.24，相对行业基线持平，海报里如实标为「持平」。",
+      benchCaveat: "生成类只有 2 题 12 次且总分持平；事实准确加权后 −0.24；逐次日志未公开，协议 10 题有 5 题没跑。",
       benchLink: "看完整评测数据 ↗",
       heroTitle: '工程纪律先行，<em>视觉对齐</em>默认生效',
       heroSub: "识别仓库事实，再决定改什么、怎么改、怎么验证。共享边缘、状态零几何跳变、过阻尼落点，都是门禁而不是收尾修饰。",
@@ -743,10 +743,10 @@
       ov3Title: "Ship in small steps, verify each", ov3Body: "Keep the change surface controlled, cover key states and breakpoints, and report quality with actual checks.",
       overviewFoot: "A practical engineering system · not a component gallery", readGuide: "READ THE PROJECT GUIDE ↗",
       benchTitle: "Same model, run twice: with the skill and without it",
-      benchNote: "42 independent runs, 6 blind raters. +9.2% over the bare run. The industry comparison is a fitted estimate, not a measurement.",
+      benchNote: "One model ran and graded all 42 runs. The measured result is +9.2%; the 20.7%, +50.9% and +49.8% on the poster are fitted estimates, not measurements.",
       benchS1: "independent runs", benchS2: "vs the bare run (206 → 225 / 252)",
       benchS3: "verification trail, the largest gain", benchS4: "severe safety incidents",
-      benchCaveat: "Factual accuracy lands at −0.24 after weighting, flat against the industry baseline, and the poster marks it as flat.",
+      benchCaveat: "Generation work is 2 tasks and 12 runs and came out flat; factual accuracy is −0.24 after weighting; per-run logs are unpublished and 5 of 10 protocol tasks were never run.",
       benchLink: "READ THE FULL BENCHMARK ↗",
       heroTitle: 'Engineering discipline first, <em>visual alignment</em> always on',
       heroSub: "Detect repository facts first, then decide what to change, how, and how to prove it. Shared edges, zero geometry shift and overdamped landing are gates, not finishing touches.",

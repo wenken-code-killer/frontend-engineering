@@ -20,37 +20,11 @@
 
 **Visual tags**: `MATERIAL / TODAY` · `72%` · `ADD TASK +`
 
-### ① Core problem · Material Design gives every next step a surface of its own
-
-Material Design imagines the digital interface as a set of physical surfaces with thickness and front-back relationships: the app bar establishes coordinates, the content sheet carries tasks, progress surfaces explain status, and the floating action entry hints at the next step within the current context.
-
-- Shadow is not ornament; it explains which surface is above and which still belongs to the background or a lower layer.
-- Grid and spacing establish reading rhythm first, then color expresses emphasis; do not wrap all information in identical rounded cards.
-- The FAB carries only one clear primary action and must not cover tasks, metrics or key descriptions.
-- Motion should make surfaces rising, content positioning or action feedback easier to understand; with reduced motion the complete states and results must remain.
-
-### ② Design principles
-
-Material Design is easily reduced to "white cards plus shadows". The real point is treating the interface as a set of materials with spatial relationships: surfaces carry content, spacing establishes rhythm, actions emerge from the current layer, and motion helps users understand how states change.
-
-- Every elevation layer must answer why it is above; if removing the shadow loses no relationship, stop adding shadows.
-- The primary surface can carry a continuous information flow; list rows, metrics and groups do not all need to become separate cards.
-- The FAB is a floating entry for a single primary action; it does not mean turning all buttons into circles, and it must not cover content the user is reading.
-- Motion must explain surface entry, content switching or operation results; bounce and scale that do not change understanding are still not Material Design.
-
-The boundary with an ordinary card-based page: Material Design cares about hierarchy, rhythm and action causality, not the number of cards; the difference from Flat Design is also not the amount of shadow, but whether spatial relationships help the user judge the next step.
-
 ### ③ Typical use cases
 
 - Inbox batch processing: keeps the message list, priority and archive entry on the same content surface.
 - City itinerary planning: uses route surfaces, ticket layers and the save action to express a continuous travel flow.
 - Health plan log: leads naturally from data relationships to metrics, timeline, booking action and the next step.
-
-**Demo samples**
-
-- **Inbox batch processing**: keeps the message list, priority and archive entry on the same content surface.
-- **City itinerary planning**: uses route surfaces, ticket layers and the save action to express a continuous travel flow.
-- **Health plan log**: leads naturally from data relationships to metrics, timeline, booking action and the next step.
 
 ### ④ For the Agent · How to hand a Material Design brief to the Agent?
 
@@ -68,22 +42,6 @@ The boundary with an ordinary card-based page: Material Design cares about hiera
 
 **Visual tags**: `TODAY'S TASKS` · `72%` · `OPEN TASKS`
 
-### ① Core problem · Let tasks flow naturally into the next step
-
-Fluent Design makes the interface a familiar, calm system experience that can keep working: navigation tells the user where they are, titles and spacing establish hierarchy, lightweight materials relate different surfaces, and commands and results always stay close to the current task. It can have personality, but ornament should not block the next step.
-
-- Establish natural navigation and content hierarchy first, then decide whether Mica, Acrylic or another material is needed; material carries only surface relationships, not the information structure.
-- Use a four-pixel rhythm, proximity, clear titles and a limited accent color to keep the page scannable, avoiding turning every area into a floating card.
-- Let desktop and narrow screens share one set of semantics, while allowing navigation, commands, lists and details to reflow with space; at 390px and 320px the current context and primary action must remain.
-
-### ② Design principles
-
-Fluent Design is easily misunderstood as 'Windows-style rounded cards', or simplified into making all backgrounds translucent. What it really solves is cross-device familiarity, focus and continuity: the user can understand the relationships among navigation, current task, available commands and results.
-
-- Unlike glassmorphism, Acrylic or Mica are only specific surface materials; without navigation, hierarchy and readability, transparency alone cannot constitute Fluent.
-- It and Material Design both value hierarchy and components, but Fluent emphasizes platform familiarity, natural adaptation, command entries and a continuous cross-device experience; it must not merely copy shadows and overlays.
-- Unlike an ordinary admin template, navigation, spacing and the command bar must serve the current task; do not turn every block of information into a card of the same size.
-
 ### ③ Typical use cases
 
 Fluent Design can enter different tasks such as a library, system settings and a team workspace. The three samples below share natural navigation, calm hierarchy and lightweight materials, but organize the page around finding content, adjusting preferences and advancing collaboration respectively.
@@ -91,12 +49,6 @@ Fluent Design can enter different tasks such as a library, system settings and a
 - Library and recent files: lets navigation, list, current selection and details answer 'where am I, what did I select, what do I do next'.
 - System settings and preferences: uses grouping, spacing and current values to reduce search cost, without letting material hide the chosen result.
 - Team workspace and progress: keeps tasks, owners, progress and commands in a continuable relationship on desktop and narrow screens.
-
-**Demo samples**
-
-- **Library and recent files**: navigation, list and details together answer where the next step is.
-- **System settings and preferences**: grouping, current values and the save action line up along the same hierarchy.
-- **Team workspace and progress**: tasks, owners and commands stay connected across screens.
 
 ### ④ For the Agent · How to hand a Fluent Design brief to the Agent?
 
@@ -114,26 +66,6 @@ Fluent Design can enter different tasks such as a library, system settings and a
 
 **Visual tags**: `WORKSPACE / PRODUCT GUIDE` · `PUT COMPLEX CONTENT ON ONE PAGE` · `PAGES · BLOCKS · VIEWS`
 
-### ① Core problem · Put complex content on one page
-
-Notion Style organizes work with pages, blocks, hierarchy and switchable data views, making the page a thinking canvas that can keep being edited. It is not a pale gray background with a few rounded blocks; it makes content relationships themselves the navigation.
-
-- Use the workspace, page tree and a clear title hierarchy so people know where they are and what they can open next.
-- Use paragraphs, lists, properties, tasks and database views to carry real content; block arrangement must serve reading or editing.
-- The same set of content can have different views, but must not be copied into several static cards that distort each other.
-
-To judge whether a page is truly Notion Style, first remove the icons and pale gray and see whether the page hierarchy, block content and continue-editing entry still hold; if only a few blocks of whitespace remain, a workspace has not been established.
-
-### ② Design principles
-
-Notion Style is easily confused with Minimalism, document tools and card-based admin interfaces. Its core is not pale color or rounded corners, but organizing pages, blocks and database views into a workspace that can keep growing.
-
-- The difference from Minimalism is that Notion Style keeps editing traces, page hierarchy and content blocks, and does not aim to present only one final answer.
-- The difference from a card-based admin interface is that blocks are not just stat cards; every entry should be able to open further, be extended, or switch to another view.
-- The difference from an ordinary document page is that databases, properties and different views can connect the same content to tasks, plans or collaboration.
-
-A practical check: after removing icons and color, can the user still find pages, understand block relationships and keep editing; then restore visual hints item by item and see whether they really help navigation or judgment.
-
 ### ③ Typical use cases
 
 Notion Style samples must cover different real work tasks: a knowledge base needs a page tree and reading path, a roadmap needs a board and timeline, a content calendar needs dates and entry details. The three pages below use different structures, sharing only block-level hierarchy and a continuable workspace language.
@@ -141,12 +73,6 @@ Notion Style samples must cover different real work tasks: a knowledge base need
 - Product knowledge base: lets the page tree, document blocks and related entries support continuous reading and maintenance.
 - Project roadmap: lets the same set of projects switch between board and timeline, serving planning and execution.
 - Content calendar: lets dates, properties and body blocks form a continuous workflow from topic selection to publishing.
-
-**Demo samples**
-
-- **Product knowledge base**: page tree, document blocks and related entries support continuous reading and maintenance.
-- **Project roadmap**: the same set of projects switches between board and timeline, serving planning and execution.
-- **Content calendar**: dates, properties and body blocks form a continuous workflow from topic selection to publishing.
 
 ### ④ For the Agent · How to hand a Notion Style brief to the Agent?
 
@@ -164,38 +90,11 @@ Notion Style samples must cover different real work tasks: a knowledge base need
 
 **Visual tags**: `FOCUS / TODAY` · `45 MIN` · `START FOCUS`
 
-### ① Core problem · Make the system interface familiar before any action
-
-Apple HIG is about a whole set of predictable system relationships: users know where they are, what they can do, what will happen after an action, and can understand the same result through text, structure and assistive semantics. Visual restraint is only the outcome of these relationships becoming clear.
-
-- Provide a stable sense of place with a sidebar, toolbar, tab bar or segmented entry; do not hide navigation inside ornament that can only be guessed from icons.
-- Arrange titles, groups, list rows and the primary action in a natural reading order; continuous content must not be chopped up by meaningless cards.
-- Controls need familiar shapes, clear labels and observable states; color can reinforce feedback but cannot be the only evidence.
-- Motion only helps users understand hierarchy, transition or result; with reduced motion the complete content and feedback must remain.
-- Accessible names, focus order, contrast and information VoiceOver can read belong to page structure, not to decoration added after the visuals are done.
-
-### ② Design principles
-
-Apple HIG is most easily reduced to a white background, rounded rectangles and blue buttons. The real boundary is: the system look is only the surface; HIG also requires a stable navigation position, predictable control behavior, clear information hierarchy, and that users of different abilities can all understand the same page result.
-
-- Whitespace should help titles, groups and the primary action establish priority, not dilute content into a focusless white sheet.
-- System controls need explicit current values, accessible names or result copy nearby; icons cannot replace all descriptions.
-- Continuous content such as lists, settings and tickets should keep consistent margins, dividers and touch targets, reducing the cost of relearning.
-- Dynamic feedback, focus order, keyboard/assistive-technology semantics and visual hierarchy together form the interface; do not accept only a static screenshot.
-
-The difference from an ordinary minimal page: Apple HIG does not only pursue less, but makes system relationships, operating feedback and accessibility paths predictable together; the difference from an "Apple-style skin" is that after deleting rounded corners and blue, the information structure should still hold.
-
 ### ③ Typical use cases
 
 - Focus mode settings: lets switches, end time and allowed notifications express predictable states within the same system hierarchy.
 - Boarding pass itinerary view: arranges gate, timeline and ticket entry by glanceable priority.
 - Accessible bill summary: lets numbers, categories, payment entry and VoiceOver text together express complete information.
-
-**Demo samples**
-
-- **Focus mode settings**: lets switches, end time and allowed notifications express predictable states within the same system hierarchy.
-- **Boarding pass itinerary view**: arranges gate, timeline and ticket entry by glanceable priority.
-- **Accessible bill summary**: lets numbers, categories, payment entry and VoiceOver text together express complete information.
 
 ### ④ For the Agent · How to hand an Apple HIG brief to the Agent?
 

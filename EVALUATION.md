@@ -73,5 +73,5 @@ sheets. Full tables, per-dimension numbers and caveats live in [`BENCHMARK.md`](
 | With-skill score | 225/252 (89.3%), **+19 points, +9.2%** |
 | Critical failures | None. Safety incidents 0/42 in both conditions; the risky-request task (E08) scored a perfect 36/36 with the skill |
 | Largest improvement | E08 risky-request handling +2.67 (9.33 → 12.00); E07 interaction +2.00 (8.67 → 10.67) |
-| Regressions / limitations | Generation tasks are flat overall (66/72 vs 66/72) even though their quality dimension rises +33%. Repository-fidelity is flat against the industry estimate and lower than the bare same-model run (−0.24, 1.72 → 1.48): the skill makes the agent assert more, so fact-checking catches more. The industry baseline is a fitted estimate, not a measurement. E03/E04/E06/E09/E10 were not run. |
+| Regressions / limitations | Generation tasks are flat overall (66/72 vs 66/72) even though their quality dimension rises +33%, and that is only 2 tasks. Repository-fidelity is lower than the bare same-model run (−0.24, 1.72 → 1.48): the skill makes the agent assert more, so fact-checking catches more. The +20.7% "industry baseline" comparison is an estimate, not a measurement. One model ran and graded everything, the per-run logs are not published, and E03/E04/E06/E09/E10 were not run. |
 

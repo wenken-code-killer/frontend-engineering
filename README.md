@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <img src="assets/eval-poster.svg" alt="Cross-evaluation: 42 runs, +9.2% over the bare model, +20.7% over a typical no-skill baseline" width="680">
+  <img src="assets/eval-poster.svg" alt="Cross-evaluation poster: 42 runs on one model, +9.2% measured over the bare run" width="680">
 </p>
 
 <p align="center">
-  <a href="BENCHMARK.md"><strong>Read the benchmark</strong></a> · 42 runs on one model, with and without the skill<br>
-  Same model, same tasks: <strong>+9.2%</strong> over the bare run, and about <strong>+20.7%</strong> over a typical no-skill AI coding baseline (a fitted estimate — see the caveat in the benchmark).
+  <a href="BENCHMARK.md"><strong>Read the benchmark</strong></a> · 42 runs, one model, with and without the skill<br>
+  The measured result is <strong>+9.2%</strong> (206/252 → 225/252). A separate <strong>+20.7%</strong> figure compares against a typical no-skill baseline, but that baseline is <em>estimated</em> by fitting public benchmarks onto this rubric — not measured here.
 </p>
 
 <p align="center">
@@ -340,9 +340,20 @@ Static repository checks are useful, but they do not substitute for agent-run ta
 browser checks, accessibility review or visual regression evidence.
 
 The first recorded result is in [`BENCHMARK.md`](BENCHMARK.md): 42 runs on one model, 206/252
-without the skill against 225/252 with it (+9.2%). The
-[cross-evaluation poster](assets/eval-poster.svg) at the top of this page summarizes it. The
-industry-baseline comparison there is a fitted estimate and is marked as such.
+without the skill against 225/252 with it, a measured **+9.2%**. The
+[cross-evaluation poster](assets/eval-poster.svg) at the top of this page summarizes it.
+
+Read the headline number as **+9.2%**. The **+20.7%**, **+50.9%** and **+49.8%** shown against
+an "industry baseline" are estimates: public benchmark distributions fitted onto this rubric,
+not measurements from this run. The poster prints them in the same style as the measured
+numbers, which overstates how solid they are.
+
+The evidence is also narrow, and the benchmark says so. All 42 runs and all 6 blind raters
+were the same model, so the blinding only removes knowledge of which condition produced an
+output — it does not remove the model's bias toward its own work. There is no second model,
+no third-party replication, and the per-run logs are not published. Generation work, where the
+visual claims matter most, is 2 tasks and 12 runs and came out flat overall. Five of the ten
+protocol tasks were not run.
 
 ---
 
@@ -385,12 +396,12 @@ production environment is a judgement only you can make.
 </p>
 
 <p align="center">
-  <img src="assets/eval-poster.svg" alt="交叉评测海报：42 次运行，较裸模型 +9.2%，较普通无 skill 基线约 +20.7%" width="680">
+  <img src="assets/eval-poster.svg" alt="交叉评测海报：同一模型 42 次运行，较裸跑实测 +9.2%" width="680">
 </p>
 
 <p align="center">
-  <a href="BENCHMARK.md"><strong>看评测数据</strong></a> · 同一模型、同一批任务，用与不用 skill 各跑一遍<br>
-  比裸跑高 <strong>+9.2%</strong>，比市面普通 AI 开发基线约高 <strong>+20.7%</strong>（行业基线为拟合估算值，限定条件见评测文档）。
+  <a href="BENCHMARK.md"><strong>看评测数据</strong></a> · 同一模型、同一批任务，用与不用 skill 各跑 42 次<br>
+  实测结果是 <strong>+9.2%</strong>（206/252 → 225/252）。另有一个 <strong>+20.7%</strong> 是相对「市面普通 AI」基线的对比，但那个基线是把公开基准拟合到本次量表上的<strong>估算值</strong>，不是这次测出来的。
 </p>
 
 <p align="center">
@@ -708,8 +719,16 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 但替代不了真实跑任务、浏览器检查、无障碍审查和视觉回归证据。
 
 首轮实测结果在 [`BENCHMARK.md`](BENCHMARK.md)：同一模型 42 次运行，不用 skill 206/252，
-用 skill 225/252（+9.2%）。页面顶部的[交叉评测海报](assets/eval-poster.svg)是它的摘要。
-其中与行业基线的对比是拟合估算值，文档里已标明。
+用 skill 225/252，实测 **+9.2%**。页面顶部的[交叉评测海报](assets/eval-poster.svg)是它的摘要。
+
+主数字读 **+9.2%**。海报上相对「行业基线」的 **+20.7%**、**+50.9%**、**+49.8%** 都是估算：
+把公开基准的分布拟合到本次六维量表上，不是这次跑出来的。海报把它们和实测数字印成同样的样式，
+这夸大了它们的可靠程度。
+
+证据本身也窄，评测文档写明了这些限制。42 次运行和 6 位盲评员是同一个模型，盲评只消除了
+「知道这是哪个条件产出的」这一种偏见，消除不了模型偏向自己作品的倾向。没有第二个模型，
+没有第三方复现，逐次运行的原始日志也没有公开。视觉主张最依赖的生成类只有 2 道题 12 次运行，
+而且总分持平。协议里的 10 道题有 5 道没跑。
 
 ---
 

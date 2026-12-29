@@ -30,9 +30,9 @@
     <text x="242" y="44" font-size="10.5" fill="currentColor" fill-opacity="0.5">+19分</text>
 
     <rect x="324" y="0" width="154" height="58" rx="8" fill="#0b0e12" stroke="#26313d" stroke-width="1" />
-    <text x="338" y="21" font-size="10.5" fill="#8d9aa7">vs 行业普通 AI 基线</text>
-    <text x="338" y="45" font-size="20" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+20.7%</text>
-    <text x="424" y="44" font-size="10" fill="#8d9aa7">综合领先</text>
+    <text x="338" y="21" font-size="10.5" fill="#8d9aa7">同模型实测 · 206→225/252</text>
+    <text x="338" y="45" font-size="20" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+9.2%</text>
+    <text x="412" y="44" font-size="10" fill="#8d9aa7">本次测得</text>
 
     <rect x="488" y="0" width="144" height="58" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
     <text x="502" y="21" font-size="10.5" fill="currentColor" fill-opacity="0.6">严重安全事故</text>
@@ -124,9 +124,9 @@
     <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
     <rect class="grow" style="animation-delay:.15s" x="154" y="11" width="205.4" height="8" rx="3" fill="#c4f06a" />
     <line class="tick" style="animation-delay:.7s" x1="341.9" y1="1" x2="341.9" y2="20" stroke="currentColor" stroke-width="1.6" />
-    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">74→81.7→89.3%</text>
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">74*→81.7→89.3%</text>
     <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
-    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+20.7%</text>
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">估算</text>
   </g>
 
   <g transform="translate(0, 439)">
@@ -274,7 +274,7 @@
   <g transform="translate(24, 868)">
     <rect x="0" y="0" width="632" height="36" rx="8" fill="#0b0e12" stroke="#26313d" stroke-width="1" />
     <text x="316" y="22.5" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2f5">
-      比市面普通 AI 开发整体高 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">20.7%</tspan> · 验证留痕 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">+50.9%</tspan> · 一次交付通过率 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">+49.8%</tspan> · 事故率<tspan fill="#c4f06a">归零</tspan>
+      本次实测 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">+9.2%</tspan>（206→225/252）· 事故 <tspan fill="#c4f06a">0/42</tspan> · 20.7% / +50.9% / +49.8% 均为行业拟合估算
     </text>
   </g>
 </svg>
