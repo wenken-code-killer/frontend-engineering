@@ -24,8 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Build deploy directory
+        run: |
+          mkdir -p deploy/assets
+          cp -r site/. deploy/
+          cp -r assets/. deploy/assets/
+          sed -i 's|\.\./assets/|assets/|g' deploy/*.html
+          base="https://github.com/${GITHUB_REPOSITORY}/blob/main"
+          sed -i "s|href=\"\.\./README\.md\"|href=\"$base/README.md\"|g" deploy/*.html
+          sed -i "s|href=\"\.\./SKILL\.md\"|href=\"$base/SKILL.md\"|g" deploy/*.html
+          sed -i "s|href=\"\.\./ROADMAP\.md\"|href=\"$base/ROADMAP.md\"|g" deploy/*.html
+          sed -i "s|href=\"\.\./EVALUATION\.md\"|href=\"$base/EVALUATION.md\"|g" deploy/*.html
+          sed -i "s|href=\"\.\./design/|href=\"$base/design/|g" deploy/*.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: deploy
       - uses: actions/deploy-pages@v4
         id: deployment
