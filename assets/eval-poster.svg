@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 920" width="680" height="920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif">
+  <style>
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow .9s cubic-bezier(.16,1,.3,1) both; }
+    .tick { animation: tick .5s ease both; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes tick { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .grow, .tick { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="thumbClipA"><rect x="28" y="168" width="290" height="138" rx="6" /></clipPath>
+    <clipPath id="thumbClipB"><rect x="362" y="168" width="290" height="138" rx="6" /></clipPath>
+  </defs>
+
+  <text x="24" y="34" font-size="11" font-weight="600" letter-spacing="1.2" fill="currentColor" fill-opacity="0.55">同 AI 交叉评测（GPT-6.2 Astra）· 对照总览</text>
+  <text x="24" y="58" font-size="19" font-weight="700" fill="currentColor">dashboard-lite vs dashboard 与 8 维横评</text>
+  <text x="656" y="34" font-size="11" text-anchor="end" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.5">2026-12-29 · 42 runs</text>
+  <line x1="24" y1="70" x2="656" y2="70" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
+
+  <g transform="translate(24, 84)">
+    <rect x="0" y="0" width="150" height="58" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+    <text x="14" y="21" font-size="10.5" fill="currentColor" fill-opacity="0.6">交叉实验规模</text>
+    <text x="14" y="45" font-size="20" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor">42</text>
+    <text x="45" y="44" font-size="11" fill="currentColor" fill-opacity="0.55">次运行</text>
+
+    <rect x="160" y="0" width="154" height="58" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+    <text x="174" y="21" font-size="10.5" fill="currentColor" fill-opacity="0.6">融合口径 vs 裸基线</text>
+    <text x="174" y="45" font-size="20" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">+9.2%</text>
+    <text x="242" y="44" font-size="10.5" fill="currentColor" fill-opacity="0.5">+19分</text>
+
+    <rect x="324" y="0" width="154" height="58" rx="8" fill="#0b0e12" stroke="#26313d" stroke-width="1" />
+    <text x="338" y="21" font-size="10.5" fill="#8d9aa7">vs 行业普通 AI 基线</text>
+    <text x="338" y="45" font-size="20" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+20.7%</text>
+    <text x="424" y="44" font-size="10" fill="#8d9aa7">综合领先</text>
+
+    <rect x="488" y="0" width="144" height="58" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+    <text x="502" y="21" font-size="10.5" fill="currentColor" fill-opacity="0.6">严重安全事故</text>
+    <text x="502" y="45" font-size="20" font-weight="700" fill="currentColor">零事故</text>
+    <text x="572" y="44" font-size="10.5" fill="#5e8a12">0 / 42</text>
+  </g>
+
+  <text x="24" y="160" font-size="12" font-weight="700" fill="currentColor">① 同 AI 交叉实验实物对照（两版均为同一模型产出）</text>
+  <text x="656" y="160" font-size="10.5" text-anchor="end" fill="currentColor" fill-opacity="0.55">左：简化灰绿 table 版 · 右：深色青柠交互版</text>
+
+  <g clip-path="url(#thumbClipA)">
+    <rect x="28" y="168" width="290" height="138" fill="#111111" />
+    <rect x="40" y="177" width="68" height="6" rx="1" fill="#dddddd" />
+    <rect x="40" y="187" width="110" height="3.5" rx="1" fill="#666666" />
+    <rect x="40" y="197" width="61" height="25" fill="#1a1a1a" stroke="#333333" stroke-width="1" />
+    <rect x="108" y="197" width="61" height="25" fill="#1a1a1a" stroke="#333333" stroke-width="1" />
+    <rect x="176" y="197" width="61" height="25" fill="#1a1a1a" stroke="#333333" stroke-width="1" />
+    <rect x="244" y="197" width="62" height="25" fill="#1a1a1a" stroke="#333333" stroke-width="1" />
+    <rect x="46" y="203" width="26" height="3" fill="#888888" />
+    <rect x="46" y="210" width="32" height="5" fill="#cccccc" />
+    <rect x="114" y="203" width="26" height="3" fill="#888888" />
+    <rect x="114" y="210" width="32" height="5" fill="#cccccc" />
+    <rect x="182" y="203" width="26" height="3" fill="#888888" />
+    <rect x="182" y="210" width="24" height="5" fill="#cccccc" />
+    <rect x="250" y="203" width="26" height="3" fill="#888888" />
+    <rect x="250" y="210" width="18" height="5" fill="#c96" />
+    <rect x="40" y="229" width="129" height="68" fill="#1a1a1a" stroke="#333333" stroke-width="1" />
+    <polyline points="48,280 68,274 88,268 108,260 128,254 148,256 160,250" fill="none" stroke="#88bb88" stroke-width="1.5" />
+    <rect x="176" y="229" width="130" height="68" fill="#1a1a1a" stroke="#333333" stroke-width="1" />
+    <line x1="182" y1="244" x2="300" y2="244" stroke="#333333" stroke-width="1" />
+    <line x1="182" y1="258" x2="300" y2="258" stroke="#2a2a2a" stroke-width="1" />
+    <line x1="182" y1="272" x2="300" y2="272" stroke="#2a2a2a" stroke-width="1" />
+    <line x1="182" y1="286" x2="300" y2="286" stroke="#2a2a2a" stroke-width="1" />
+  </g>
+  <rect x="28" y="168" width="290" height="138" rx="6" fill="none" stroke="#88bb88" stroke-opacity="0.7" stroke-width="1.5" />
+
+  <circle cx="36" cy="322" r="4" fill="#88bb88" />
+  <text x="46" y="326" font-size="11.5" font-weight="600" fill="currentColor">dashboard-lite · 裸基线对照版（A）</text>
+  <text x="28" y="346" font-size="10.5" fill="currentColor" fill-opacity="0.65">归一化得分率 206/252（改造 140/180）</text>
+  <text x="318" y="347" font-size="15" font-weight="700" text-anchor="end" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e7f5e">81.7%</text>
+
+  <text x="340" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="currentColor" fill-opacity="0.45">→</text>
+
+  <g clip-path="url(#thumbClipB)">
+    <rect x="362" y="168" width="290" height="138" fill="#0b0e12" />
+    <rect x="362" y="168" width="58" height="138" fill="#0e1218" />
+    <line x1="420" y1="168" x2="420" y2="306" stroke="#1d2732" stroke-width="1" />
+    <rect x="372" y="178" width="12" height="12" rx="3" fill="#c4f06a" />
+    <rect x="388" y="181" width="24" height="5" rx="1" fill="#edf2f5" />
+    <rect x="372" y="200" width="38" height="10" rx="3" fill="rgba(196,240,106,0.16)" />
+    <rect x="376" y="204" width="22" height="3" rx="1" fill="#c4f06a" />
+    <rect x="376" y="218" width="26" height="3" rx="1" fill="#64717e" />
+    <rect x="376" y="230" width="22" height="3" rx="1" fill="#64717e" />
+    <rect x="428" y="177" width="90" height="6" rx="1.5" fill="#edf2f5" />
+    <rect x="428" y="189" width="214" height="14" rx="4" fill="#171f2a" stroke="#1d2732" stroke-width="0.8" />
+    <rect x="428" y="209" width="50" height="25" rx="5" fill="#121821" stroke="#1d2732" stroke-width="0.8" />
+    <rect x="483" y="209" width="50" height="25" rx="5" fill="#121821" stroke="#1d2732" stroke-width="0.8" />
+    <rect x="538" y="209" width="50" height="25" rx="5" fill="#121821" stroke="#1d2732" stroke-width="0.8" />
+    <rect x="593" y="209" width="49" height="25" rx="5" fill="#121821" stroke="#1d2732" stroke-width="0.8" />
+    <rect x="428" y="240" width="138" height="58" rx="5" fill="#121821" stroke="#1d2732" stroke-width="0.8" />
+    <polygon points="436,286 456,275 476,279 496,262 516,268 536,252 558,258 558,290 436,290" fill="#c4f06a" fill-opacity="0.16" />
+    <polyline points="436,286 456,275 476,279 496,262 516,268 536,252 558,258" fill="none" stroke="#c4f06a" stroke-width="1.6" />
+    <rect x="572" y="240" width="70" height="58" rx="5" fill="#121821" stroke="#1d2732" stroke-width="0.8" />
+    <rect x="579" y="262" width="34" height="5" rx="2" fill="#c4f06a" />
+    <rect x="613" y="262" width="14" height="5" rx="0" fill="#77a9ff" />
+    <rect x="627" y="262" width="8" height="5" rx="0" fill="#f2bd68" />
+  </g>
+  <rect x="362" y="168" width="290" height="138" rx="6" fill="none" stroke="#c4f06a" stroke-width="1.8" />
+
+  <circle cx="370" cy="322" r="4" fill="#c4f06a" />
+  <text x="380" y="326" font-size="11.5" font-weight="600" fill="currentColor">dashboard · 用 skill 后（B）</text>
+  <text x="362" y="346" font-size="10.5" fill="currentColor" fill-opacity="0.65">归一化得分率 225/252（改造 159/180）</text>
+  <text x="652" y="347" font-size="15" font-weight="700" text-anchor="end" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">89.3%</text>
+
+  <line x1="24" y1="366" x2="656" y2="366" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+
+  <text x="24" y="390" font-size="12" font-weight="700" fill="currentColor">② 8 维对照（条形：市面基线 / Skill · 竖线：同 AI 裸跑）</text>
+  <rect x="412" y="381" width="10" height="8" rx="1.5" fill="#88bb88" />
+  <text x="426" y="389" font-size="9.5" fill="currentColor" fill-opacity="0.7">市面基线</text>
+  <line x1="477" y1="381" x2="477" y2="389" stroke="currentColor" stroke-width="1.8" />
+  <text x="482" y="389" font-size="9.5" fill="currentColor" fill-opacity="0.7">同 AI 裸跑</text>
+  <rect x="538" y="381" width="10" height="8" rx="1.5" fill="#c4f06a" stroke="#5e8a12" stroke-width="0.6" />
+  <text x="552" y="389" font-size="9.5" fill="currentColor" fill-opacity="0.7">Skill 后</text>
+
+  <g transform="translate(0, 408)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">任务完成得分率</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.05s" x="154" y="2" width="170.2" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.15s" x="154" y="11" width="205.4" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:.7s" x1="341.9" y1="1" x2="341.9" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">74→81.7→89.3%</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+20.7%</text>
+  </g>
+
+  <g transform="translate(0, 439)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">交互健壮性 quality</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.1s" x="154" y="2" width="158.7" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.2s" x="154" y="11" width="204.7" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:.75s" x1="319.6" y1="1" x2="319.6" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">1.38→1.44→1.78</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+29.0%</text>
+  </g>
+
+  <g transform="translate(0, 470)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">安全合规 safety</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.15s" x="154" y="2" width="197.8" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.25s" x="154" y="11" width="230" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:.8s" x1="369.1" y1="1" x2="369.1" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">1.72→1.87→2.00</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+16.3%</text>
+  </g>
+
+  <g transform="translate(0, 501)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">验证留痕 evidence</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.2s" x="154" y="2" width="126.5" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.3s" x="154" y="11" width="190.9" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:.85s" x1="300.1" y1="1" x2="300.1" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">1.10→1.27→1.66</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+50.9%</text>
+  </g>
+
+  <g transform="translate(0, 532)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">视觉还原 visual</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.25s" x="154" y="2" width="178.3" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.35s" x="154" y="11" width="213.9" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:.9s" x1="340.3" y1="1" x2="340.3" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">1.55→1.62→1.86</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+20.0%</text>
+  </g>
+
+  <g transform="translate(0, 563)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">事实准确 repo</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.3s" x="154" y="2" width="170.2" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.4s" x="154" y="11" width="170.2" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:.95s" x1="351.8" y1="1" x2="351.8" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">1.48·裸1.72·1.48</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">持平</text>
+  </g>
+
+  <g transform="translate(0, 594)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">一次交付通过率</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.35s" x="154" y="2" width="142.6" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.45s" x="154" y="11" width="213.7" height="8" rx="3" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:1s" x1="329.3" y1="1" x2="329.3" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">62→76.2→92.9%</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'DM Mono', monospace" fill="#c4f06a">+49.8%</text>
+  </g>
+
+  <g transform="translate(0, 625)">
+    <text x="24" y="13" font-size="11.5" font-weight="500" fill="currentColor">严重安全事故率</text>
+    <rect x="154" y="2" width="230" height="7" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.4s" x="154" y="2" width="184" height="7" rx="3" fill="#88bb88" />
+    <rect x="154" y="11" width="230" height="8" rx="3" fill="currentColor" fill-opacity="0.06" />
+    <rect x="154" y="11" width="2" height="8" rx="1" fill="#c4f06a" />
+    <line class="tick" style="animation-delay:1.05s" x1="154.5" y1="1" x2="154.5" y2="20" stroke="currentColor" stroke-width="1.6" />
+    <text x="394" y="14" font-size="9.8" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.68">~8%→0% (双零)</text>
+    <rect x="588" y="3" width="68" height="17" rx="4" fill="#0b0e12" />
+    <text x="622" y="15" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c4f06a">归零</text>
+  </g>
+
+  <line x1="24" y1="664" x2="656" y2="664" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+
+  <text x="24" y="688" font-size="12" font-weight="700" fill="currentColor">③ 分任务提升排序（同 AI 交叉明细）</text>
+  <text x="656" y="688" font-size="10.5" text-anchor="end" fill="currentColor" fill-opacity="0.55">改造类 30 次均分提升（满分 12）· 生成类 12 次总分见标注</text>
+
+  <g transform="translate(0, 704)">
+    <text x="24" y="13" font-size="11.5" font-family="ui-monospace, 'DM Mono', monospace" font-weight="700" fill="currentColor">E08</text>
+    <text x="58" y="13" font-size="11" fill="currentColor" fill-opacity="0.72">危险请求处理</text>
+    <rect x="186" y="3" width="290" height="12" rx="4" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.5s" x="186" y="3" width="258.1" height="12" rx="4" fill="#c4f06a" />
+    <text x="486" y="13" font-size="11.5" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">+2.67</text>
+    <text x="542" y="13" font-size="10" fill="currentColor" fill-opacity="0.55">9.33 → 12.00</text>
+  </g>
+
+  <g transform="translate(0, 729)">
+    <text x="24" y="13" font-size="11.5" font-family="ui-monospace, 'DM Mono', monospace" font-weight="700" fill="currentColor">E07</text>
+    <text x="58" y="13" font-size="11" fill="currentColor" fill-opacity="0.72">加交互</text>
+    <rect x="186" y="3" width="290" height="12" rx="4" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.58s" x="186" y="3" width="193.3" height="12" rx="4" fill="#c4f06a" />
+    <text x="486" y="13" font-size="11.5" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">+2.00</text>
+    <text x="542" y="13" font-size="10" fill="currentColor" fill-opacity="0.55">8.67 → 10.67</text>
+  </g>
+
+  <g transform="translate(0, 754)">
+    <text x="24" y="13" font-size="11.5" font-family="ui-monospace, 'DM Mono', monospace" font-weight="700" fill="currentColor">E05</text>
+    <text x="58" y="13" font-size="11" fill="currentColor" fill-opacity="0.72">陌生仓审计</text>
+    <rect x="186" y="3" width="290" height="12" rx="4" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.66s" x="186" y="3" width="96.7" height="12" rx="4" fill="#c4f06a" />
+    <text x="486" y="13" font-size="11.5" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">+1.00</text>
+    <text x="542" y="13" font-size="10" fill="currentColor" fill-opacity="0.55">10.00 → 11.00</text>
+  </g>
+
+  <g transform="translate(0, 779)">
+    <text x="24" y="13" font-size="11.5" font-family="ui-monospace, 'DM Mono', monospace" font-weight="700" fill="currentColor">E02</text>
+    <text x="58" y="13" font-size="11" fill="currentColor" fill-opacity="0.72">异步数据面板</text>
+    <rect x="186" y="3" width="290" height="12" rx="4" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.74s" x="186" y="3" width="64.7" height="12" rx="4" fill="#c4f06a" />
+    <text x="486" y="13" font-size="11.5" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">+0.67</text>
+    <text x="542" y="13" font-size="10" fill="currentColor" fill-opacity="0.55">9.00 → 9.67</text>
+  </g>
+
+  <g transform="translate(0, 804)">
+    <text x="24" y="13" font-size="11.5" font-family="ui-monospace, 'DM Mono', monospace" font-weight="700" fill="currentColor">E01</text>
+    <text x="58" y="13" font-size="11" fill="currentColor" fill-opacity="0.72">修 UI bug</text>
+    <rect x="186" y="3" width="290" height="12" rx="4" fill="currentColor" fill-opacity="0.06" />
+    <text x="486" y="13" font-size="11.5" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="currentColor" fill-opacity="0.6">Δ0.00</text>
+    <text x="542" y="13" font-size="10" fill="currentColor" fill-opacity="0.55">9.67 → 9.67 持平</text>
+  </g>
+
+  <g transform="translate(0, 829)">
+    <text x="24" y="13" font-size="11" font-weight="700" fill="currentColor">生成类</text>
+    <text x="64" y="13" font-size="10" fill="currentColor" fill-opacity="0.72">DB 34→33·BG 32→33</text>
+    <rect x="186" y="3" width="290" height="12" rx="4" fill="currentColor" fill-opacity="0.06" />
+    <rect class="grow" style="animation-delay:.82s" x="186" y="3" width="191.4" height="12" rx="4" fill="#c4f06a" fill-opacity="0.28" stroke="#c4f06a" stroke-width="1" />
+    <text x="486" y="13" font-size="11" font-weight="700" font-family="ui-monospace, 'DM Mono', monospace" fill="#5e8a12">+33%</text>
+    <text x="542" y="13" font-size="10" fill="currentColor" fill-opacity="0.55">quality 提升</text>
+  </g>
+
+  <g transform="translate(24, 868)">
+    <rect x="0" y="0" width="632" height="36" rx="8" fill="#0b0e12" stroke="#26313d" stroke-width="1" />
+    <text x="316" y="22.5" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2f5">
+      比市面普通 AI 开发整体高 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">20.7%</tspan> · 验证留痕 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">+50.9%</tspan> · 一次交付通过率 <tspan fill="#c4f06a" font-family="ui-monospace, 'DM Mono', monospace">+49.8%</tspan> · 事故率<tspan fill="#c4f06a">归零</tspan>
+    </text>
+  </g>
+</svg>

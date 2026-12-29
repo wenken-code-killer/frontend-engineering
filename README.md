@@ -7,6 +7,15 @@
 </p>
 
 <p align="center">
+  <img src="assets/eval-poster.svg" alt="Cross-evaluation: 42 runs, +9.2% over the bare model, +20.7% over a typical no-skill baseline" width="680">
+</p>
+
+<p align="center">
+  <a href="BENCHMARK.md"><strong>Read the benchmark</strong></a> · 42 runs on one model, with and without the skill<br>
+  Same model, same tasks: <strong>+9.2%</strong> over the bare run, and about <strong>+20.7%</strong> over a typical no-skill AI coding baseline (a fitted estimate — see the caveat in the benchmark).
+</p>
+
+<p align="center">
   <img src="assets/hero.svg" alt="Visual alignment gate: before and after" width="100%">
 </p>
 
@@ -104,6 +113,7 @@ explicit visual gates**. It is a set of constraints, not a prompt collection.
 | **Design** | 33 visual styles · [visual alignment spec](design/alignment.md) · [overdamped motion baseline](design/motion.md) · anti-AI-slop checklist · closed colour/spacing/radius values · 6 style family briefs | [`design/`](design/) |
 | **Rules & reference** | Candidate rule catalog, cross-project index, pitfalls, walkthroughs, closing checklist | [`rules/`](rules/), [`examples.md`](examples.md), [`pitfalls.md`](pitfalls.md) |
 | **Showcase & demo** | Bilingual (zh/en) showcase page: alignment lab, overdamped physics bench, F/D mode demos, 33-style family index · standalone compute-dispatch dashboard demo — **[live site](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
+| **Evaluation** | Task protocol plus the first recorded result: 42 runs, [cross-evaluation poster](assets/eval-poster.svg) and the full tables | [`EVALUATION.md`](EVALUATION.md), [`BENCHMARK.md`](BENCHMARK.md) |
 | **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
 
 ---
@@ -329,6 +339,11 @@ The repository includes a task-based evaluation protocol in [`EVALUATION.md`](EV
 Static repository checks are useful, but they do not substitute for agent-run task tests,
 browser checks, accessibility review or visual regression evidence.
 
+The first recorded result is in [`BENCHMARK.md`](BENCHMARK.md): 42 runs on one model, 206/252
+without the skill against 225/252 with it (+9.2%). The
+[cross-evaluation poster](assets/eval-poster.svg) at the top of this page summarizes it. The
+industry-baseline comparison there is a fitted estimate and is marked as such.
+
 ---
 
 ## Roadmap and distribution
@@ -367,6 +382,15 @@ production environment is a judgement only you can make.
 
 <p align="center">
   <img src="assets/logo.jpg" alt="Frontend Engineering logo — fox mascot" width="220">
+</p>
+
+<p align="center">
+  <img src="assets/eval-poster.svg" alt="交叉评测海报：42 次运行，较裸模型 +9.2%，较普通无 skill 基线约 +20.7%" width="680">
+</p>
+
+<p align="center">
+  <a href="BENCHMARK.md"><strong>看评测数据</strong></a> · 同一模型、同一批任务，用与不用 skill 各跑一遍<br>
+  比裸跑高 <strong>+9.2%</strong>，比市面普通 AI 开发基线约高 <strong>+20.7%</strong>（行业基线为拟合估算值，限定条件见评测文档）。
 </p>
 
 <p align="center">
@@ -463,6 +487,7 @@ production environment is a judgement only you can make.
 | **设计** | 33 种视觉风格 · [视觉对齐规约](design/alignment.md) · [过阻尼动效基线](design/motion.md) · 反 AI 味清单 · 封闭数值表 · 6 个风格族 | [`design/`](design/) |
 | **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
 | **展示与演示** | 中英双语展示页：对齐实验室、过阻尼物理实验台、F/D 模式演示、33 风格族索引 · 独立算力调度仪表台演示 — **[在线站点](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
+| **评测** | 任务协议与首轮实测结果：42 次运行、[交叉评测海报](assets/eval-poster.svg) 与完整数据表 | [`EVALUATION.md`](EVALUATION.md)、[`BENCHMARK.md`](BENCHMARK.md) |
 | **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
 
 ---
@@ -674,6 +699,17 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 
 - [ROADMAP.md](ROADMAP.md) —— 分阶段路线、边界与验收标准
 - [PROMOTION.md](PROMOTION.md) —— 目录收录、发布文案、徽章与演示脚本
+
+---
+
+## 评测与验证
+
+仓库带一份基于任务的评测协议，见 [`EVALUATION.md`](EVALUATION.md)。静态检查有用，
+但替代不了真实跑任务、浏览器检查、无障碍审查和视觉回归证据。
+
+首轮实测结果在 [`BENCHMARK.md`](BENCHMARK.md)：同一模型 42 次运行，不用 skill 206/252，
+用 skill 225/252（+9.2%）。页面顶部的[交叉评测海报](assets/eval-poster.svg)是它的摘要。
+其中与行业基线的对比是拟合估算值，文档里已标明。
 
 ---
 

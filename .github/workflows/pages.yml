@@ -35,6 +35,7 @@ jobs:
           sed -i "s|href=\"\.\./SKILL\.md\"|href=\"$base/SKILL.md\"|g" deploy/*.html
           sed -i "s|href=\"\.\./ROADMAP\.md\"|href=\"$base/ROADMAP.md\"|g" deploy/*.html
           sed -i "s|href=\"\.\./EVALUATION\.md\"|href=\"$base/EVALUATION.md\"|g" deploy/*.html
+          sed -i "s|href=\"\.\./BENCHMARK\.md\"|href=\"$base/BENCHMARK.md\"|g" deploy/*.html
           sed -i "s|href=\"\.\./design/|href=\"$base/design/|g" deploy/*.html
       - uses: actions/upload-pages-artifact@v3
         with:

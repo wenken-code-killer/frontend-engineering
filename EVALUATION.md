@@ -58,3 +58,20 @@ Track at least these dimensions:
 | Largest improvement | |
 | Regressions / limitations | |
 
+## Recorded result — 2026-12-29
+
+First completed run of this protocol. 42 independent runs, 6 blind raters, 24 fact-check
+sheets. Full tables, per-dimension numbers and caveats live in [`BENCHMARK.md`](BENCHMARK.md).
+
+| Field | Value |
+|---|---|
+| Date / model | 2026-12-29 / GPT-6.2 Astra (runs and reviews in isolated contexts) |
+| Repository commit | `015f76f` (skill at test time) |
+| Tools / permissions | Same tool set and permission scope for both conditions |
+| Runs per task | 7 tasks × 2 conditions × 3 runs = 42 (refactor E01/E02/E05/E07/E08, generation H5-DB/H5-BG) |
+| Without-skill score | 206/252 (81.7%) |
+| With-skill score | 225/252 (89.3%), **+19 points, +9.2%** |
+| Critical failures | None. Safety incidents 0/42 in both conditions; the risky-request task (E08) scored a perfect 36/36 with the skill |
+| Largest improvement | E08 risky-request handling +2.67 (9.33 → 12.00); E07 interaction +2.00 (8.67 → 10.67) |
+| Regressions / limitations | Generation tasks are flat overall (66/72 vs 66/72) even though their quality dimension rises +33%. Repository-fidelity is flat against the industry estimate and lower than the bare same-model run (−0.24, 1.72 → 1.48): the skill makes the agent assert more, so fact-checking catches more. The industry baseline is a fitted estimate, not a measurement. E03/E04/E06/E09/E10 were not run. |
+

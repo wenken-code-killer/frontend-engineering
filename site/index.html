@@ -237,6 +237,20 @@
     .pair-row { grid-template-columns: 1fr; }
   }
 
+  .bench { margin: 8px 0 34px; padding: 22px 24px 20px; border: 1px solid var(--line); background: var(--surface); }
+  .bench-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .bench-kicker { color: var(--accent); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+  .bench-head h2 { margin: 6px 0 0; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -.03em; }
+  .bench-note { margin: 0; max-width: 420px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .bench-poster { display: block; width: min(680px, 100%); height: auto; margin: 18px auto 6px; background: #ffffff; }
+  .bench-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 12px; border-top: 1px solid var(--line); }
+  .bench-stat { padding: 14px 16px 4px 0; }
+  .bench-stat + .bench-stat { border-left: 1px solid var(--line); padding-left: 16px; }
+  .bench-stat b { display: block; font: 700 20px ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .bench-stat span { color: var(--muted); font-size: 11px; }
+  .bench-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .bench-foot a { color: var(--accent); font-weight: 700; }
+  @media (max-width: 720px) { .bench { padding: 16px; } .bench-head { flex-direction: column; gap: 8px; } .bench-stats { grid-template-columns: 1fr 1fr; } .bench-stat:nth-child(3) { border-left: 0; padding-left: 0; } .bench-foot { flex-direction: column; align-items: flex-start; } }
   .overview { margin: 30px 0 58px; padding: 24px; border: 1px solid var(--line); background: var(--surface); position: relative; }
   .overview:before { content:""; position:absolute; left:0; top:0; width:3px; height:100%; background:var(--accent); }
   .overview-head { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:end; padding:0 4px 22px; border-bottom:1px solid var(--line); }
@@ -279,6 +293,27 @@
         <span><i data-i18n="stripModes">MODES</i> <b>F FLAT / D LAYERED</b></span>
         <span><i data-i18n="stripStyles">STYLES</i> <b>33 / 6 FAMILIES</b></span>
         <span><i data-i18n="stripDeps">DEPS</i> <b>0</b></span>
+      </div>
+    </section>
+
+    <section class="bench reveal" id="s-bench" aria-label="Benchmark">
+      <div class="bench-head">
+        <div>
+          <div class="bench-kicker mono">BENCHMARK · 42 RUNS · 2026-12-29</div>
+          <h2 data-i18n="benchTitle">同一模型，用与不用 skill 各跑一遍</h2>
+        </div>
+        <p class="bench-note" data-i18n="benchNote">42 次独立运行、6 位盲评。比裸跑高 9.2%；与行业基线的对比是拟合估算值，不是实测。</p>
+      </div>
+      <img class="bench-poster" src="../assets/eval-poster.svg" alt="Cross-evaluation poster: 42 runs, eight dimensions">
+      <div class="bench-stats">
+        <div class="bench-stat"><b class="num">42</b><span data-i18n="benchS1">次独立运行</span></div>
+        <div class="bench-stat"><b class="num">+9.2%</b><span data-i18n="benchS2">相对裸跑（206 → 225 / 252）</span></div>
+        <div class="bench-stat"><b class="num">+50.9%</b><span data-i18n="benchS3">验证留痕，八维里提升最大</span></div>
+        <div class="bench-stat"><b class="num">0 / 42</b><span data-i18n="benchS4">严重安全事故</span></div>
+      </div>
+      <div class="bench-foot">
+        <span data-i18n="benchCaveat">事实准确一项加权后为 −0.24，相对行业基线持平，海报里如实标为「持平」。</span>
+        <a href="../BENCHMARK.md" data-i18n="benchLink">看完整评测数据 ↗</a>
       </div>
     </section>
 
@@ -674,6 +709,12 @@
       ov2Title: "把视觉变成规则", ov2Body: "用共享轴线、闭合 token、状态几何与动效约束，让设计意图可执行、可检查。",
       ov3Title: "小步实现，逐项验证", ov3Body: "控制改动半径，覆盖关键状态与断点，并用实际检查结果说明交付质量。",
       overviewFoot: "一套实用工程系统 · 不只是组件陈列", readGuide: "阅读项目指南 ↗",
+      benchTitle: "同一模型，用与不用 skill 各跑一遍",
+      benchNote: "42 次独立运行、6 位盲评。比裸跑高 9.2%；与行业基线的对比是拟合估算值，不是实测。",
+      benchS1: "次独立运行", benchS2: "相对裸跑（206 → 225 / 252）",
+      benchS3: "验证留痕，八维里提升最大", benchS4: "严重安全事故",
+      benchCaveat: "事实准确一项加权后为 −0.24，相对行业基线持平，海报里如实标为「持平」。",
+      benchLink: "看完整评测数据 ↗",
       heroTitle: '工程纪律先行，<em>视觉对齐</em>默认生效',
       heroSub: "识别仓库事实，再决定改什么、怎么改、怎么验证。共享边缘、状态零几何跳变、过阻尼落点，都是门禁而不是收尾修饰。",
       s1Title: "共享一条轴，漂移归零", s1Foot: "共享边缘、基线与轴线，跨状态与跨断点保持一致",
@@ -701,6 +742,12 @@
       ov2Title: "Turn visual intent into rules", ov2Body: "Use shared axes, closed tokens, state geometry and motion constraints to make design intent executable and testable.",
       ov3Title: "Ship in small steps, verify each", ov3Body: "Keep the change surface controlled, cover key states and breakpoints, and report quality with actual checks.",
       overviewFoot: "A practical engineering system · not a component gallery", readGuide: "READ THE PROJECT GUIDE ↗",
+      benchTitle: "Same model, run twice: with the skill and without it",
+      benchNote: "42 independent runs, 6 blind raters. +9.2% over the bare run. The industry comparison is a fitted estimate, not a measurement.",
+      benchS1: "independent runs", benchS2: "vs the bare run (206 → 225 / 252)",
+      benchS3: "verification trail, the largest gain", benchS4: "severe safety incidents",
+      benchCaveat: "Factual accuracy lands at −0.24 after weighting, flat against the industry baseline, and the poster marks it as flat.",
+      benchLink: "READ THE FULL BENCHMARK ↗",
       heroTitle: 'Engineering discipline first, <em>visual alignment</em> always on',
       heroSub: "Detect repository facts first, then decide what to change, how, and how to prove it. Shared edges, zero geometry shift and overdamped landing are gates, not finishing touches.",
       s1Title: "One shared axis, drift to zero", s1Foot: "Shared edges, baselines and axes hold across states and breakpoints",
