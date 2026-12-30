@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>frontend-engineering · social preview 1280×640</title>
+<style>
+  :root {
+    --page: #080d16;
+    --surface: #0d1420;
+    --line: #263349;
+    --ink: #f1f5f9;
+    --muted: #90a2ba;
+    --accent: #c4f06a;
+    --accent-soft: #26351a;
+    --axis-x: 64px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1280px; height: 640px; overflow: hidden;
+    background: var(--page); color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .card {
+    position: relative; width: 100%; height: 100%;
+    padding: 48px 64px 40px calc(var(--axis-x) + 32px);
+    display: flex; flex-direction: column;
+  }
+  .axis {
+    position: absolute; left: var(--axis-x); top: 48px; bottom: 40px;
+    width: 2px; background: var(--accent);
+  }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .top img { width: 48px; height: 48px; border-radius: 10px; display: block; }
+  .top .name { font-size: 13px; font-weight: 700; letter-spacing: .14em; }
+  .top .tag { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+
+  .kicker { margin-top: 40px; font-size: 13px; font-weight: 700; letter-spacing: .18em; color: var(--accent); }
+  h1 { margin: 16px 0 0; font-size: 54px; line-height: 1.06; letter-spacing: -.035em; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 860px; }
+
+  .stats { display: flex; gap: 16px; margin-top: 32px; }
+  .stat { border: 1px solid var(--line); background: var(--surface); padding: 12px 16px; min-width: 0; }
+  .stat b { display: block; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .stat span { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .cmd { font-size: 14px; color: var(--ink); }
+  .cmd i { font-style: normal; color: var(--accent); margin-right: 8px; }
+  .repo { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="axis" aria-hidden="true"></span>
+
+  <div class="top">
+    <img src="logo.jpg" alt="Frontend Engineering fox mascot">
+    <span class="name mono">FRONTEND-ENGINEERING</span>
+    <span class="tag mono">AGENT SKILL · FRAMEWORK-AGNOSTIC · MIT</span>
+  </div>
+
+  <div class="kicker mono">ENGINEERING DISCIPLINE FIRST · VISUAL ALIGNMENT BY DEFAULT</div>
+  <h1>Stops AI from inventing APIs,<br><em>drifting pixels and bouncing motion.</em></h1>
+  <p class="sub">An Agent Skill that makes coding agents detect the repo before changing it, verify with evidence, and treat visual alignment as a hard gate.</p>
+
+  <div class="stats">
+    <div class="stat"><b>+9.2%</b><span>measured · 42 runs</span></div>
+    <div class="stat"><b>33 styles</b><span>closed-value design atlas</span></div>
+    <div class="stat"><b>A1–A5</b><span>alignment red lines</span></div>
+    <div class="stat"><b>0 APIs</b><span>framework facts from your repo</span></div>
+  </div>
+
+  <div class="foot">
+    <span class="cmd mono"><i>$</i>npx skills add wenken-code-killer/frontend-engineering -g</span>
+    <span class="repo mono">github.com/wenken-code-killer/frontend-engineering</span>
+  </div>
+</div>
+</body>
+</html>

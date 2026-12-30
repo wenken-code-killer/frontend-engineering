@@ -33,9 +33,11 @@ more shareable than "a big style catalog".
 
 | Channel | Action | Priority |
 |---|---|---|
+| `skills.sh` (skills CLI) | Put the one-command install in every post: `npx skills add wenken-code-killer/frontend-engineering -g`. Installs are indexed and ranked automatically — no submission form exists | P0 |
 | `sickn33/agentic-awesome-skills` | PR with frontmatter-compliant `SKILL.md` copy into `skills/frontend-engineering/`, pass `npm run validate` | P0 |
 | Chinese skills indexes (`awesome-agent-skills` bilingual, `awesome-design-md` style category) | Link-only entry, bilingual description | P0 |
-| GitHub repo | Tag `v1.2.0`, set topics, add companion link | P0 |
+| GitHub repo | Publish a Release from the existing `v1.2.0` tag (paste `CHANGELOG.md`), push `v1.2.1`, set topics, add companion link | P0 |
+| `hesreallyhim/awesome-claude-code`, `travisvn/awesome-claude-skills`, `SecDome/Awesome-Skills` | One-line entry via PR, following each list's contributing guide | P1 |
 | X / 推特 | Chinese launch post + English reply thread, attach the 30-second demo | P0 |
 | 掘金 / 思否 / V2EX | Technical write-up: "怎么让 AI 写的前端不再像素漂移" with before/after screenshots | P1 |
 | Reddit `r/cursor`, `r/ClaudeAI` | Show the alignment gate and example prompts, no self-promotion fluff | P1 |
@@ -93,7 +95,8 @@ Link-only index entry (bilingual):
 不内置框架知识：框架事实一律来自仓库依赖版本 + 对应官方文档。
 零依赖，Claude / Cursor / Codex / Copilot 都能装。
 
-git clone https://github.com/wenken-code-killer/frontend-engineering.git ~/.claude/skills/frontend-engineering
+npx skills add wenken-code-killer/frontend-engineering -g
+```
 
 另外把过阻尼动效拆成了独立 Skill：overdamped-motion，可选搭配。
 ```
@@ -115,7 +118,7 @@ an anti-AI-slop checklist and a highest-priority runtime security policy backed 
 No bundled framework APIs: facts come from your repo's dependency versions + official docs.
 Zero hard dependencies.
 
-git clone https://github.com/wenken-code-killer/frontend-engineering.git ~/.claude/skills/frontend-engineering
+npx skills add wenken-code-killer/frontend-engineering -g
 ```
 
 ---
@@ -147,7 +150,7 @@ Outline:
 3. **12–22s** Show the agent emitting findings in A1–A5 terms *before* editing, then fixing with
    reserved space and an overdamped transition.
 4. **22–30s** Show the final flush edges, zero geometry shift, and end card:
-   `git clone https://github.com/wenken-code-killer/frontend-engineering.git`.
+   `npx skills add wenken-code-killer/frontend-engineering -g`.
 
 Caption the before/after with the exact A-rule numbers — concrete numbers travel better than
 adjectives.
@@ -181,3 +184,13 @@ adjectives.
 Keep the README first screen focused on **alignment + anti-AI-slop + discipline**. The security
 wall and the no-framework-knowledge stance are differentiators, but they are trust signals, not
 the headline.
+
+---
+
+## Social preview (1280×640)
+
+`assets/social-preview.png` is the repo card: GitHub → Settings → Social preview → Edit → upload
+that file. The showcase site exposes the same image through `og:image` / `twitter:image`
+(`site/index.html`), so links shared on X or in chat render a card instead of a bare URL.
+The card is a plain HTML file, `assets/social-preview.html`, rendered in a 1280×640 headless
+browser (`--window-size=1280,640 --force-device-scale-factor=1`).

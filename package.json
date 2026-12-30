@@ -1,0 +1,13 @@
+{
+  "name": "frontend-engineering-skill",
+  "version": "1.2.1",
+  "private": true,
+  "description": "Framework-agnostic frontend engineering Agent Skill: discipline gates + project detection & routing + 33-style visual design system.",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

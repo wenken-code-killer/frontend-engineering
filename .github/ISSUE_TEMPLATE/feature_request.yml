@@ -1,0 +1,42 @@
+name: Feature request / rule proposal
+description: Propose a new rule, design style, example, script or docs improvement.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: Describe the frontend or agent failure mode. Concrete examples beat abstractions.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Which file should change (SKILL.md, behavior/, design/, rules/, scripts/), and what should it say or do?
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer
+      options:
+        - behavior/
+        - project-intelligence/
+        - design/
+        - rules/
+        - scripts/
+        - site/
+        - docs only
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `node scripts/validate.mjs` and it passes
+          required: false
+        - label: This stays framework-agnostic (no bundled framework API summaries)
+          required: false

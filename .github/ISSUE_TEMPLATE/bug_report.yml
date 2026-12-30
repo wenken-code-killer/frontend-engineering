@@ -1,0 +1,49 @@
+name: Bug report / install issue
+description: Report a broken install, a trigger problem, or unexpected skill behavior.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The more reproducible it is, the faster it gets fixed.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent are you using?
+      options:
+        - Claude Code
+        - Cursor
+        - Codex
+        - OpenCode
+        - Windsurf
+        - GitHub Copilot
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: install-method
+    attributes:
+      label: How did you install it?
+      placeholder: "npx skills add wenken-code-killer/frontend-engineering -g  /  git clone ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: If the skill did not trigger when you expected, paste the exact prompt you used.
+      placeholder: "The prompt I used was ... ; the agent did ... ; I expected ..."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / evidence
+      description: Paste the agent reply, completion report, or the file tree under skills/frontend-engineering.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Skill version or commit
+      placeholder: "v1.2.1 / commit hash"

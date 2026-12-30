@@ -31,6 +31,12 @@
 <h3 align="center">Engineering discipline first. Visual alignment by default.</h3>
 
 <p align="center">
+  <strong>Install in one command</strong><br>
+  <code>npx skills add wenken-code-killer/frontend-engineering -g</code><br>
+  <sub>Works with Claude Code · Cursor · Codex · OpenCode · Windsurf · Copilot — or <a href="#install">git clone into any skills directory</a></sub>
+</p>
+
+<p align="center">
   <a href="https://wenken-code-killer.github.io/frontend-engineering/"><strong>🌐 Open the live showcase</strong></a> · <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><strong>Dashboard demo</strong></a><br>
   在线展示页（中英双语 · 含算力调度仪表台演示）——无需克隆仓库，直接在浏览器体验对齐实验室与过阻尼动效。
 </p>
@@ -114,6 +120,7 @@ explicit visual gates**. It is a set of constraints, not a prompt collection.
 | **Rules & reference** | Candidate rule catalog, cross-project index, pitfalls, walkthroughs, closing checklist | [`rules/`](rules/), [`examples.md`](examples.md), [`pitfalls.md`](pitfalls.md) |
 | **Showcase & demo** | Bilingual (zh/en) showcase page: alignment lab, overdamped physics bench, F/D mode demos, 33-style family index · standalone compute-dispatch dashboard demo — **[live site](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
 | **Evaluation** | Task protocol plus the first recorded result: 42 runs, [cross-evaluation poster](assets/eval-poster.svg) and the full tables | [`EVALUATION.md`](EVALUATION.md), [`BENCHMARK.md`](BENCHMARK.md) |
+| **Scripts** | Zero-dependency static validator, browser-driven A1–A4 alignment check | [`scripts/`](scripts/README.md) |
 | **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
 
 ---
@@ -229,7 +236,16 @@ based on task type. Loading React prose during a Vue task is worse than loading 
 
 ## Install
 
-### Agent skills directory (recommended)
+### One command — skills CLI (recommended)
+
+```bash
+npx skills add wenken-code-killer/frontend-engineering -g
+```
+
+Add `-a claude-code` (or `-a cursor`, `-a codex` …) to target specific agents; drop `-g` to
+install into the current project only. Requires Node.js ≥ 22.20.
+
+### Manual — Agent skills directory
 
 | Agent | Target directory |
 |---|---|
@@ -349,6 +365,15 @@ no third-party replication, and the per-run logs are not published. Generation w
 visual claims matter most, is 2 tasks and 12 runs and came out flat overall. Five of the ten
 protocol tasks were not run.
 
+### Verification scripts
+
+| Script | What it checks |
+|---|---|
+| `node scripts/validate.mjs` | Zero-dependency static check: relative links and anchors, UTF-8/BOM, SVG structure, HTML inline-script syntax, duplicate ids, and the repository's own design rules (no gradients or blur shadows, shared axis variable, tabular numerals). Non-zero exit on any error. |
+| `node scripts/alignment-check.mjs <url-or-file> --size=1440,1024,768,390,320` | Browser-driven A1–A4 alignment check. Needs Playwright installed separately: `npx -y playwright@1 install chromium`. Prints findings by rule number. |
+
+See [`scripts/README.md`](scripts/README.md) for usage details.
+
 ---
 
 ## Roadmap and distribution
@@ -412,6 +437,12 @@ production environment is a judgement only you can make.
 </p>
 
 <h3 align="center">工程纪律先行，视觉对齐默认生效。</h3>
+
+<p align="center">
+  <strong>一行命令安装</strong><br>
+  <code>npx skills add wenken-code-killer/frontend-engineering -g</code><br>
+  <sub>支持 Claude Code · Cursor · Codex · OpenCode · Windsurf · Copilot — 或<a href="#安装">git clone 到任意 skills 目录</a></sub>
+</p>
 
 <p align="center">
   <a href="https://wenken-code-killer.github.io/frontend-engineering/"><strong>🌐 打开在线展示页</strong></a> · <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><strong>仪表台演示</strong></a><br>
@@ -493,6 +524,7 @@ production environment is a judgement only you can make.
 | **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
 | **展示与演示** | 中英双语展示页：对齐实验室、过阻尼物理实验台、F/D 模式演示、33 风格族索引 · 独立算力调度仪表台演示 — **[在线站点](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
 | **评测** | 任务协议与首轮实测结果：42 次运行、[交叉评测海报](assets/eval-poster.svg) 与完整数据表 | [`EVALUATION.md`](EVALUATION.md)、[`BENCHMARK.md`](BENCHMARK.md) |
+| **脚本** | 零依赖静态校验器、浏览器驱动的 A1–A4 对齐检查 | [`scripts/`](scripts/README.md) |
 | **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
 
 ---
@@ -601,7 +633,15 @@ API 摘要。取而代之的是一条硬规则：
 
 ## 安装
 
-### 按 Agent 选择目录（推荐）
+### 一行命令（skills CLI，推荐）
+
+```bash
+npx skills add wenken-code-killer/frontend-engineering -g
+```
+
+加 `-a claude-code`（或 `-a cursor`、`-a codex` …）可指定 Agent；去掉 `-g` 则只装到当前项目。需要 Node.js ≥ 22.20。
+
+### 按 Agent 选择目录（手动）
 
 | Agent | 目标目录 |
 |---|---|
@@ -718,6 +758,15 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 没有第三方复现，逐次运行的原始日志也没有公开。视觉主张最依赖的生成类只有 2 道题 12 次运行，
 而且总分持平。协议里的 10 道题有 5 道没跑。
 
+### 验证脚本
+
+| 脚本 | 检查内容 |
+|---|---|
+| `node scripts/validate.mjs` | 零依赖静态检查：相对链接与锚点、UTF-8/BOM、SVG 结构、HTML 内联脚本语法、重复 id，以及仓库自己的设计规则（无渐变、无模糊阴影、共享轴变量、等宽数字）。有错误即非零退出。 |
+| `node scripts/alignment-check.mjs <url-or-file> --size=1440,1024,768,390,320` | 浏览器驱动的 A1–A4 对齐检查。需单独安装 Playwright：`npx -y playwright@1 install chromium`。按规则编号输出问题。 |
+
+用法详见 [`scripts/README.md`](scripts/README.md)。
+
 ---
 
 ## 验收与改进
@@ -738,3 +787,9 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 
 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)。本项目按「现状」提供，不附带任何担保；
 是否适用于你的项目、行业合规要求或生产环境，需你自行判断。
+
+---
+
+如果它替你省了一轮返工或一次像素拉扯，**点个 star 能让更多人找到它**。
+
+If this skill saved you a review round or a pixel argument, **a star helps more people find it**.
