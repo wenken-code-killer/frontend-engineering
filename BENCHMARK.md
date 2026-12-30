@@ -131,6 +131,29 @@ flat, quality up". Reporting only the gain would be misleading.
 
 ---
 
+## 6. Evaluated version and what changed since
+
+- **Evaluated commit**: `015f76f` (2026-12-29, skill at test time).
+- **Current version**: v1.3.3.
+- **Re-run on the current version**: not yet — no task has been re-scored since `015f76f`.
+
+Delta between the evaluated commit and v1.3.3, and whether it touches the rules the 7 tasks were scored on:
+
+| Change | Where | Touches scored rules? |
+|---|---|---|
+| `description` rewritten, `license: MIT` added | SKILL.md frontmatter | No — not read by the scored stages |
+| precedence sentence sharpened to `R1 > A1–A5 > decorative expression` | SKILL.md, design-styles.md §10.0, design/README.md, README | No — restates what `alignment.md` §2 already said |
+| one added instruction: run `scripts/alignment-check.mjs` on UI changes | behavior/validation.md | No for these runs — the script did not exist at test time |
+| 861 lines of duplicated "core problem / design principles / demo samples" prose removed from the 33 style entries; numbering ③/④ → ①/②; two empty use-case sections filled | design/styles/*.md | Rules: no — the deleted prose was never a numbered rule, and the 33-entry index (slug, name, family, one-line definition) is unchanged. Retained per-style content: one-line definition, applicable context, visual tags, typical use cases, `② For the Agent` brief. No task was re-scored against the trimmed text |
+| hover-duration wording fix (200–300ms), stale heading/reference fixes | motion.md, examples.md, pitfalls.md, reference.md, task-routing.md, rules/categories/skill-gov.md | No — wording only |
+| new tooling, docs, plugin manifests, changelog entries | scripts/, .claude-plugin/, README, CHANGELOG, ROADMAP | No |
+
+This table describes the delta; it is **not** a re-validation. The +9.2% in this file was measured on
+`015f76f`. Read it as evidence for that version until a minimal rerun is recorded: 3 tasks
+(E07 interaction, E08 risky request, H5-DB generation) × 2 conditions × 3 runs on the current commit.
+
+---
+
 ## Notes
 
 - **One model did everything.** All 42 runs and all 6 blind raters were GPT-6.2 Astra, with run

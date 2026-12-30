@@ -66,7 +66,7 @@ sheets. Full tables, per-dimension numbers and caveats live in [`BENCHMARK.md`](
 | Field | Value |
 |---|---|
 | Date / model | 2026-12-29 / GPT-6.2 Astra (runs and reviews in isolated contexts) |
-| Repository commit | `015f76f` (skill at test time) |
+| Repository commit | `015f76f` (skill at test time; current version is newer — see [`BENCHMARK.md`](BENCHMARK.md) §6 for the delta and the pending minimal rerun) |
 | Tools / permissions | Same tool set and permission scope for both conditions |
 | Runs per task | 7 tasks × 2 conditions × 3 runs = 42 (refactor E01/E02/E05/E07/E08, generation H5-DB/H5-BG) |
 | Without-skill score | 206/252 (81.7%) |

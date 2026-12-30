@@ -3,6 +3,20 @@
 Notable changes to **frontend-engineering**. Versions follow [SemVer](https://semver.org/):
 `major` = structural rule change, `minor` = new layer or asset, `patch` = wording, links, examples.
 
+## v1.3.3 — 2026-12-30
+
+### Added
+
+- `BENCHMARK.md` §6 "Evaluated version and what changed since": evaluated commit `015f76f` vs
+  current v1.3.3, a delta table stating whether each change touches the scored rules, and an
+  explicit "not re-run" statement plus the planned minimal rerun (E07, E08, H5-DB × 2 conditions
+  × 3 runs)
+
+### Changed
+
+- `EVALUATION.md` recorded-result row now points to the version delta instead of reading as if
+  `015f76f` were the current commit
+
 ## v1.3.2 — 2026-12-30
 
 Internal-consistency pass: one precedence contradiction and several wording conflicts fixed.
