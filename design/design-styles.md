@@ -155,7 +155,7 @@ operating or filling forms?
 
 A page may split by section: D for the Hero, F for the content body, both on
 the same alignment axis (A1). prefers-reduced-motion or low-power devices → F.
-Conflict order: repo conventions > A1–A5 > R1 > mode preference.
+Conflict order: repo conventions > R1 accessibility > A1–A5 > mode preference.
 ```
 
 | Mode | Surface | Limits |

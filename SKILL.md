@@ -127,7 +127,7 @@ it cover to cover.
 - Open at most **2** design files per task (`design-styles.md` + 1 family file, or `alignment.md` + `design-styles.md` §1–§9, or `motion.md` + `design-styles.md` §1–§9); cross-family comparison allows at most 2 family files and must be stated in the task analysis.
 - Colours / spacing / radii come only from the §4 closed value list; gradient rules come only from the §1 gradient whitelist — never improvise from a style description.
 - Alignment is a structural gate, not a finishing touch: shared edges, baselines and axes must remain flush across breakpoints and states; state changes must not shift geometry.
-- Existing repository visual conventions outrank this knowledge; accessibility outranks aesthetics; alignment outranks decorative expression.
+- Existing repository visual conventions outrank this knowledge; R1 accessibility outranks A1–A5 alignment, which outranks decorative expression.
 
 ## Priority P0–P3
 

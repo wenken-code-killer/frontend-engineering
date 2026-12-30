@@ -37,7 +37,7 @@ This skill **runs independently** and does not hard-depend on any specialized sk
 6. If a gradient is used, only one from the §1 gradient whitelist is allowed (Hero headline text)
 7. Output four items: why this choice / visual rules / explicit prohibitions / acceptance criteria (1440 / 1024 / 768 / 390 / 320px)
 
-**Wrong approach**: opening 6 family files at once, inventing color values from the style description, treating the P1 accessibility rule in §10 as "optional".
+**Wrong approach**: opening 6 family files at once, inventing color values from the style description, treating the R1 accessibility red line (or iron rule 7) as "optional".
 
 ## Example 4: Visual alignment audit (A1–A5 before editing)
 

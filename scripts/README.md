@@ -1,7 +1,7 @@
 # Scripts
 
 Two verification tools for the repository itself. Neither is required to *use* the skill.
-Both ship zero dependencies; only `alignment-check.mjs` needs Playwright, installed separately.
+The repository ships no dependencies; only `alignment-check.mjs` needs Playwright, installed separately.
 
 ## `validate.mjs` — static repository check
 

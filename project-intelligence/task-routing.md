@@ -8,7 +8,7 @@ Based on the detection results, determine the **task type, routing, and files to
 1. Read the [Project detection] card (language / framework / build / type / state / task mode).
 2. Determine the task type → look up the table below for "must read" and "read on demand".
 3. Determine routing: generic task → base Skill only; platform-locked → output [Skill routing] (suggest enabling a specialized skill only when the host supports multiple parallel skills).
-4. A single task opens at most **6–8** files (behavior + rule anchors + design, excluding repo source).
+4. A single task usually opens **6–8** files (behavior + rule anchors + design, excluding repo source); hard caps: at most **2** design files and **3** rules.
 5. No match → keep only behavior + repo facts; for framework details consult official docs, **do not fabricate**, **do not copy** external Skills.
 
 ## Task type routing table

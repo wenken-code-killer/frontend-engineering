@@ -122,7 +122,7 @@ explicit visual gates**. It is a set of constraints, not a prompt collection.
 | **Rules & reference** | Candidate rule catalog, cross-project index, pitfalls, walkthroughs, closing checklist | [`rules/`](rules/), [`examples.md`](examples.md), [`pitfalls.md`](pitfalls.md) |
 | **Showcase & demo** | Bilingual (zh/en) showcase page: alignment lab, overdamped physics bench, F/D mode demos, 33-style family index · standalone compute-dispatch dashboard demo — **[live site](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
 | **Evaluation** | Task protocol plus the first recorded result: 42 runs, [cross-evaluation poster](assets/eval-poster.svg) and the full tables | [`EVALUATION.md`](EVALUATION.md), [`BENCHMARK.md`](BENCHMARK.md) |
-| **Scripts** | Zero-dependency static validator, browser-driven A1–A4 alignment check | [`scripts/`](scripts/README.md) |
+| **Scripts** | Zero-dependency static validator; browser-driven A1–A4 alignment smoke check (needs Playwright) | [`scripts/`](scripts/README.md) |
 | **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
 
 <p align="center">
@@ -193,8 +193,7 @@ Conflict arbitration is fixed:
 
 ```
 Existing repository visual conventions > this knowledge
-A1–A5 alignment red lines > decorative expression
-R1 accessibility red line > any stylistic expression
+R1 accessibility red line > A1–A5 alignment red lines > decorative expression
 Gradient whitelist > style cards > composition sections
 Closed value list > improvisation from a style description
 ```
@@ -439,7 +438,7 @@ production environment is a judgement only you can make.
 </p>
 
 <p align="center">
-  <a href="BENCHMARK.md"><strong>看评测数据</strong></a> · 同一模型、同一批任务，用与不用 skill 各跑 42 次<br>
+  <a href="BENCHMARK.md"><strong>看评测数据</strong></a> · 同一模型、同一批任务，用与不用 skill 共 42 次运行（各 21 次）<br>
   实测结果是 <strong>+9.2%</strong>（206/252 → 225/252）。另有一个 <strong>+20.7%</strong> 是相对「市面普通 AI」基线的对比，但那个基线是把公开基准拟合到本次量表上的<strong>估算值</strong>，不是这次测出来的。
 </p>
 
@@ -546,7 +545,7 @@ production environment is a judgement only you can make.
 | **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
 | **展示与演示** | 中英双语展示页：对齐实验室、过阻尼物理实验台、F/D 模式演示、33 风格族索引 · 独立算力调度仪表台演示 — **[在线站点](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
 | **评测** | 任务协议与首轮实测结果：42 次运行、[交叉评测海报](assets/eval-poster.svg) 与完整数据表 | [`EVALUATION.md`](EVALUATION.md)、[`BENCHMARK.md`](BENCHMARK.md) |
-| **脚本** | 零依赖静态校验器、浏览器驱动的 A1–A4 对齐检查 | [`scripts/`](scripts/README.md) |
+| **脚本** | 零依赖静态校验器；浏览器驱动的 A1–A4 对齐冒烟检查（需 Playwright） | [`scripts/`](scripts/README.md) |
 | **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
 
 <p align="center">
@@ -613,8 +612,7 @@ A5 动效落点保对齐 → 不过冲、不停在网格之外
 
 ```
 仓库既有视觉约定 > 本知识
-A1–A5 对齐红线 > 装饰性表达
-R1 无障碍红线 > 任何风格表现
+R1 无障碍红线 > A1–A5 对齐红线 > 装饰性表达
 渐变白名单 > 风格卡 > 构图节
 封闭数值清单 > 风格描述里的自行发挥
 ```

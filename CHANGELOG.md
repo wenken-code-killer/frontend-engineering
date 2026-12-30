@@ -3,6 +3,28 @@
 Notable changes to **frontend-engineering**. Versions follow [SemVer](https://semver.org/):
 `major` = structural rule change, `minor` = new layer or asset, `patch` = wording, links, examples.
 
+## v1.3.2 — 2026-12-30
+
+Internal-consistency pass: one precedence contradiction and several wording conflicts fixed.
+No change to skill rules.
+
+### Fixed
+
+- Precedence contradiction: `design-styles.md` §10.0 said `A1–A5 > R1`, while `alignment.md` §2
+  and the family-file headers say R1 accessibility overrides alignment. All now agree on
+  `repo conventions > R1 accessibility > A1–A5 > decorative expression`
+  (`SKILL.md`, `design-styles.md`, `design/README.md`, README en + zh arbitration blocks)
+- `examples.md`: removed the stale "P1 accessibility rule in §10" reference → R1 accessibility
+  red line / iron rule 7
+- `design/motion.md`: hover feedback row said `180–300ms (never < 200ms for hover)` — now
+  `200–300ms` (hover colour never < 200ms), matching §3's prohibition
+- README zh benchmark banner: "用与不用 skill 各跑 42 次" → "共 42 次运行（各 21 次）"
+  (42 = 2 conditions × 21 runs, per BENCHMARK.md)
+- `scripts/README.md` and README scripts rows: no longer imply the alignment check is
+  zero-dependency (only `validate.mjs` is)
+- `project-intelligence/task-routing.md`: "6–8 files" restated as a typical range with the hard
+  caps (≤2 design files, ≤3 rules)
+
 ## v1.3.1 — 2026-12-30
 
 Documentation and verification-tooling cleanup. No change to skill rules.

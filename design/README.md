@@ -36,8 +36,7 @@ Cross-family comparison allows at most 2 family files and must be explained in *
 
 ```
 Existing repository visual conventions  >  this knowledge
-A1–A5 alignment red lines      >  decorative expression in style descriptions
-§1 R1 accessibility red lines  >  any style expression
+§1 R1 accessibility red lines  >  A1–A5 alignment red lines  >  any style expression
 §1 gradient whitelist          >  §2 style cards / §5 composition section
 §4 closed value list           >  free improvisation inside style descriptions
 ```

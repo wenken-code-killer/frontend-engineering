@@ -29,7 +29,7 @@ per-component durations.
 
 | Usage | Duration | Curve / model |
 |---|---|---|
-| State colour / hover feedback | 180–300ms (never < 200ms for hover) | `cubic-bezier(0.22, 1, 0.36, 1)` or equivalent ease-out |
+| State colour / hover feedback | 200–300ms (hover colour never < 200ms) | `cubic-bezier(0.22, 1, 0.36, 1)` or equivalent ease-out |
 | Small displacement (≤ 16px) | 180–240ms | Overdamped ease-out, zero overshoot |
 | Panel / drawer / one-take entrance | 260–500ms | Single choreography; translate along alignment axis |
 | Press feedback | 90–140ms | `scale(0.97)` only; no bounce back |
