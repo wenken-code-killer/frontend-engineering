@@ -75,7 +75,7 @@
 | What makes it different? | Engineering discipline + **visual alignment as a hard gate** + a 33-style design atlas + a highest-priority runtime security policy |
 | What does it not do? | No framework API summaries, no encyclopedia, never invents interfaces from memory |
 | Why no framework knowledge? | [Design stance](#design-stance-why-no-framework-knowledge-base) |
-| Can I use it right away? | Yes — one `git clone` or `gh skill install`, [Install](#install) |
+| Can I use it right away? | Yes — one `git clone`, [Install](#install) |
 | Extra assets? | 33 visual styles, visual alignment spec, anti-AI-slop rules, closed token values, ready-to-use agent prompts |
 
 <p align="center"><code>Repository facts → Task classification → Stage discipline → Alignment gate → Verified completion</code></p>
@@ -228,12 +228,6 @@ based on task type. Loading React prose during a Vue task is worse than loading 
 ---
 
 ## Install
-
-### One-line install (GitHub CLI)
-
-```bash
-gh skill install wenken-code-killer/frontend-engineering .claude/skills/frontend-engineering
-```
 
 ### Agent skills directory (recommended)
 
@@ -461,7 +455,7 @@ production environment is a judgement only you can make.
 | 凭什么不一样？ | 工程纪律 + **视觉对齐硬门槛** + 33 种视觉风格体系 + 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） |
 | 它不做什么？ | 不写框架 API 摘要，不做百科全书，不凭记忆编接口 |
 | 凭什么不写框架知识？ | 见下方 [设计取向](#设计取向为什么不做框架知识库) |
-| 能直接拿来用吗？ | 能，`gh skill install` 或 `git clone` 即可，[安装](#安装) |
+| 能直接拿来用吗？ | 能，`git clone` 即可，[安装](#安装) |
 | 有什么额外资产？ | 33 种视觉风格、视觉对齐规约、反 AI 味清单、封闭 token 数值、现成 Agent prompt |
 
 <p align="center"><code>仓库事实 → 任务分类 → 分阶段纪律 → 视觉对齐门禁 → 有证据的完成报告</code></p>
@@ -606,12 +600,6 @@ API 摘要。取而代之的是一条硬规则：
 ---
 
 ## 安装
-
-### 一行安装（GitHub CLI）
-
-```bash
-gh skill install wenken-code-killer/frontend-engineering .claude/skills/frontend-engineering
-```
 
 ### 按 Agent 选择目录（推荐）
 

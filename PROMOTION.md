@@ -93,7 +93,7 @@ Link-only index entry (bilingual):
 不内置框架知识：框架事实一律来自仓库依赖版本 + 对应官方文档。
 零依赖，Claude / Cursor / Codex / Copilot 都能装。
 
-gh skill install wenken-code-killer/frontend-engineering .claude/skills/frontend-engineering
+git clone https://github.com/wenken-code-killer/frontend-engineering.git ~/.claude/skills/frontend-engineering
 
 另外把过阻尼动效拆成了独立 Skill：overdamped-motion，可选搭配。
 ```
@@ -115,7 +115,7 @@ an anti-AI-slop checklist and a highest-priority runtime security policy backed 
 No bundled framework APIs: facts come from your repo's dependency versions + official docs.
 Zero hard dependencies.
 
-gh skill install wenken-code-killer/frontend-engineering .claude/skills/frontend-engineering
+git clone https://github.com/wenken-code-killer/frontend-engineering.git ~/.claude/skills/frontend-engineering
 ```
 
 ---
@@ -147,7 +147,7 @@ Outline:
 3. **12–22s** Show the agent emitting findings in A1–A5 terms *before* editing, then fixing with
    reserved space and an overdamped transition.
 4. **22–30s** Show the final flush edges, zero geometry shift, and end card:
-   `gh skill install wenken-code-killer/frontend-engineering`.
+   `git clone https://github.com/wenken-code-killer/frontend-engineering.git`.
 
 Caption the before/after with the exact A-rule numbers — concrete numbers travel better than
 adjectives.
