@@ -3,6 +3,22 @@
 Notable changes to **frontend-engineering**. Versions follow [SemVer](https://semver.org/):
 `major` = structural rule change, `minor` = new layer or asset, `patch` = wording, links, examples.
 
+## v1.3.0 — 2026-12-30
+
+Distribution pass: Claude Code plugin marketplace + README conversion polish. No change to skill rules.
+
+### Added
+
+- Claude Code plugin manifests: `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`
+  and `.claude-plugin/icon.jpg`, so Claude Code 2.1.275+ installs in one step:
+  `/plugin install frontend-engineering --marketplace wenken-code-killer/frontend-engineering`
+  (older builds: `/plugin marketplace add wenken-code-killer/frontend-engineering`, then
+  `/plugin install frontend-engineering@frontend-engineering`)
+- README install sections (both languages): a "Claude Code plugin (marketplace)" option
+- README badges: GitHub stars and latest release
+- `assets/dashboard-preview.png` — screenshot of the compute control center demo, linked from
+  the asset table in both languages
+
 ## v1.2.1 — 2026-12-30
 
 Launch-readiness pass. No change to skill rules.

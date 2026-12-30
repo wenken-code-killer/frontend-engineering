@@ -34,6 +34,8 @@ more shareable than "a big style catalog".
 | Channel | Action | Priority |
 |---|---|---|
 | `skills.sh` (skills CLI) | Put the one-command install in every post: `npx skills add wenken-code-killer/frontend-engineering -g`. Installs are indexed and ranked automatically — no submission form exists | P0 |
+| Claude Code plugin marketplace | `.claude-plugin/marketplace.json` lives in the repo root: `/plugin install frontend-engineering --marketplace wenken-code-killer/frontend-engineering` (2.1.275+); older builds: `/plugin marketplace add wenken-code-killer/frontend-engineering` then `/plugin install frontend-engineering@frontend-engineering` | P0 |
+| `BehiSecc/awesome-claude-skills`, `rohitg00/awesome-claude-code-toolkit` | Link-only PR adding one row to the list (`frontend-engineering` → repo URL + `npx skills add` install) | P0 |
 | `sickn33/agentic-awesome-skills` | PR with frontmatter-compliant `SKILL.md` copy into `skills/frontend-engineering/`, pass `npm run validate` | P0 |
 | Chinese skills indexes (`awesome-agent-skills` bilingual, `awesome-design-md` style category) | Link-only entry, bilingual description | P0 |
 | GitHub repo | Publish a Release from the existing `v1.2.0` tag (paste `CHANGELOG.md`), push `v1.2.1`, set topics, add companion link | P0 |

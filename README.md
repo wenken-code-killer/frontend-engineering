@@ -21,6 +21,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://github.com/wenken-code-killer/frontend-engineering/stargazers"><img src="https://img.shields.io/github/stars/wenken-code-killer/frontend-engineering?label=stars&amp;color=teal" alt="GitHub stars"></a>
+  <a href="https://github.com/wenken-code-killer/frontend-engineering/releases"><img src="https://img.shields.io/github/v/release/wenken-code-killer/frontend-engineering?label=release&amp;color=blue" alt="Latest release"></a>
   <a href="https://wenken-code-killer.github.io/frontend-engineering/"><img src="https://img.shields.io/badge/showcase-live-teal" alt="Live showcase"></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-000000" alt="Agent Skill"></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/frameworks-agnostic-informational" alt="Framework Agnostic"></a>
@@ -122,6 +124,10 @@ explicit visual gates**. It is a set of constraints, not a prompt collection.
 | **Evaluation** | Task protocol plus the first recorded result: 42 runs, [cross-evaluation poster](assets/eval-poster.svg) and the full tables | [`EVALUATION.md`](EVALUATION.md), [`BENCHMARK.md`](BENCHMARK.md) |
 | **Scripts** | Zero-dependency static validator, browser-driven A1–A4 alignment check | [`scripts/`](scripts/README.md) |
 | **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
+
+<p align="center">
+  <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><img src="assets/dashboard-preview.png" alt="Compute control center dashboard demo — open the live version" width="100%"></a>
+</p>
 
 ---
 
@@ -244,6 +250,20 @@ npx skills add wenken-code-killer/frontend-engineering -g
 
 Add `-a claude-code` (or `-a cursor`, `-a codex` …) to target specific agents; drop `-g` to
 install into the current project only. Requires Node.js ≥ 22.20.
+
+### Claude Code plugin (marketplace)
+
+```text
+/plugin install frontend-engineering --marketplace wenken-code-killer/frontend-engineering
+```
+
+Works in one step on Claude Code 2.1.275+. On older builds, add the marketplace first and
+install by name:
+
+```text
+/plugin marketplace add wenken-code-killer/frontend-engineering
+/plugin install frontend-engineering@frontend-engineering
+```
 
 ### Manual — Agent skills directory
 
@@ -429,6 +449,8 @@ production environment is a judgement only you can make.
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://github.com/wenken-code-killer/frontend-engineering/stargazers"><img src="https://img.shields.io/github/stars/wenken-code-killer/frontend-engineering?label=stars&amp;color=teal" alt="GitHub stars"></a>
+  <a href="https://github.com/wenken-code-killer/frontend-engineering/releases"><img src="https://img.shields.io/github/v/release/wenken-code-killer/frontend-engineering?label=release&amp;color=blue" alt="Latest release"></a>
   <a href="https://wenken-code-killer.github.io/frontend-engineering/"><img src="https://img.shields.io/badge/showcase-live-teal" alt="Live showcase"></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-000000" alt="Agent Skill"></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/frameworks-agnostic-informational" alt="Framework Agnostic"></a>
@@ -526,6 +548,10 @@ production environment is a judgement only you can make.
 | **评测** | 任务协议与首轮实测结果：42 次运行、[交叉评测海报](assets/eval-poster.svg) 与完整数据表 | [`EVALUATION.md`](EVALUATION.md)、[`BENCHMARK.md`](BENCHMARK.md) |
 | **脚本** | 零依赖静态校验器、浏览器驱动的 A1–A4 对齐检查 | [`scripts/`](scripts/README.md) |
 | **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
+
+<p align="center">
+  <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><img src="assets/dashboard-preview.png" alt="算力调度仪表台演示 — 点击打开在线版" width="100%"></a>
+</p>
 
 ---
 
@@ -640,6 +666,19 @@ npx skills add wenken-code-killer/frontend-engineering -g
 ```
 
 加 `-a claude-code`（或 `-a cursor`、`-a codex` …）可指定 Agent；去掉 `-g` 则只装到当前项目。需要 Node.js ≥ 22.20。
+
+### Claude Code 插件（marketplace）
+
+```text
+/plugin install frontend-engineering --marketplace wenken-code-killer/frontend-engineering
+```
+
+Claude Code 2.1.275+ 一行装好。旧版本先加 marketplace 再按名字安装：
+
+```text
+/plugin marketplace add wenken-code-killer/frontend-engineering
+/plugin install frontend-engineering@frontend-engineering
+```
 
 ### 按 Agent 选择目录（手动）
 
