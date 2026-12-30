@@ -10,6 +10,8 @@ Before claiming any change is done, you must go through validation thinking. Dep
 - Are there compatibility issues (browser, Node, old data, old routes, build target)?
 - Does it affect performance (re-renders, bundle size, long lists, uncleared subscriptions)?
 
+If the change touches layout or UI, run `node scripts/alignment-check.mjs <url>` and report findings by rule number (A1–A4; the script prints `NOT CHECKED` for the rules it cannot judge). Rule definitions live in `design/alignment.md` — do not restate them in the report.
+
 ## By task type
 
 ### Bug fix
