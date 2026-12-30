@@ -215,6 +215,7 @@
   .pair-row .before::before { content: "− "; color: var(--warn); }
   .pair-row .after::before { content: "+ "; color: var(--accent); }
 
+  .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
   th { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
@@ -666,6 +667,7 @@
 
     <section class="sec reveal" id="s-install">
       <div class="sec-head"><span class="sec-no">10</span><h2 class="sec-title" data-i18n="s10Title">安装与文档入口</h2><span class="sec-meta mono">ZERO DEPENDENCIES</span></div>
+      <div class="table-wrap">
       <table>
         <thead><tr><th data-i18n="thAgent">Agent</th><th data-i18n="thPath">安装位置</th><th data-i18n="thEntry">权威指令</th></tr></thead>
         <tbody>
@@ -675,6 +677,7 @@
           <tr><td>项目级</td><td><code>&lt;project&gt;/.agents/skills/frontend-engineering/</code></td><td><code>SKILL.md</code></td></tr>
         </tbody>
       </table>
+      </div>
       <div class="links mono">
         <a href="dashboard.html">算力调度仪表盘 Demo ↗</a>
         <a href="../README.md">README.md</a>

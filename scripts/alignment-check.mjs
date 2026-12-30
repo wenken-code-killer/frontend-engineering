@@ -49,33 +49,54 @@ for (const width of sizes) {
   const report = await page.evaluate(() => {
     const root = document.documentElement;
     const overflow = root.scrollWidth > root.clientWidth + 1;
-    const pick = (sel) =>
-      [...document.querySelectorAll(sel)]
-        .filter((el) => {
-          const r = el.getBoundingClientRect();
-          return r.width > 0 && r.height > 0;
-        })
-        .map((el) => {
-          const r = el.getBoundingClientRect();
-          return { tag: el.tagName.toLowerCase(), left: Math.round(r.left * 10) / 10, width: Math.round(r.width) };
+
+    // Only elements that actually sit side by side in a row are A1 candidates.
+    // A vertical stack (caption under a heading) or a centred image is a
+    // deliberate offset, not drift. A row = direct children sharing a parent
+    // whose vertical ranges overlap.
+    const groups = [];
+    for (const parent of document.querySelectorAll("main, body, section, footer, header, ul, ol, nav")) {
+      const kids = [...parent.children]
+        .map((el) => ({ el, r: el.getBoundingClientRect() }))
+        .filter((x) => x.r.width > 0 && x.r.height > 0);
+      if (kids.length < 2) continue;
+      // Split into stacks of vertically overlapping boxes.
+      const rows = [];
+      for (const k of kids) {
+        const row = rows.find((rr) => {
+          const last = rr[rr.length - 1].r;
+          return k.r.top < last.bottom - 4 && last.top < k.r.bottom - 4;
         });
-    const hosts = pick("main > *, body > *, section, header, footer, article, .card, .panel");
-    return { overflow, hosts: hosts.slice(0, 40) };
+        if (row) row.push(k);
+        else rows.push([k]);
+      }
+      for (const row of rows) {
+        if (row.length < 2) continue;
+        groups.push(
+          row.map(({ el, r }) => ({
+            tag: el.tagName.toLowerCase(),
+            left: Math.round(r.left * 10) / 10,
+            text: (el.textContent || "").trim().slice(0, 24),
+          }))
+        );
+      }
+    }
+    return { overflow, groups };
   });
 
   if (report.overflow) add("A3", `${width}px`, "horizontal overflow (scrollWidth > clientWidth)");
 
-  // Dominant left edge of top-level content elements, then flag outliers.
-  if (report.hosts.length >= 3) {
+  // Within one row of siblings, the most common left edge is the content axis.
+  // A row where every element sits at its own left edge is a column grid, not drift.
+  for (const group of report.groups) {
+    if (group.length < 2) continue;
     const bucket = new Map();
-    for (const h of report.hosts) {
-      const key = h.left;
-      bucket.set(key, (bucket.get(key) || 0) + 1);
-    }
-    const [dominant] = [...bucket.entries()].sort((a, b) => b[1] - a[1])[0];
-    for (const h of report.hosts) {
+    for (const h of group) bucket.set(h.left, (bucket.get(h.left) || 0) + 1);
+    const [dominant, hits] = [...bucket.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (hits < 2) continue;
+    for (const h of group) {
       if (Math.abs(h.left - dominant) > 2) {
-        add("A1", `${width}px <${h.tag}>`, `left edge ${h.left}px, content column is at ${dominant}px`);
+        add("A1", `${width}px <${h.tag}> "${h.text}"`, `left edge ${h.left}px, ${hits} siblings sit at ${dominant}px`);
       }
     }
   }
