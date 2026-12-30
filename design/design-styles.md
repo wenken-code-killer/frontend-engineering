@@ -262,5 +262,5 @@ Item 4 (explicitly writing "what not to do") and item 6 (concrete breakpoints) a
 1. User names a style → locate the slug and family file directly from the table above.
 2. User only describes a vibe (premium / warm / techy but approachable) → choose the family per §10.2 first, then compare "applicable context" in the family file.
 3. A style proposal must contain four items: why choose it, visual rules, explicit prohibitions, acceptance criteria.
-4. Reviewing an existing implementation → check it item by item against the §10.1 nine iron rules + that style's "② Design principles".
+4. Reviewing an existing implementation → check it item by item against the §10.1 nine iron rules + that style's "④ For the Agent" dos and don'ts.
 5. A single task opens at most `design-styles.md` + **1** family file; a second one is allowed only for cross-family comparison, and must be explained in **Task Analysis**.
