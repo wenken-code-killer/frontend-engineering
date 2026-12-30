@@ -20,13 +20,13 @@
 
 **Visual tags**: `BENTO GRID` · `ONE FOCUS / MANY MODULES` · `CURRENT FOCUS`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 - Launch-event spec wall: the primary card makes the core spec memorable first, and battery life, metrics and hardware capability fill in along the tracks.
 - Pet health homepage: the primary card answers the current status, with sleep, steps and care advice visible on the same screen.
 - SaaS feature section: four capability modules keep similar reading weight, forming a feature matrix suited to horizontal scanning.
 
-### ④ For the Agent · How to hand a Bento Grid brief to the Agent?
+### ② For the Agent · How to hand a Bento Grid brief to the Agent?
 
 > Please build a Bento Grid product homepage: first use one column-spanning primary card to state the user's most important current task, then use 4–5 short modules to add progress, status, recommended content and the next entry. All modules must share clear column tracks, spacing and boundaries; size differences must correspond to information priority, and do not be irregular for the sake of irregularity. Below 720px switch to two columns; at 390px and 320px stack naturally in the order of primary card, status, supplementary entry, keep readable text and a clear first action, and produce no horizontal scroll.
 
@@ -42,13 +42,13 @@
 
 **Visual tags**: `NORTHSTAR` · `MOVE EVERY LAUNCH FORWARD` · `START FREE →`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 - Product growth homepage: uses value proposition, real workspace and customer logos to answer "what can it help me advance", placing the first trial entry after the evidence.
 - Team pricing conversion page: uses plan differences, the recommended plan and the annual purchase action to help teams who already understand the product complete a comparison.
 - Enterprise trust and integration page: uses security certifications, system connections and an architecture assessment entry to lower the risk of formal procurement.
 
-### ④ For the Agent · How to hand a SaaS Marketing Site brief to the Agent?
+### ② For the Agent · How to hand a SaaS Marketing Site brief to the Agent?
 
 > Please build a complete marketing page in the SaaS Marketing Site style: first determine the business judgment the visitor must make right now — understanding the product, comparing pricing, or confirming enterprise trust — then establish a reading starting point with one concrete value proposition, and prove how that sentence holds with a real workspace, plan differences, customer results, security certifications or integration objects. The primary CTA must pick up the next step after the current evidence; do not just pile up blue-purple gradients, abstract 3D graphics and repeated buttons. Below 720px collapse by value, evidence, action; at 390px and 320px keep the full title, key proof and main entry, with no clipped text and no horizontal scroll; if the task becomes a pricing page or an enterprise trust page, content objects, layout rhythm and color must be re-organized rather than reusing the homepage template.
 
@@ -64,7 +64,7 @@
 
 **Visual tags**: `ENTERPRISE SOLUTIONS` · `TRUSTED GROWTH` · `TALK TO AN EXPERT`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 B2B Corporate Site samples must cover different decision tasks: a solution page helps users evaluate capability, a consulting page helps users evaluate partnership, a case library helps users lower risk through similar customer results. The three pages below use different structures, sharing only clear problems, credible evidence and an explicit next step.
 
@@ -72,7 +72,7 @@ B2B Corporate Site samples must cover different decision tasks: a solution page 
 - Enterprise consulting service page: moves from industry challenges into service method, partner ecosystem and customer results.
 - Customer success case library: moves from filter conditions into case summaries, result evidence and the contact action.
 
-### ④ For the Agent · How to hand a B2B Corporate Site brief to the Agent?
+### ② For the Agent · How to hand a B2B Corporate Site brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the B2B Corporate Site style. First determine the decision the enterprise customer must make, for example evaluating a platform solution, understanding consulting delivery or finding similar customer cases, then place the business problem, solution capability, customer results, delivery method and contact action on one clear path. You may use corporate brand colors, data metrics, industry navigation and customer evidence, but do not just pile up company slogans, feature lists, logo walls or numbers without context. Make demo, consultation, quote request and resource download actions state what the user will get next; check 1440px, 720px, 390px and 320px to confirm that headings, case summaries, filter entries and main actions are not clipped, not crowded, and do not nest a decorative card inside the shared background.
 
@@ -88,7 +88,7 @@ B2B Corporate Site samples must cover different decision tasks: a solution page 
 
 **Visual tags**: `EVERYDAY LAB` · `PUT A BETTER PRODUCT WITHIN REACH` · `STORY · PRODUCT · RELATIONSHIP`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 DTC e-commerce samples must cover different real shopping tasks: a new product launch must explain value clearly, bundle selection must help decisions, membership restock must keep the relationship going. The three pages below use different structures, sharing only content and actions the brand is directly responsible for.
 
@@ -96,7 +96,7 @@ DTC e-commerce samples must cover different real shopping tasks: a new product l
 - Everyday bundle selection: lets customers assemble products by need and understand each product's role in the bundle.
 - Membership restock and after-sales: lets post-purchase reminders, orders and service return to the brand relationship.
 
-### ④ For the Agent · How to hand a DTC E-commerce brief to the Agent?
+### ② For the Agent · How to hand a DTC E-commerce brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the DTC e-commerce style: first determine a real shopping task, for example a new product launch, product bundle selection or membership restock, then organize brand reasoning, product details, price, trust, purchase and the follow-up relationship into one clear path. The product name, price, specs, statuses and primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a generic background, and do not replace product information and after-sales terms with large brand slogans.
 
@@ -112,7 +112,7 @@ DTC e-commerce samples must cover different real shopping tasks: a new product l
 
 **Visual tags**: `TERMINAL AESTHETIC` · `COMMAND READY` · `RUN COMMAND`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 The value of Terminal Aesthetic is not that every page looks like a command line, but that it can organize the input, process, status and action of different technical tasks into a direct working path. The samples below simulate tool documentation, ops status and a release console.
 
@@ -120,7 +120,7 @@ The value of Terminal Aesthetic is not that every page looks like a command line
 - Server ops status page: use status color, timestamps and logs to locate anomalies, without a screen full of warnings creating tension.
 - Project release console: arrange build, test, release and rollback stages in a traceable order, with the currently executable action explicit.
 
-### ④ For the Agent · How to hand a Terminal Aesthetic brief to the Agent?
+### ② For the Agent · How to hand a Terminal Aesthetic brief to the Agent?
 
 > Please build a complete page in the Terminal Aesthetic style. First choose a real task, for example a command-line tool documentation homepage, a server ops status page or a project release console, then organize the page around prompt, current command, output result and next action. Use monospace type and a dark single-layer working surface, and use cyan-green, blue, amber and red to express explicit statuses; group long logs by command or task, and keep clear time, branch, version or service information. Do not treat black backgrounds, garbled characters, scan lines and neon glow as the style itself; at 390px and 320px ensure commands and key output can wrap and are fully readable, with no clipped text and no horizontal scroll.
 

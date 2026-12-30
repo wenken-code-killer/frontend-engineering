@@ -389,8 +389,8 @@ protocol tasks were not run.
 
 | Script | What it checks |
 |---|---|
-| `node scripts/validate.mjs` | Zero-dependency static check: relative links and anchors, UTF-8/BOM, SVG structure, HTML inline-script syntax, duplicate ids, and the repository's own design rules (no gradients or blur shadows, shared axis variable, tabular numerals). Non-zero exit on any error. |
-| `node scripts/alignment-check.mjs <url-or-file> --size=1440,1024,768,390,320` | Browser-driven A1–A4 alignment check. Needs Playwright installed separately: `npx -y playwright@1 install chromium`. Prints findings by rule number. |
+| `node scripts/validate.mjs` | Zero-dependency static check: relative links and anchors, stale `SKILL.md §Heading` references, empty style sections, UTF-8/BOM, SVG structure, HTML inline-script syntax, duplicate ids, and the repository's own design rules (no gradients or blur shadows, shared axis variable, tabular numerals). Non-zero exit on any error. |
+| `node scripts/alignment-check.mjs <url-or-file> --size=1440,1024,768,390,320` | Browser-driven alignment smoke check (A1–A4 heuristics; every run prints `NOT CHECKED` and `LIMITS` lines — full table in [`scripts/README.md`](scripts/README.md)). Needs Playwright: `npm i --no-save playwright && npx playwright install chromium`. Prints findings by rule number. |
 
 See [`scripts/README.md`](scripts/README.md) for usage details.
 
@@ -801,8 +801,8 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 
 | 脚本 | 检查内容 |
 |---|---|
-| `node scripts/validate.mjs` | 零依赖静态检查：相对链接与锚点、UTF-8/BOM、SVG 结构、HTML 内联脚本语法、重复 id，以及仓库自己的设计规则（无渐变、无模糊阴影、共享轴变量、等宽数字）。有错误即非零退出。 |
-| `node scripts/alignment-check.mjs <url-or-file> --size=1440,1024,768,390,320` | 浏览器驱动的 A1–A4 对齐检查。需单独安装 Playwright：`npx -y playwright@1 install chromium`。按规则编号输出问题。 |
+| `node scripts/validate.mjs` | 零依赖静态检查：相对链接与锚点、失效的 `SKILL.md §标题` 文本引用、风格文件空节、UTF-8/BOM、SVG 结构、HTML 内联脚本语法、重复 id，以及仓库自己的设计规则（无渐变、无模糊阴影、共享轴变量、等宽数字）。有错误即非零退出。 |
+| `node scripts/alignment-check.mjs <url-or-file> --size=1440,1024,768,390,320` | 浏览器驱动的对齐冒烟检查（A1–A4 启发式；每次运行都会打印 `NOT CHECKED` 与 `LIMITS` 行，能力边界表见 [`scripts/README.md`](scripts/README.md)）。需先装 Playwright：`npm i --no-save playwright && npx playwright install chromium`。按规则编号输出问题。 |
 
 用法详见 [`scripts/README.md`](scripts/README.md)。
 

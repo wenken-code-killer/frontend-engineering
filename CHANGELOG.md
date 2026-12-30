@@ -3,6 +3,43 @@
 Notable changes to **frontend-engineering**. Versions follow [SemVer](https://semver.org/):
 `major` = structural rule change, `minor` = new layer or asset, `patch` = wording, links, examples.
 
+## v1.3.1 — 2026-12-30
+
+Documentation and verification-tooling cleanup. No change to skill rules.
+
+### Fixed
+
+- Six stale `SKILL.md §Heading` references after the SKILL.md rename: `pitfalls.md`,
+  `examples.md`, `reference.md`, `rules/categories/skill-gov.md` (×3, plus one casing fix)
+- `scripts/alignment-check.mjs` install instructions: Playwright needs the npm package
+  (`npm i --no-save playwright`) **and** the browser (`npx playwright install chromium`); the
+  error message now prints both steps instead of repeating the command that just failed
+- Two empty `① Typical use cases` sections left by the style-file trim in `b81cf90`
+  (`frutiger-aero`, `minimalism`) — new use cases added; section numbering in the six family
+  files renumbered from `③/④` to `①/②` (and the two `design-styles.md` references updated)
+- `ROADMAP.md`: completed items ticked (v1.2.0 push, design cross-references, companion repo
+  published and cross-linked)
+
+### Changed
+
+- `alignment-check.mjs`:
+  - A1 now also scans every HTML container (not just `main/section/ul/...`), ignores SVG
+    internals, inline text spans and absolutely positioned boxes, and adds a second heuristic —
+    equal-size siblings in one row must keep even gaps
+  - A2 now measures the hovered element itself and its siblings (document coordinates, tagged
+    by DOM order) instead of its parent box; runs with `prefers-reduced-motion: reduce`
+  - every run prints a `LIMITS` line; `scripts/README.md` gains a "what is automated, and how
+    far it reaches" table
+- `validate.mjs`: new checks for stale `SKILL.md §Heading` text references and empty sections
+  in `design/styles/*.md`; `scripts/fixtures/` is exempt from the repository design rules
+- `scripts/README.md`: two-step Playwright install, `npm run check:alignment`, fixture usage
+- `package.json`: added `check:alignment` script
+
+### Added
+
+- `scripts/fixtures/broken-alignment.html` — negative fixture; `alignment-check.mjs` must
+  report A1, A2, A3 and A4 on it
+
 ## v1.3.0 — 2026-12-30
 
 Distribution pass: Claude Code plugin marketplace + README conversion polish. No change to skill rules.

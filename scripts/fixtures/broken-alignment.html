@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  Deliberately broken fixture for scripts/alignment-check.mjs.
+  It must fail with A1 (uneven gaps between equal-size sibling cards),
+  A2 (hover changes the button's own box and pushes its sibling),
+  A3 (horizontal overflow at every breakpoint) and A4 (numeric text without tabular-nums).
+  Do not "fix" this page. validate.mjs skips its design-rule checks for scripts/fixtures/.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>alignment-check negative fixture</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  .row { display: flex; gap: 16px; padding: 24px; align-items: flex-start; }
+  .card { width: 200px; height: 80px; background: #eee; padding: 12px; }
+  .card.bad { margin-left: 20px; }
+  button { padding: 6px 10px; border: 0; background: #ddd; }
+  button:hover { padding: 6px 26px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="card">alpha</div>
+  <div class="card bad">beta</div>
+  <div class="card">gamma</div>
+</div>
+<div class="row">
+  <button>go</button>
+  <span class="metric">1,284</span>
+</div>
+<div style="width:1600px;height:10px;background:#c00"></div>
+</body>
+</html>

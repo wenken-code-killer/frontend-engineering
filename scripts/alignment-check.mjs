@@ -3,8 +3,8 @@
 // Rule definitions and wording live in design/alignment.md; this script only
 // executes them and prints findings by rule number. It never restates a rule.
 //
-// Requires Playwright (not bundled — zero-dependency promise):
-//   npx -y playwright@1 install chromium
+// Requires Playwright (not bundled — zero-dependency promise). Install it once:
+//   npm i --no-save playwright && npx playwright install chromium
 //   node scripts/alignment-check.mjs <url> [--size=1440,1024,768,390,320]
 //
 // Exit code: 0 when no finding, 1 on any finding, 2 on setup error.
@@ -30,7 +30,8 @@ let chromium;
 try {
   ({ chromium } = await import("playwright"));
 } catch {
-  console.error("playwright is not installed. Run: npx -y playwright@1 install chromium");
+  console.error("playwright is not installed. Install it, then re-run:");
+  console.error("  npm i --no-save playwright && npx playwright install chromium");
   process.exit(2);
 }
 
@@ -38,7 +39,10 @@ const findings = [];
 const add = (rule, where, detail) => findings.push({ rule, where, detail });
 
 const browser = await chromium.launch();
-const page = await browser.newPage();
+// reducedMotion: pin scroll-reveal / entrance animations to their settled frame so
+// hover measurements compare layout, not animation progress.
+const context = await browser.newContext({ reducedMotion: "reduce" });
+const page = await context.newPage();
 
 // ---- A3: cross-breakpoint parity -----------------------------------------
 // Sample the content axis at every required width. An element whose left edge
@@ -55,10 +59,17 @@ for (const width of sizes) {
     // deliberate offset, not drift. A row = direct children sharing a parent
     // whose vertical ranges overlap.
     const groups = [];
-    for (const parent of document.querySelectorAll("main, body, section, footer, header, ul, ol, nav")) {
+    for (const parent of document.querySelectorAll("body, body *")) {
+      // Only HTML layout boxes participate; SVG internals (chart labels, diagram
+      // parts) are drawn shapes, not content columns.
+      if (!(parent instanceof HTMLElement)) continue;
       const kids = [...parent.children]
-        .map((el) => ({ el, r: el.getBoundingClientRect() }))
-        .filter((x) => x.r.width > 0 && x.r.height > 0);
+        .filter((el) => el instanceof HTMLElement)
+        .map((el) => {
+          const cs = getComputedStyle(el);
+          return { el, r: el.getBoundingClientRect(), cs };
+        })
+        .filter((x) => x.r.width > 0 && x.r.height > 0 && x.cs.display !== "inline" && x.cs.position !== "absolute" && x.cs.position !== "fixed");
       if (kids.length < 2) continue;
       // Split into stacks of vertically overlapping boxes.
       const rows = [];
@@ -76,6 +87,8 @@ for (const width of sizes) {
           row.map(({ el, r }) => ({
             tag: el.tagName.toLowerCase(),
             left: Math.round(r.left * 10) / 10,
+            width: Math.round(r.width * 10) / 10,
+            height: Math.round(r.height * 10) / 10,
             text: (el.textContent || "").trim().slice(0, 24),
           }))
         );
@@ -100,51 +113,84 @@ for (const width of sizes) {
       }
     }
   }
+
+  // Second A1 heuristic: a row of equal-size siblings (same tag, same width and
+  // height within 2px) must keep even gaps. A stray margin / padding on one card
+  // shows up as a gap spread larger than 2px.
+  for (const group of report.groups) {
+    if (group.length < 3) continue;
+    const first = group[0];
+    const sameShape = group.every(
+      (g) => g.tag === first.tag && Math.abs(g.width - first.width) <= 2 && Math.abs(g.height - first.height) <= 2
+    );
+    if (!sameShape) continue;
+    const sorted = [...group].sort((a, b) => a.left - b.left);
+    const gaps = [];
+    for (let i = 1; i < sorted.length; i++) {
+      gaps.push(Math.round((sorted[i].left - (sorted[i - 1].left + sorted[i - 1].width)) * 10) / 10);
+    }
+    const spread = Math.max(...gaps) - Math.min(...gaps);
+    if (spread > 2) {
+      add("A1", `${width}px row of ${group.length} <${first.tag}>`, `uneven gaps between equal-size siblings: ${gaps.join(" / ")}px`);
+    }
+  }
 }
 
 // ---- A2: state geometry shift --------------------------------------------
-// For interactive elements, hover and focus must not move a neighbour's box.
+// For interactive elements, hover must not change the element's own box or the
+// box of any sibling (a spacing change that pushes its neighbours around).
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(url, { waitUntil: "load" });
 
-const interactive = await page.evaluate(() => {
+const interactiveCount = await page.evaluate(() => {
   const els = [...document.querySelectorAll("a, button, [role=button], input, select, textarea")];
-  return els.slice(0, 25).map((el, i) => {
-    const prev = el.previousElementSibling || el.parentElement;
-    return {
-      index: i,
-      selector: el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}:nth-of-type(${i + 1})`,
-      sibling: prev ? `${prev.tagName.toLowerCase()}` : null,
-    };
-  });
+  // tag by DOM order so every measurement targets the same element
+  els.slice(0, 40).forEach((el, i) => el.setAttribute("data-fe-check", String(i)));
+  return Math.min(els.length, 40);
 });
 
-for (const item of interactive) {
-  const before = await page.evaluate((sel) => {
+const snapshot = (sel) =>
+  page.evaluate((sel) => {
     const el = document.querySelector(sel);
-    if (!el || !el.parentElement) return null;
-    const r = el.parentElement.getBoundingClientRect();
-    return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
-  }, item.selector);
-  if (!before) continue;
+    if (!el) return null;
+    const els = [el, ...(el.parentElement ? [...el.parentElement.children] : [])];
+    return els.map((x, i) => {
+      const r = x.getBoundingClientRect();
+      return {
+        label: i === 0 ? "self" : `sibling <${x.tagName.toLowerCase()}>`,
+        x: Math.round((r.x + window.scrollX) * 10) / 10,
+        y: Math.round((r.y + window.scrollY) * 10) / 10,
+        w: Math.round(r.width * 10) / 10,
+        h: Math.round(r.height * 10) / 10,
+      };
+    });
+  }, sel);
 
-  let changed = false;
+const changed = (b, a) => Math.abs(b.x - a.x) > 0.5 || Math.abs(b.y - a.y) > 0.5 || Math.abs(b.w - a.w) > 0.5 || Math.abs(b.h - a.h) > 0.5;
+
+for (let i = 0; i < interactiveCount; i++) {
+  const sel = `[data-fe-check="${i}"]`;
+  const before = await snapshot(sel);
+  if (!before) continue;
+  let after = null;
   try {
-    await page.hover(item.selector, { timeout: 400 });
-    const after = await page.evaluate((sel) => {
-      const el = document.querySelector(sel);
-      if (!el || !el.parentElement) return null;
-      const r = el.parentElement.getBoundingClientRect();
-      return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
-    }, item.selector);
-    if (after && (after.w !== before.w || after.h !== before.h)) {
-      add("A2", item.selector, `hover changed neighbour box ${before.w}x${before.h} -> ${after.w}x${after.h}`);
-      changed = true;
-    }
+    await page.hover(sel, { timeout: 400 });
+    await page.waitForTimeout(80);
+    after = await snapshot(sel);
   } catch {
     // element not hoverable (offscreen, replaced) — not an alignment finding
   }
-  if (!changed) await page.mouse.move(0, 0);
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(20);
+  if (!after || after.length !== before.length) continue;
+  for (let k = 0; k < before.length; k++) {
+    const b = before[k];
+    const a = after[k];
+    if (b.w === 0 && b.h === 0 && a.w === 0 && a.h === 0) continue; // zero-area box, not a layout shift
+    if (changed(b, a)) {
+      add("A2", `${sel} ${a.label}`, `hover changed box (${b.x},${b.y} ${b.w}x${b.h}) -> (${a.x},${a.y} ${a.w}x${a.h})`);
+    }
+  }
 }
 
 // ---- A4 (partial): tabular numerals on numeric columns --------------------
@@ -177,5 +223,6 @@ if (findings.length === 0) {
   for (const f of findings) console.log(`  ${f.rule}  ${f.where}  ${f.detail}`);
 }
 console.log(`NOT CHECKED  ${NOT_CHECKED.join(", ")}`);
+console.log("LIMITS  A1 = heuristics (dominant edge in a row + even gaps between equal-size siblings), not a grid overlay; A2 = hover on the first 40 interactive elements; A4 = tabular-nums only");
 
 process.exit(findings.length ? 1 : 0);

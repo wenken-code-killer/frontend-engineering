@@ -20,13 +20,13 @@
 
 **Visual tags**: `MELLOW / DAY` · `TODAY 72%` · `START TODAY →`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 - Daily habit workspace: uses the primary goal, completion and next task to land an approachable emotional entry into one concrete action.
 - Weekly recipe plan: uses dates, dishes and prep time to organize a soft but rhythmic shopping flow.
 - Monthly budget review: uses balance, categories and savings goals to show that soft visuals must not sacrifice amount relationships.
 
-### ④ For the Agent · How to hand a Claymorphism brief to the Agent?
+### ② For the Agent · How to hand a Claymorphism brief to the Agent?
 
 > Please build a real personal lifestyle or productivity page: first determine the goal the user must complete, then use a low-contrast background, soft raised modules and inset state areas to prioritize the goal, evidence and next action. Border radius, shadow and highlight color must explain real relationships on the page; do not turn all content into bubbles of the same thickness. The primary goal uses a recognizable raised volume, states or recorded content use inset relationships, and only the primary CTA uses a limited highlight color; body text, numbers and button labels must be clear and must not become hard to read because of a pale background, inner shadow or low contrast. Health, recipe, budget and other pages must re-arrange content objects and layout rhythm per task, not reuse one card template. At 390px and 320px keep the page title, key numbers, main task and entry points; check all heading wrapping, button boundaries and scrollWidth, and allow no horizontal scroll or clipping.
 
@@ -42,9 +42,13 @@
 
 **Visual tags**: `NATURE TECH` · `CLEAR / 24°` · `PLAN ROUTE →`
 
-### ③ Typical use cases
+### ① Typical use cases
 
-### ④ For the Agent · How to hand a Frutiger Aero brief to the Agent?
+- Weather / air-quality dashboard: uses temperature, sky state and next-day forecast to show how a translucent glass layer separates live readings from the natural backdrop.
+- Green cloud storage page: uses sync status, storage usage and the upload entry to prove gloss and transparency still leave one clear path for the main action.
+- Coastal destination booking: uses tide times, trip dates and the booking button to show an optimistic nature scene can carry real transactional content without clutter.
+
+### ② For the Agent · How to hand a Frutiger Aero brief to the Agent?
 
 > Please build a complete page in the Frutiger Aero style: first determine a real nature-tech context, such as a weather route, a green cloud service or an ocean destination, then let blue sky, water, grass, leaves or transparent highlights carry the setting relationships. Use translucent glass panels to carry real temperature, capacity, tide, sync or booking information, and ensure text and buttons remain clear on the natural background; do not just pile up blue gradients, bubbles and glassmorphism. The page must make the user feel open, healthy or explorable at first glance and find one clear next step at the second. Below 720px collapse by scenario, status, action; at 390px and 320px keep the full title, key data and primary buttons, shrink ornament but do not clip text or produce horizontal scroll.
 
@@ -60,13 +64,13 @@
 
 **Visual tags**: `AERO//2000` · `NOW SPINNING` · `MIX / SNAP / SYNC`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 - Music mixing room: uses CDs, the play queue and a pink action entry to show how Y2K makes media status the protagonist of the page.
 - Digital camera product page: uses a silver device body, a cyan translucent spec layer and a purchase entry to show that material must serve product comparison.
 - Community pulse chat room: uses translucent message bubbles, online status and an acid-lime new-message hint to show that the same visual language can also carry communication tasks.
 
-### ④ For the Agent · How to hand a Y2K brief to the Agent?
+### ② For the Agent · How to hand a Y2K brief to the Agent?
 
 > Please build a Y2K interface with a real page context: first define a complete subject such as a player, a camera, a community or device sync, then build volume and hierarchy with silver metal casing, transparent plastic panels and CD/LCD/early-digital-device semantics. Highlight colors carry only concrete statuses or entry points such as play, online, sync, purchase; do not just pile up gradients, starlight and glassy texture. On desktop keep the stacked relationship between device object and content layer; at 390px and 320px switch to a natural single column, and the title, status, key data and CTA must be readable, with no horizontal scroll or clipping.
 
@@ -82,7 +86,7 @@
 
 **Visual tags**: `AMBIENT WORKSPACE` · `FLOAT ABOVE THE NOISE` · `TODAY'S OVERVIEW`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Glassmorphism samples must cover different real page tasks: a data workspace needs a status overview, a travel page needs environment and choice, a media page needs controls that do not interrupt the content. The three pages below use different information objects, layout rhythms and background colors, sharing only environment see-through, glass edges and a clear focus.
 
@@ -90,7 +94,7 @@ Glassmorphism samples must cover different real page tasks: a data workspace nee
 - Travel weather selection page: let the ambient atmosphere connect destination and choice, but state date, weather and booking status separately and clearly.
 - Immersive media control page: let the control layer show through to the media environment, while play status and progress keep clear boundaries.
 
-### ④ For the Agent · How to hand a Glassmorphism brief to the Agent?
+### ② For the Agent · How to hand a Glassmorphism brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the Glassmorphism style. First determine the real page task, for example an ambient data workspace, a travel weather selection page or an immersive media control page, then build spatial layering with one meaningful ambient color layer, a translucent foreground, background blur and fine edges. Keep real headlines, body text, values, statuses and main entry points; do not split all content into small glass cards, and do not nest a browser shell or a second decorative card layer inside the shared background. Transparency and blur must not replace text contrast, keyboard focus and status descriptions; check 1440px, 720px, 390px and 320px to confirm that headings, key data, main actions and control states are not clipped, not crowded, and produce no horizontal scroll.
 
@@ -106,7 +110,7 @@ Glassmorphism samples must cover different real page tasks: a data workspace nee
 
 **Visual tags**: `FOCUS SESSION` · `25:00` · `START TIMER`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Neumorphism samples must cover different single tasks: a focus timer needs a large, quiet time subject, audio control needs touchable knobs and progress, a health log needs low-pressure continuous feedback. The three pages below use different structures, sharing only restrained soft surfaces and clear operating states.
 
@@ -114,7 +118,7 @@ Neumorphism samples must cover different single tasks: a focus timer needs a lar
 - Audio playback console: use knobs, progress and a playlist to build real control relationships, without wrapping all content in soft cards.
 - Daily health log: use soft surfaces to carry the logging rhythm, with metrics and completed states keeping independent boundaries.
 
-### ④ For the Agent · How to hand a Neumorphism brief to the Agent?
+### ② For the Agent · How to hand a Neumorphism brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the Neumorphism style. First determine a single task, for example a focus timer, an audio playback console or a daily health log, then express a slight raised and pressed feel with a same-color background, soft highlights, outer shadows and inner shadows. Make titles, numbers, buttons, labels, errors and keyboard focus independently recognizable; do not turn all content into borderless gray soft cards, and shadows must not alone carry state and clickability. Check 1440px, 720px, 390px and 320px to confirm that headings, timer digits, main actions and statuses are not clipped or crowded, and do not nest a decorative card inside the shared background.
 
@@ -130,7 +134,7 @@ Neumorphism samples must cover different single tasks: a focus timer needs a lar
 
 **Visual tags**: `FAMILIAR OBJECTS` · `KEEP THE NEXT STEP CLOSE` · `PAPER · WOOD · METAL`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Skeuomorphism can enter different tasks such as paper notes, a green card table and a wooden bookshelf. The three samples share material cues and familiar object relationships, but organize information around recording, comparison and continued reading respectively, and do not wrap every page in the same leather or wood frame.
 
@@ -138,7 +142,7 @@ Skeuomorphism can enter different tasks such as paper notes, a green card table 
 - Green card table: let the table, chips and ranking serve participation, comparison and the next round.
 - Wooden bookshelf: let spines, covers and progress serve content recognition and continued reading.
 
-### ④ For the Agent · How to hand a Skeuomorphism brief to the Agent?
+### ② For the Agent · How to hand a Skeuomorphism brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the skeuomorphism style: first determine the real object and the digital task, for example paper notes, a green card table or a wooden bookshelf, then use the corresponding material, shape, shadow, texture and operating hints to help the user build a mental model quickly. Paper must correspond to writing and saving, the card table must correspond to participation, comparison and challenge, the bookshelf must correspond to finding, sorting and continued reading; all titles, statuses, main actions and results must still be clearly readable, and do not produce only leather, wood or metal ornament, do not wrap it in a browser window shell, and do not wrap content in a uniform generic background. At 720px, 390px and 320px check that object cues, titles, main entry points and feedback results are fully visible.
 

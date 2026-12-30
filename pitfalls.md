@@ -12,7 +12,7 @@ Applying another framework's experience in the wrong stack context, which leads 
 ### PIT-FACT-001 Writing framework APIs from memory
 
 Without checking the current dependency version and official docs, writing config options / lifecycle / directory conventions from impression.  
-**Prevention**: SKILL.md §Tech Stack Stance; R-KNOW-001.
+**Prevention**: SKILL.md §Stack stance: no bundled framework knowledge; R-KNOW-001.
 
 ### PIT-SCOPE-001 Opportunistic refactoring
 

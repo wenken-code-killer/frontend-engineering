@@ -217,7 +217,7 @@ Please build a complete page with real Chinese copy in the [style name] style:
    color off / text zoom / keyboard focus / reduced motion).
 ```
 
-Item 4 (explicitly writing "what not to do") and item 6 (concrete breakpoints) are the most easily missed. When you need a style's exact wording, open the `④ For the Agent` section of the corresponding family file and use it directly.
+Item 4 (explicitly writing "what not to do") and item 6 (concrete breakpoints) are the most easily missed. When you need a style's exact wording, open the `② For the Agent` section of the corresponding family file and use it directly.
 
 ### 10.5 Index of 33 styles
 
@@ -262,5 +262,5 @@ Item 4 (explicitly writing "what not to do") and item 6 (concrete breakpoints) a
 1. User names a style → locate the slug and family file directly from the table above.
 2. User only describes a vibe (premium / warm / techy but approachable) → choose the family per §10.2 first, then compare "applicable context" in the family file.
 3. A style proposal must contain four items: why choose it, visual rules, explicit prohibitions, acceptance criteria.
-4. Reviewing an existing implementation → check it item by item against the §10.1 nine iron rules + that style's "④ For the Agent" dos and don'ts.
+4. Reviewing an existing implementation → check it item by item against the §10.1 nine iron rules + that style's "② For the Agent" dos and don'ts.
 5. A single task opens at most `design-styles.md` + **1** family file; a second one is allowed only for cross-family comparison, and must be explained in **Task Analysis**.

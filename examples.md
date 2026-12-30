@@ -23,7 +23,7 @@ Detection summary: a platform-locked frontend project (illustrative)
 Forbidden: this skill fabricating official details of that platform
 ```
 
-This skill **runs independently** and does not hard-depend on any specialized skill. See "Tech Stack Stance" in [SKILL.md](SKILL.md).
+This skill **runs independently** and does not hard-depend on any specialized skill. See "Stack stance: no bundled framework knowledge" in [SKILL.md](SKILL.md).
 
 ## Example 3: Design style selection (full walk through the design layer)
 

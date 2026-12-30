@@ -20,9 +20,13 @@
 
 **Visual tags**: `QUIET INDEX` · `MAKE THE NEXT STEP OBVIOUS.` · `OPEN CURRENT ENTRY ↗`
 
-### ③ Typical use cases
+### ① Typical use cases
 
-### ④ For the Agent · How to hand a Minimalism brief to the Agent?
+- Portfolio index: uses whitespace, a strict item order and one indigo accent link to show how restraint turns a list of works into scannable content.
+- Long-form reading page: keeps heading hierarchy and body measure calm, and reserves the single indigo accent for the one next step.
+- Product landing page: pairs one headline, one supporting line and one primary button to prove that deletion clarifies rather than empties.
+
+### ② For the Agent · How to hand a Minimalism brief to the Agent?
 
 > Please build a complete sample page in the minimalism style: arrange whitespace, proportion and text hierarchy first, then use one indigo accent to point at the main entry; keep navigation, metadata and supporting content at low contrast. Do not stack gradients, decorative illustration, heavy shadows or multiple buttons of equal strength; at 390px and 320px keep natural wrapping and readable spacing.
 
@@ -38,13 +42,13 @@
 
 **Visual tags**: `CITY / 24` · `12 ROUTES` · `OPEN PROGRAM →`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 - City transit timetable: uses routes, platforms and next departure times to prove how a grid lowers the scanning cost of high-density information.
 - Exhibition program schedule: uses dates, galleries and showtimes to show how asymmetric typography organizes the reading order of a cultural event.
 - Product spec page: uses parameters, units and the quote entry to prove that restrained typography can also carry a real commercial task.
 
-### ④ For the Agent · How to hand a Swiss Style brief to the Agent?
+### ② For the Agent · How to hand a Swiss Style brief to the Agent?
 
 > Please build a complete page in the Swiss Style: first determine a real information task, for example a transit timetable, an exhibition program or product specs, then arrange the title, numbering, times, locations and main entry with explicit column tracks, asymmetric composition and a sans-serif size hierarchy. Let black, white and gray carry content hierarchy, and use only one red or blue accent for the current status and action; thin rules must correspond to real divisions, and do not turn the page into a card collage, a black-and-white poster or a marketing page with swapped fonts. The page must let the user know at first glance what they are looking at and find the time, specs or next action at the second. Below 720px collapse to a single column; at 390px and 320px keep the full title, key numbers, location and primary buttons, wrap text naturally, and produce no horizontal scroll or clipping; if the task changes to transit, culture or product, content objects and layout rhythm must be re-organized rather than reusing one grid with swapped copy.
 
@@ -60,7 +64,7 @@
 
 **Visual tags**: `DARK WORKBENCH` · `KEEP CONTENT CLEAR IN LOW LIGHT` · `BASE · ELEVATED · STATE`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Dark UI samples must cover different real tasks: monitoring needs status and alerts, playback needs content first, reading needs soft contrast. The three pages below use different structures, sharing only layered dark surfaces.
 
@@ -68,7 +72,7 @@ Dark UI samples must cover different real tasks: monitoring needs status and ale
 - Immersive media playback page: makes the media the focus while keeping progress and controls reachable.
 - Dark reading report: keeps chapters, body text and data emphasis at a comfortable reading hierarchy.
 
-### ④ For the Agent · How to hand a Dark UI brief to the Agent?
+### ② For the Agent · How to hand a Dark UI brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the Dark UI style: first determine a real long-duration task, for example ops monitoring, media playback or a reading report, then build a base layer and elevated layers with more than one dark tone, and express content with sufficiently contrasted body text and a small amount of status color. The title, body text, statuses and primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in one black card, and do not replace hierarchy with glow and colorful gradients.
 
@@ -84,7 +88,7 @@ Dark UI samples must cover different real tasks: monitoring needs status and ale
 
 **Visual tags**: `MARGIN EDITORIAL` · `SET THE EVERYDAY ON ONE PAGE` · `TYPE · IMAGE · SPACE · RHYTHM`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Editorial can enter different pages such as feature stories, news and culture/fashion lookbooks. The three samples below share headline hierarchy, an editorial grid and image-text rhythm, but organize content around deep reading, fast scanning and series browsing respectively.
 
@@ -92,7 +96,7 @@ Editorial can enter different pages such as feature stories, news and culture/fa
 - News desk: lets the lead story occupy the main layout, with briefs, authors and update times arranged along the grid.
 - Culture and fashion lookbook: lets the key visual carry mood, while numbering, captions and contents carry the order of continued browsing.
 
-### ④ For the Agent · How to hand an Editorial brief to the Agent?
+### ② For the Agent · How to hand an Editorial brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the editorial style: first determine the content task, for example a magazine feature, a news desk or a culture and fashion lookbook, then establish reading order with a masthead, issue number, variable-width editorial grid, strong headline, summary, key visual, author/date and contents entry. The main headline and summary must be seen first, and the key visual must not wrap all content; at 720px, 390px and 320px the title, summary, captions, metadata and main entry must all be fully readable. Do not wrap it in a browser window shell, do not turn the page into an equal-width card wall, and do not use serif type and big images to replace real editorial structure.
 
@@ -108,7 +112,7 @@ Editorial can enter different pages such as feature stories, news and culture/fa
 
 **Visual tags**: `FLAT DESIGN` · `TODAY'S TASKS` · `VIEW ALL SERVICES`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 The value of Flat Design is not that every page looks like colorful blocks, but that it keeps the content, order and actions of different tasks within one clear two-dimensional relationship. The samples below simulate a transit timetable, a public service application and a city event information page.
 
@@ -116,7 +120,7 @@ The value of Flat Design is not that every page looks like colorful blocks, but 
 - Public service application page: uses steps, materials and color feedback so the user knows whether they can continue.
 - City event information page: organizes browsing with dates, event items and a signup entry, instead of turning events into a row of identical marketing cards.
 
-### ④ For the Agent · How to hand a Flat Design brief to the Agent?
+### ② For the Agent · How to hand a Flat Design brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the Flat Design style. First determine the real task, for example a city transit timetable, a public service application page or a city event information page, then organize the title, content, statuses and main entry with a two-dimensional grid. Use solid color zones, clear font sizes, explicit weights and direct graphics; do not create depth with gradients, shadows, glass, reflections, skeuomorphic material or browser window shells. Color carries only task grouping and status feedback, and text must keep enough line height, letter spacing and wrapping room. At 390px and 320px ensure the title, key data and primary action are fully readable, do not clip text, and produce no horizontal scroll.
 
@@ -132,7 +136,7 @@ The value of Flat Design is not that every page looks like colorful blocks, but 
 
 **Visual tags**: `HIGH-CONTRAST DESK` · `OPEN TODAY` · `VIEW NEXT STEP`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 High Contrast UI samples must cover different information tasks: a form needs to locate errors and complete submission, an operations console needs to identify selected items and anomalies, a report page needs to keep reading order among long text, links and data. The three pages below use different structures, sharing only identifiable semantic boundaries.
 
@@ -140,7 +144,7 @@ High Contrast UI samples must cover different information tasks: a form needs to
 - Operations status console: uses metrics, status text and selected rows to support fast handling.
 - Public information report: uses chapters, body text, hints and tables to support continuous reading and comparison.
 
-### ④ For the Agent · How to hand a High Contrast UI brief to the Agent?
+### ② For the Agent · How to hand a High Contrast UI brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the High Contrast UI style. First determine the real page task, for example a public service application form, an operations status console or a public information report, then define clear semantic relationships for window, body text, link, selection, button, success, warning and error. Use sufficient text contrast, borders, grouping and whitespace to reduce recognition cost; do not just do yellow on black or stuff all content into dark cards; statuses must have text or structural hints at the same time. Check 1440px, 720px, 390px and 320px to confirm that titles, form errors, links, focus and the primary action are not clipped, not crowded, do not rely on color alone to communicate, and do not nest a decorative card inside the shared background.
 
@@ -156,7 +160,7 @@ High Contrast UI samples must cover different information tasks: a form needs to
 
 **Visual tags**: `GRAY ARCHIVE` · `LET CONTENT SPEAK IN ONE SCALE` · `TONE · SPACE · CONTENT FIRST`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Monochrome can enter different pages such as a product catalog, a studio case page and a cultural journal. The three samples below share grayscale and whitespace, but organize content around product comparison, work reading and article entry respectively.
 
@@ -164,7 +168,7 @@ Monochrome can enter different pages such as a product catalog, a studio case pa
 - Studio case page: lets project title, role, stage and result form a work reading path.
 - Cultural journal article page: gives issue number, author, summary and reading entry a stable order.
 
-### ④ For the Agent · How to hand a Monochrome brief to the Agent?
+### ② For the Agent · How to hand a Monochrome brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the Monochrome style: first choose a real content task, for example a black-and-white product catalog, a studio case page or a cultural journal article page, then build a clear reading order with one black-white-gray scale, font sizes, whitespace and dividers. Titles, summaries, statuses, prices or author information and the primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a generic background, do not mistake a black-and-white reskin for monochrome design, and do not let low-contrast gray text sacrifice readability.
 
@@ -180,7 +184,7 @@ Monochrome can enter different pages such as a product catalog, a studio case pa
 
 **Visual tags**: `DIRECT ACTION BOARD` · `SAY THE IMPORTANT THING DIRECTLY` · `HARD EDGES · HIGH CONTRAST · NEXT ACTION`
 
-### ③ Typical use cases
+### ① Typical use cases
 
 Neo-Brutalism can enter different pages such as notices, service applications and event ticketing. The three samples below share hard boundaries and a direct hierarchy, but organize information around different tasks.
 
@@ -188,7 +192,7 @@ Neo-Brutalism can enter different pages such as notices, service applications an
 - Service application page: puts the application stage, owner and next action in the main structure.
 - Indie exhibition ticketing: uses the relationships of paper tickets to organize dates, ticket types and admission information.
 
-### ④ For the Agent · How to hand a Neo-Brutalism brief to the Agent?
+### ② For the Agent · How to hand a Neo-Brutalism brief to the Agent?
 
 > Please build a complete page with real Chinese copy in the Neo-Brutalism style: first determine a real task, for example a notice, a service application or event ticketing, then build a direct information hierarchy with paper, solid color, hard borders, squared structure and a small number of unblurred offset blocks. Titles, statuses, dates, ticket prices, owners and the primary action must be fully readable at 720px, 390px and 320px; do not wrap it in a browser window shell, do not wrap all content in a generic background, do not turn every element into a card, and do not replace real task information with black borders and colorful ornament.
 

@@ -44,7 +44,7 @@ driven rather than exhaustive.
 - [x] Runtime security wall + P0–P3 risk levels + R1–R5 visual red lines
 - [x] Bilingual README, CONTRIBUTING, DISCLAIMER, MIT license
 
-### Phase 1 — Alignment & distribution (current, v1.2)
+### Phase 1 — Alignment & distribution (done, v1.2)
 
 - [x] Promote visual alignment to a first-class gate: `design/alignment.md` (A1–A5)
 - [x] Add `design/motion.md` baseline (overdamped, zero overshoot, alignment-preserving)
@@ -52,8 +52,8 @@ driven rather than exhaustive.
       example prompts, before/after table, companion skill link
 - [x] Publish `ROADMAP.md` and `PROMOTION.md`
 - [x] Add task-based agent evaluation protocol (`EVALUATION.md`) and strengthen local HTML / script validation
-- [ ] Update `design/README.md` load discipline and `design/design-styles.md` cross-references
-- [ ] Push to GitHub and tag `v1.2.0`
+- [x] Update `design/README.md` load discipline and `design/design-styles.md` cross-references
+- [x] Push to GitHub and tag `v1.2.0`
 - [ ] Submit to `sickn33/agentic-awesome-skills` and one Chinese skills index
 
 **Acceptance**: every new design file obeys the 2-file load ceiling; no broken relative links;
@@ -62,8 +62,8 @@ no absolute host paths; all files UTF-8 without BOM.
 ### Phase 2 — Standalone motion skill (v1.3, companion repo)
 
 - [x] Split deep motion guidance into `overdamped-motion` (independent repo)
-- [ ] Publish companion repo on GitHub, cross-link from README and `design/motion.md`
-- [ ] Keep zero hard dependency and zero duplicated instruction bodies
+- [x] Publish companion repo on GitHub, cross-link from README and `design/motion.md`
+- [x] Keep zero hard dependency and zero duplicated instruction bodies
 - [ ] Submit companion skill to the same directories
 
 **Acceptance**: both skills install and run independently; removing either does not break the other.
@@ -77,7 +77,8 @@ heavyweight dependency.
 - [ ] Zero-dependency `search.py` — natural language brief → complete design system
 - [ ] `--persist` output: `MASTER.md`, `tokens.css`, `tokens.json`, `preview.html`
 - [ ] Alignment self-check script: detect shared-edge drift, reserved-space gaps and
-      breakpoint parity from rendered DOM geometry
+      breakpoint parity from rendered DOM geometry (first heuristic version shipped:
+      `scripts/alignment-check.mjs`, A1–A4 — see `scripts/README.md` for its limits)
 
 **Acceptance**: zero runtime dependencies (standard library only); deterministic output for
 the same brief; CI check passes on the sample briefs.
