@@ -1,6 +1,6 @@
 {
   "name": "frontend-engineering-skill",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "private": true,
   "description": "Framework-agnostic frontend engineering Agent Skill: discipline gates + project detection & routing + 33-style visual design system.",
   "license": "MIT",

@@ -3,6 +3,15 @@
 Notable changes to **frontend-engineering**. Versions follow [SemVer](https://semver.org/):
 `major` = structural rule change, `minor` = new layer or asset, `patch` = wording, links, examples.
 
+## v1.3.4 — 2026-12-30
+
+### Fixed
+
+- `validate.mjs` stale-`SKILL.md §Heading` check was over-eager: any `§` on a line that mentioned
+  `SKILL.md` was treated as a SKILL.md reference, so it false-positived on other files'
+  references on the same line (e.g. `design-styles.md §10.0` in BENCHMARK.md §6). It now checks
+  only when the closest `.md` mention before the `§` is `SKILL.md`
+
 ## v1.3.3 — 2026-12-30
 
 ### Added

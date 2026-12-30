@@ -134,10 +134,10 @@ flat, quality up". Reporting only the gain would be misleading.
 ## 6. Evaluated version and what changed since
 
 - **Evaluated commit**: `015f76f` (2026-12-29, skill at test time).
-- **Current version**: v1.3.3.
+- **Current version**: v1.3.4.
 - **Re-run on the current version**: not yet — no task has been re-scored since `015f76f`.
 
-Delta between the evaluated commit and v1.3.3, and whether it touches the rules the 7 tasks were scored on:
+Delta between the evaluated commit and the current version (written at v1.3.3; v1.3.4 only fixed the validator's `§`-reference owner check, no skill content change), and whether it touches the rules the 7 tasks were scored on:
 
 | Change | Where | Touches scored rules? |
 |---|---|---|

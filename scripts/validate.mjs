@@ -108,9 +108,14 @@ for (const f of files) {
       lines.forEach((line, i) => {
         if (!line.includes("SKILL.md") || !line.includes("§")) return;
         for (const m of line.matchAll(/§/g)) {
+          const before = line.slice(0, m.index);
           // § inside an inline code span is documentation about the pattern, not a reference
-          const backticks = (line.slice(0, m.index).match(/`/g) || []).length;
+          const backticks = (before.match(/`/g) || []).length;
           if (backticks % 2 === 1) continue;
+          // owner = closest file.md mention before this §; only check references owned by SKILL.md
+          const mentions = [...before.matchAll(/([A-Za-z0-9_\-./]+\.md)\b/g)];
+          const owner = mentions.length ? mentions[mentions.length - 1][1].split("/").pop().toLowerCase() : "";
+          if (owner !== "skill.md") continue;
           const rest = line.slice(m.index + 1);
           if (!sectionRefOk(rest)) errs.push(`${rel}:${i + 1}: stale SKILL.md section reference "${rest.slice(0, 40).trim()}"`);
         }
