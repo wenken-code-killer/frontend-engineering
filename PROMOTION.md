@@ -194,5 +194,4 @@ the headline.
 `assets/social-preview.png` is the repo card: GitHub → Settings → Social preview → Edit → upload
 that file. The showcase site exposes the same image through `og:image` / `twitter:image`
 (`site/index.html`), so links shared on X or in chat render a card instead of a bare URL.
-The card is a plain HTML file, `assets/social-preview.html`, rendered in a 1280×640 headless
-browser (`--window-size=1280,640 --force-device-scale-factor=1`).
+The card was rendered from a 1280×640 HTML source that is no longer kept in the repository.

@@ -3,6 +3,27 @@
 Notable changes to **frontend-engineering**. Versions follow [SemVer](https://semver.org/):
 `major` = structural rule change, `minor` = new layer or asset, `patch` = wording, links, examples.
 
+## v1.4.0 — 2026-12-30
+
+### Removed
+
+- `BENCHMARK.md` and `EVALUATION.md`: the old evaluation protocol and its recorded 42-run result
+  measured commit `015f76f`, not the current skill. Removed ahead of the redesigned benchmark;
+  no performance number is claimed until the new evaluation is run
+- `assets/eval-poster.svg`: poster summarizing the removed run
+- `assets/social-preview.html`: development source for the social card; the PNG was re-rendered
+  first without the old `+9.2% / 42 runs` stat (now `8 stages · behavioral discipline pipeline`)
+- `.claude-plugin/icon.jpg`: byte-identical duplicate of `assets/logo.jpg`; `plugin.json` `icon`
+  now points to `./assets/logo.jpg`
+
+### Changed
+
+- `README.md` (English + Chinese), `site/index.html`, `ROADMAP.md`, `PROMOTION.md` and
+  `.github/workflows/pages.yml`: removed the benchmark banner, poster, showcase section, stat
+  panel, `EVALUATION.md`/`BENCHMARK.md` links and the two Pages rewrite rules; the Evaluation
+  section now states the benchmark is being redesigned
+- version 1.4.0
+
 ## v1.3.4 — 2026-12-30
 
 ### Fixed

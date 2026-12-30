@@ -7,15 +7,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/eval-poster.svg" alt="Cross-evaluation poster: 42 runs on one model, +9.2% measured over the bare run" width="680">
-</p>
-
-<p align="center">
-  <a href="BENCHMARK.md"><strong>Read the benchmark</strong></a> · 42 runs, one model, with and without the skill<br>
-  The measured result is <strong>+9.2%</strong> (206/252 → 225/252). A separate <strong>+20.7%</strong> figure compares against a typical no-skill baseline, but that baseline is <em>estimated</em> by fitting public benchmarks onto this rubric — not measured here.
-</p>
-
-<p align="center">
   <img src="assets/hero.svg" alt="Visual alignment gate: before and after" width="100%">
 </p>
 
@@ -121,7 +112,6 @@ explicit visual gates**. It is a set of constraints, not a prompt collection.
 | **Design** | 33 visual styles · [visual alignment spec](design/alignment.md) · [overdamped motion baseline](design/motion.md) · anti-AI-slop checklist · closed colour/spacing/radius values · 6 style family briefs | [`design/`](design/) |
 | **Rules & reference** | Candidate rule catalog, cross-project index, pitfalls, walkthroughs, closing checklist | [`rules/`](rules/), [`examples.md`](examples.md), [`pitfalls.md`](pitfalls.md) |
 | **Showcase & demo** | Bilingual (zh/en) showcase page: alignment lab, overdamped physics bench, F/D mode demos, 33-style family index · standalone compute-dispatch dashboard demo — **[live site](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
-| **Evaluation** | Task protocol plus the first recorded result: 42 runs, [cross-evaluation poster](assets/eval-poster.svg) and the full tables | [`EVALUATION.md`](EVALUATION.md), [`BENCHMARK.md`](BENCHMARK.md) |
 | **Scripts** | Zero-dependency static validator; browser-driven A1–A4 alignment smoke check (needs Playwright) | [`scripts/`](scripts/README.md) |
 | **Security** | Non-bypassable runtime wall + P0–P3 risk levels | [`SKILL.md`](SKILL.md) |
 
@@ -362,27 +352,15 @@ are in [SKILL.md §Runtime security policy](SKILL.md).
 
 ---
 
-## Evaluation and verification
+## Evaluation
 
-The repository includes a task-based evaluation protocol in [`EVALUATION.md`](EVALUATION.md).
+The benchmark is being redesigned. The previous protocol and its recorded run (42 runs on one
+model, +9.2%) measured an older commit, not the current skill, and were removed in v1.4.0 ahead
+of the new benchmark. No performance number is claimed until the redesigned evaluation is run
+and published.
+
 Static repository checks are useful, but they do not substitute for agent-run task tests,
 browser checks, accessibility review or visual regression evidence.
-
-The first recorded result is in [`BENCHMARK.md`](BENCHMARK.md): 42 runs on one model, 206/252
-without the skill against 225/252 with it, a measured **+9.2%**. The
-[cross-evaluation poster](assets/eval-poster.svg) at the top of this page summarizes it.
-
-Read the headline number as **+9.2%**. The **+20.7%**, **+50.9%** and **+49.8%** shown against
-an "industry baseline" are estimates: public benchmark distributions fitted onto this rubric,
-not measurements from this run. The poster prints them in the same style as the measured
-numbers, which overstates how solid they are.
-
-The evidence is also narrow, and the benchmark says so. All 42 runs and all 6 blind raters
-were the same model, so the blinding only removes knowledge of which condition produced an
-output — it does not remove the model's bias toward its own work. There is no second model,
-no third-party replication, and the per-run logs are not published. Generation work, where the
-visual claims matter most, is 2 tasks and 12 runs and came out flat overall. Five of the ten
-protocol tasks were not run.
 
 ### Verification scripts
 
@@ -431,15 +409,6 @@ production environment is a judgement only you can make.
 
 <p align="center">
   <img src="assets/logo.jpg" alt="Frontend Engineering logo — fox mascot" width="220">
-</p>
-
-<p align="center">
-  <img src="assets/eval-poster.svg" alt="交叉评测海报：同一模型 42 次运行，较裸跑实测 +9.2%" width="680">
-</p>
-
-<p align="center">
-  <a href="BENCHMARK.md"><strong>看评测数据</strong></a> · 同一模型、同一批任务，用与不用 skill 共 42 次运行（各 21 次）<br>
-  实测结果是 <strong>+9.2%</strong>（206/252 → 225/252）。另有一个 <strong>+20.7%</strong> 是相对「市面普通 AI」基线的对比，但那个基线是把公开基准拟合到本次量表上的<strong>估算值</strong>，不是这次测出来的。
 </p>
 
 <p align="center">
@@ -544,7 +513,6 @@ production environment is a judgement only you can make.
 | **设计** | 33 种视觉风格 · [视觉对齐规约](design/alignment.md) · [过阻尼动效基线](design/motion.md) · 反 AI 味清单 · 封闭数值表 · 6 个风格族 | [`design/`](design/) |
 | **规则与参考** | 候选规则目录、跨项目要点、踩坑、正确示例、收尾清单 | [`rules/`](rules/)、[`examples.md`](examples.md)、[`pitfalls.md`](pitfalls.md) |
 | **展示与演示** | 中英双语展示页：对齐实验室、过阻尼物理实验台、F/D 模式演示、33 风格族索引 · 独立算力调度仪表台演示 — **[在线站点](https://wenken-code-killer.github.io/frontend-engineering/)** | [`site/`](site/) |
-| **评测** | 任务协议与首轮实测结果：42 次运行、[交叉评测海报](assets/eval-poster.svg) 与完整数据表 | [`EVALUATION.md`](EVALUATION.md)、[`BENCHMARK.md`](BENCHMARK.md) |
 | **脚本** | 零依赖静态校验器；浏览器驱动的 A1–A4 对齐冒烟检查（需 Playwright） | [`scripts/`](scripts/README.md) |
 | **安全** | 最高优先级运行时安全策略（由宿主权限与沙箱提供技术保障） + P0–P3 风险分级 | [`SKILL.md`](SKILL.md) |
 
@@ -778,22 +746,13 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 
 ---
 
-## 评测与验证
+## 评测
 
-仓库带一份基于任务的评测协议，见 [`EVALUATION.md`](EVALUATION.md)。静态检查有用，
-但替代不了真实跑任务、浏览器检查、无障碍审查和视觉回归证据。
+评测正在重新设计。旧版评测协议与首轮结果（同一模型 42 次运行、+9.2%）测的是旧提交，
+不是当前版本的 skill，已在 v1.4.0 移除，给新版 benchmark 让路。新版跑完并公开之前，
+仓库不宣称任何性能数字。
 
-首轮实测结果在 [`BENCHMARK.md`](BENCHMARK.md)：同一模型 42 次运行，不用 skill 206/252，
-用 skill 225/252，实测 **+9.2%**。页面顶部的[交叉评测海报](assets/eval-poster.svg)是它的摘要。
-
-主数字读 **+9.2%**。海报上相对「行业基线」的 **+20.7%**、**+50.9%**、**+49.8%** 都是估算：
-把公开基准的分布拟合到本次六维量表上，不是这次跑出来的。海报把它们和实测数字印成同样的样式，
-这夸大了它们的可靠程度。
-
-证据本身也窄，评测文档写明了这些限制。42 次运行和 6 位盲评员是同一个模型，盲评只消除了
-「知道这是哪个条件产出的」这一种偏见，消除不了模型偏向自己作品的倾向。没有第二个模型，
-没有第三方复现，逐次运行的原始日志也没有公开。视觉主张最依赖的生成类只有 2 道题 12 次运行，
-而且总分持平。协议里的 10 道题有 5 道没跑。
+静态检查有用，但替代不了真实跑任务、浏览器检查、无障碍审查和视觉回归证据。
 
 ### 验证脚本
 

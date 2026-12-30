@@ -51,7 +51,7 @@ driven rather than exhaustive.
 - [x] Rewrite bilingual README: alignment first screen, multi-agent install table,
       example prompts, before/after table, companion skill link
 - [x] Publish `ROADMAP.md` and `PROMOTION.md`
-- [x] Add task-based agent evaluation protocol (`EVALUATION.md`) and strengthen local HTML / script validation
+- [x] Add a task-based agent evaluation protocol and strengthen local HTML / script validation (the v1 protocol was removed in v1.4.0, superseded by the redesigned benchmark)
 - [x] Update `design/README.md` load discipline and `design/design-styles.md` cross-references
 - [x] Push to GitHub and tag `v1.2.0`
 - [ ] Submit to `sickn33/agentic-awesome-skills` and one Chinese skills index
