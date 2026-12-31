@@ -110,7 +110,7 @@ Do not build a benchmark for its own sake.
 
 - Semantic versioning: `major` = structural rule change, `minor` = new layer or asset,
   `patch` = wording, links, examples.
-- Every release updates both English and Chinese README sections together.
+- Every release updates `README.md` (English) and `README.zh-cn.md` (Chinese) together.
 - Changes to `design/` red lines, the runtime security policy or P0–P3 must state impact in the PR
   (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 - Tag after documentation is finalized, never before.
