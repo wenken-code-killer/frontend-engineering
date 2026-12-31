@@ -359,6 +359,8 @@ model, +9.2%) measured an older commit, not the current skill, and were removed 
 of the new benchmark. No performance number is claimed until the redesigned evaluation is run
 and published.
 
+The redesigned strict evaluation harness lives in the companion repository: [rontend-engineering-eval](https://github.com/wenken-code-killer/frontend-engineering-eval) (16 tasks, 96 valid runs per model, locked protocol, blind review, and a one-slot community participation path). Claim a task or follow progress in [Issue #1](https://github.com/wenken-code-killer/frontend-engineering-eval/issues/1).
+
 Static repository checks are useful, but they do not substitute for agent-run task tests,
 browser checks, accessibility review or visual regression evidence.
 
@@ -751,6 +753,8 @@ SSH key、Cookie、长期 token）访问 Git 远程、私有仓、内网、云�
 评测正在重新设计。旧版评测协议与首轮结果（同一模型 42 次运行、+9.2%）测的是旧提交，
 不是当前版本的 skill，已在 v1.4.0 移除，给新版 benchmark 让路。新版跑完并公开之前，
 仓库不宣称任何性能数字。
+
+重新设计的严格测评与任务包在配套仓库：[rontend-engineering-eval](https://github.com/wenken-code-killer/frontend-engineering-eval)（16 项任务、每模型 96 次有效运行、预注册锁定、盲评隔离，以及单槽位大众参与入口）。任务认领与进展见 [招募 Issue #1](https://github.com/wenken-code-killer/frontend-engineering-eval/issues/1)。
 
 静态检查有用，但替代不了真实跑任务、浏览器检查、无障碍审查和视觉回归证据。
 
