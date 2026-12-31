@@ -1,6 +1,6 @@
 # Frontend Engineering Skill
 
-> **English** · [简体中文](README.zh-cn.md)
+> **English** · [Chinese](README.zh-cn.md)
 
 <p align="center">
   <img src="assets/logo.jpg" alt="Frontend Engineering logo — fox mascot" width="220">
@@ -31,7 +31,7 @@
 
 <p align="center">
   <a href="https://wenken-code-killer.github.io/frontend-engineering/"><strong>🌐 Open the live showcase</strong></a> · <a href="https://wenken-code-killer.github.io/frontend-engineering/dashboard.html"><strong>Dashboard demo</strong></a><br>
-  在线展示页（中英双语 · 含算力调度仪表台演示）——无需克隆仓库，直接在浏览器体验对齐实验室与过阻尼动效。
+  Live showcase (bilingual · with compute-dispatch dashboard demo) — no clone needed; try the alignment lab and overdamped motion right in your browser.
 </p>
 
 <p align="center">
@@ -408,4 +408,4 @@ If this skill saved you a review round or a pixel argument, **a star helps more 
 
 ---
 
-**中文文档：** [README.zh-cn.md](README.zh-cn.md)
+**Chinese docs:** [README.zh-cn.md](README.zh-cn.md)
